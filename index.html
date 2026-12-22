@@ -3,644 +3,717 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#03111e">
-<meta name="description" content="Cyber-Samad: فێربوونی بەرپرسیارانەی سایبەر سکیوریتی بە زمانی کوردی.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%2303111e'/%3E%3Ccircle%20cx='39'%20cy='28'%20r='19'%20fill='%230a2439'%20stroke='%233e9de0'%20stroke-width='3'/%3E%3Cpath%20d='M28%2016%2039%2011%2052%2018%2055%2030%2047%2038%2036%2038%2028%2030Z'%20fill='none'%20stroke='%2353dafa'%20stroke-width='2'/%3E%3Cpath%20d='M18%2014c-6%203-9%209-8%2016%201%205-2%208-5%2012-2%203%201%205%205%205%204%200%203%206%208%207%205%201%209-2%2011-6l3-8-4-4c2-5%202-12-2-17-2-3-5-5-8-5z'%20fill='%2357d3f7'/%3E%3Cpath%20d='M12%2044c2%207%209%2012%2018%2011%208-1%2015-6%2022-12-7%204-14%205-21%204-8-1-14-3-19-3z'%20fill='%237fe6ff'/%3E%3C/svg%3E">
-<title>Cyber-Samad | Cybersecurity Learning</title>
+<meta name="theme-color" content="#03070a">
+<meta name="description" content="Cyber-Samad — پلاتفۆرمی فێربوونی سایبەر سکیوریتی بە زمانی کوردی، لەگەڵ کۆماند و شیکاریی توڵەکان.">
+<title>Cyber-Samad // Cybersecurity Terminal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%2303070a'/%3E%3Cpath%20d='M32%206%2054%2019v26L32%2058%2010%2045V19Z'%20fill='%2306141b'%20stroke='%2300ffa3'%20stroke-width='3'/%3E%3Ctext%20x='32'%20y='42'%20font-family='monospace'%20font-size='22'%20font-weight='900'%20fill='%2300ffa3'%20text-anchor='middle'%3ECS%3C/text%3E%3C/svg%3E">
 
 <style>
 :root{
-  color-scheme:dark;
-  --bg:#03111e;
-  --panel:#0b1c2c;
-  --panel2:#10263a;
-  --text:#eaf6ff;
-  --muted:#a5bbce;
-  --cyan:#53dafa;
-  --blue:#398aff;
-  --pink:#ff5d91;
-  --green:#9bf1c1;
-  --line:rgba(164,207,234,.16);
-  --radius:22px;
-  --font:Tahoma,Arial,sans-serif
+  --bg:#03070a;
+  --bg-soft:#061018;
+  --panel:rgba(7,22,30,.82);
+  --neon:#00ffa3;
+  --cyan:#00d4ff;
+  --magenta:#ff2e88;
+  --amber:#ffcc66;
+  --text:#e6fff5;
+  --muted:#82a99f;
+  --line:rgba(0,255,163,.16);
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  --sans:"Segoe UI",Tahoma,Arial,sans-serif;
+  --radius:16px;
 }
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;
+  background:var(--bg);
   color:var(--text);
-  background:
-    radial-gradient(ellipse at 10% 5%,rgba(20,105,180,.15),transparent 35rem),
-    radial-gradient(ellipse at 90% 33%,rgba(40,62,150,.14),transparent 30rem),
-    var(--bg);
-  font-family:var(--font);
-  line-height:1.85
+  font-family:var(--sans);
+  line-height:1.95;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
 }
+::selection{background:var(--neon);color:#02110b}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{
-  outline:3px solid var(--cyan);
-  outline-offset:4px
+img,svg{display:block}
+:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+
+/* ---------- شینەکانی پاشەوە ---------- */
+#matrix{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:-3;opacity:.42;pointer-events:none
 }
-.container{width:min(1120px,calc(100% - 36px));margin-inline:auto}
-.english{direction:ltr;unicode-bidi:isolate;text-align:left}
-.topbar{
-  position:sticky;top:0;z-index:10;
-  background:rgba(3,17,30,.88);
+.bg-glow{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 8%,rgba(0,255,163,.10),transparent 38%),
+    radial-gradient(circle at 88% 18%,rgba(0,212,255,.08),transparent 38%),
+    radial-gradient(circle at 50% 95%,rgba(255,46,136,.07),transparent 42%);
+}
+.bg-grid{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(0,255,163,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,163,.05) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 25%,transparent 78%);
+  mask-image:radial-gradient(ellipse at center,#000 25%,transparent 78%);
+}
+.scanlines{
+  position:fixed;inset:0;z-index:70;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px);
+  mix-blend-mode:overlay;opacity:.55;
+}
+
+.container{width:min(1240px,calc(100% - 40px));margin-inline:auto}
+.english{direction:ltr;unicode-bidi:isolate}
+
+/* ---------- ناڤبار ---------- */
+.nav-wrap{
+  position:sticky;top:0;z-index:40;
+  background:rgba(3,7,10,.78);
+  backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
-  backdrop-filter:blur(16px)
 }
-.nav{
-  min-height:76px;display:flex;align-items:center;
-  justify-content:space-between;gap:18px
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-mark{width:42px;height:42px;filter:drop-shadow(0 0 10px rgba(0,255,163,.35))}
+.brand-name{
+  direction:ltr;font-family:var(--mono);font-weight:900;font-size:17px;line-height:1.2;
+  letter-spacing:-.02em
 }
-.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
-.brand-icon{
-  width:44px;height:44px;display:grid;place-items:center;
-  border:1px solid rgba(83,218,250,.35);border-radius:15px;
-  color:var(--cyan);font-weight:900;font-size:18px;
-  background:linear-gradient(145deg,#102c41,#071725);
-  box-shadow:0 0 22px rgba(83,218,250,.14);
-  animation:icon-glow 3s ease-in-out infinite
+.brand-name span{color:var(--neon)}
+.brand-name small{
+  display:block;color:var(--muted);font-size:8.5px;font-weight:600;
+  letter-spacing:.2em;margin-top:2px
 }
-.brand-logo{width:40px;height:40px;flex-shrink:0;animation:brand-glow 3.2s ease-in-out infinite}
-.brand-name{direction:ltr;font-weight:900;font-size:17px;line-height:1.3}
-.brand-name small{display:block;color:var(--muted);font-size:9px;font-weight:500;letter-spacing:.06em}
-.nav-links{display:flex;gap:19px;direction:ltr;flex-wrap:wrap}
-.nav-links a{color:var(--muted);font-size:12px}
-.nav-links a:hover{color:var(--cyan)}
-.button{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  min-height:44px;padding:9px 16px;border:1px solid transparent;
-  border-radius:13px;color:#03111e;
-  background:linear-gradient(120deg,var(--cyan),var(--green));
-  font-weight:800;transition:.2s
+.nav-links{display:flex;gap:26px;direction:ltr}
+.nav-links a{
+  position:relative;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);padding:6px 0;transition:.2s
 }
-.button:hover{transform:translateY(-2px);box-shadow:0 8px 28px #53dafa30}
-.button.secondary{color:var(--text);background:#ffffff08;border-color:var(--line)}
-.hero{padding:66px 0 52px}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px}
-.eyebrow{direction:ltr;color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:.16em}
-.dot{
-  display:inline-block;width:8px;height:8px;margin-right:7px;
-  border-radius:50%;background:var(--green);box-shadow:0 0 13px var(--green)
+.nav-links a::after{
+  content:"";position:absolute;right:0;bottom:0;height:1px;width:0;
+  background:var(--neon);box-shadow:0 0 8px var(--neon);transition:.25s
 }
-.hero h1{
-  margin:15px 0 7px;direction:ltr;text-align:left;
-  font-size:clamp(44px,7vw,76px);line-height:1.08;letter-spacing:-.055em
+.nav-links a:hover{color:var(--neon)}
+.nav-links a:hover::after{width:100%}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:46px;padding:10px 20px;border-radius:12px;border:1px solid transparent;
+  font-family:var(--mono);font-weight:800;font-size:12.5px;letter-spacing:.04em;
+  cursor:pointer;transition:transform .2s,box-shadow .2s,filter .2s;direction:ltr
 }
-.hero h1 span{color:var(--cyan);text-shadow:0 0 28px #53dafa45}
-.hero-subtitle{direction:ltr;text-align:left;color:#b7d1e5;font-size:13px;letter-spacing:.15em}
-.hero-copy{max-width:590px;color:var(--muted);font-size:15px}
+.btn-primary{
+  color:#02120c;background:linear-gradient(120deg,var(--neon),var(--cyan));
+  box-shadow:0 0 26px rgba(0,255,163,.25)
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(0,255,163,.45)}
+.btn-ghost{
+  color:var(--neon);background:rgba(0,255,163,.05);border-color:rgba(0,255,163,.35)
+}
+.btn-ghost:hover{transform:translateY(-2px);background:rgba(0,255,163,.1)}
+.btn.small{min-height:38px;padding:7px 14px;font-size:11px}
+
+/* ---------- هیرۆ ---------- */
+.hero{padding:86px 0 70px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;
+  border:1px solid rgba(0,255,163,.3);background:rgba(0,255,163,.05);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--neon);direction:ltr
+}
+.pulse-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--neon);
+  animation:pulse 2s ease-out infinite
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(0,255,163,.55)}
+  70%{box-shadow:0 0 0 10px rgba(0,255,163,0)}
+  100%{box-shadow:0 0 0 0 rgba(0,255,163,0)}
+}
+.glitch{
+  position:relative;display:inline-block;direction:ltr;text-align:left;
+  margin:20px 0 8px;font-family:var(--mono);font-weight:900;
+  font-size:clamp(46px,7.4vw,92px);line-height:1.02;letter-spacing:-.045em;
+  color:var(--text);text-shadow:0 0 36px rgba(0,255,163,.22)
+}
+.glitch::before,.glitch::after{
+  content:attr(data-text);position:absolute;inset:0;color:transparent;pointer-events:none
+}
+.glitch::before{text-shadow:-2px 0 var(--magenta);animation:glitch-one 3.2s infinite linear alternate-reverse}
+.glitch::after{text-shadow:2px 0 var(--cyan);animation:glitch-two 2.6s infinite linear alternate-reverse}
+@keyframes glitch-one{
+  0%{clip-path:inset(10% 0 78% 0)}
+  20%{clip-path:inset(40% 0 40% 0)}
+  40%{clip-path:inset(70% 0 12% 0)}
+  60%{clip-path:inset(25% 0 60% 0)}
+  80%{clip-path:inset(55% 0 28% 0)}
+  100%{clip-path:inset(5% 0 85% 0)}
+}
+@keyframes glitch-two{
+  0%{clip-path:inset(70% 0 8% 0)}
+  25%{clip-path:inset(30% 0 55% 0)}
+  50%{clip-path:inset(5% 0 88% 0)}
+  75%{clip-path:inset(48% 0 35% 0)}
+  100%{clip-path:inset(80% 0 3% 0)}
+}
+.hero-sub{
+  direction:ltr;text-align:left;font-family:var(--mono);font-size:12px;
+  letter-spacing:.18em;color:var(--cyan);margin:0 0 16px
+}
+.hero-copy{max-width:600px;color:var(--muted);font-size:15.5px;margin:0}
 .hero-copy strong{color:var(--text)}
-.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:23px}
-.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:21px;direction:ltr}
-.tag{padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:#c4d7e7;font-size:9px}
-.logo-stage{
-  min-height:390px;position:relative;display:grid;place-items:center;
-  overflow:hidden;border:1px solid #53dafa20;border-radius:30px;
-  background:radial-gradient(circle at 50% 45%,#0d2a404a,transparent 65%),#071725a8
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;direction:ltr}
+.tag{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:#9fd9c8;
+  padding:5px 11px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(0,255,163,.03)
 }
-.logo-stage:before,.logo-stage:after{
-  content:"";position:absolute;width:320px;aspect-ratio:1;border:1px solid #53dafa19;border-radius:50%;
-  animation:orbit 24s linear infinite
+
+/* تێرمیناڵی هیرۆ */
+.terminal{
+  border:1px solid rgba(0,255,163,.28);border-radius:14px;overflow:hidden;
+  background:rgba(4,11,15,.92);
+  box-shadow:0 0 0 1px rgba(0,255,163,.06),0 30px 80px rgba(0,0,0,.65),0 0 60px rgba(0,255,163,.08)
 }
-.logo-stage:after{width:245px;border-style:dashed;animation-direction:reverse}
-.logo-wrap{
-  position:relative;z-index:1;width:100%;
-  display:flex;flex-direction:column;align-items:center;gap:4px
+.term-bar{
+  display:flex;align-items:center;gap:8px;padding:12px 15px;
+  background:rgba(0,255,163,.05);border-bottom:1px solid var(--line);direction:ltr
 }
-.logo-svg{width:min(100%,530px);height:auto;overflow:visible}
-#binary-layer{pointer-events:none}
-.bit-col{font:14px "Courier New",monospace;animation:bit-fall 9s linear infinite}
-.bit-col text{fill:#3a8fd6}
-.bit-col.red text{fill:#ff5d91}
-.brain-group{animation:breathe 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.net-line{stroke:#2f8fd8;stroke-width:1.6;fill:none;opacity:.45}
-.net-flow{stroke:#8fe9ff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-dasharray:4 88;opacity:.9;animation:flow 4.6s linear infinite}
-.net-node{animation:node-pulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.spark{animation:spark-pulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.ring-dash{animation:spin 26s linear infinite;transform-box:fill-box;transform-origin:center}
-.ring-dash.rev{animation-duration:38s;animation-direction:reverse}
-.canthus-group{animation:canthus-float 6s ease-in-out infinite}
-.person-shadow{fill:#063c5c;stroke:#0b7fa8;stroke-width:4}
-.person-fill{fill:url(#canthusGrad)}
-.person-light{fill:#c3f2ff;opacity:.7}
-.crescent{fill:url(#crescentGrad);transform-box:fill-box;transform-origin:center;animation:crescent-glow 4.8s ease-in-out infinite}
-.crescent-edge{fill:none;stroke:#aef2ff;stroke-width:2;opacity:.85}
-.logo-word{font:900 46px Arial,Helvetica,sans-serif;fill:url(#wordGrad);letter-spacing:.5px;animation:word-glow 3.8s ease-in-out infinite}
-.logo-caption{font:700 23px Arial,Helvetica,sans-serif;fill:#a9dcf2;letter-spacing:.5px}
-.logo-caption .ai{fill:#7fe6ff}
-.lang-ticker{
-  display:inline-flex;align-items:center;gap:8px;padding:5px 14px;
-  border:1px solid var(--line);border-radius:999px;background:#071725b0;
-  color:#9fd0e8;font-size:12px;font-weight:700;letter-spacing:.06em;backdrop-filter:blur(6px)
+.term-bar .dot{width:11px;height:11px;border-radius:50%}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.term-title{
+  margin-left:10px;font-family:var(--mono);font-size:11px;color:var(--muted);
+  letter-spacing:.06em
 }
-.lang-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:node-pulse 2.4s ease-in-out infinite}
-#lang-word{display:inline-block;min-width:78px;text-align:center;transition:opacity .3s ease,transform .3s ease}
-.lang-ticker.swap #lang-word{opacity:0;transform:translateY(-5px)}
-section{padding:57px 0}
-.section-head{max-width:720px;margin-bottom:26px}
-.kicker{direction:ltr;text-align:left;color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:.14em}
-.section-head h2{direction:ltr;text-align:left;margin:8px 0;font-size:clamp(27px,4vw,39px);line-height:1.3}
-.section-head p{margin:0;color:var(--muted);font-size:14px}
-.tool-controls{display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap;margin:21px 0}
-.filters{display:flex;gap:7px;flex-wrap:wrap}
+.term-body{
+  padding:18px;min-height:360px;font-family:var(--mono);font-size:13px;line-height:1.85;
+  direction:ltr;text-align:left;color:#b8ffe8;white-space:pre-wrap;word-break:break-word
+}
+.term-line{min-height:1.85em}
+.t-prompt{color:var(--neon)}
+.t-cmd{color:var(--text)}
+.t-out{color:var(--muted);padding-left:2px}
+.t-ok{color:var(--cyan)}
+.t-cursor{
+  display:inline-block;width:9px;height:17px;background:var(--neon);
+  vertical-align:middle;animation:blink 1s steps(1) infinite
+}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- ئامار ---------- */
+.stats{padding:10px 0 40px}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px
+}
+.stat{
+  position:relative;padding:22px 20px;border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(160deg,rgba(8,24,32,.85),rgba(4,11,15,.9));overflow:hidden
+}
+.stat::before{
+  content:"";position:absolute;top:0;right:0;width:60px;height:2px;
+  background:linear-gradient(90deg,var(--neon),transparent)
+}
+.stat b{
+  display:block;direction:ltr;text-align:right;font-family:var(--mono);font-size:34px;
+  font-weight:900;color:var(--neon);line-height:1.1;text-shadow:0 0 20px rgba(0,255,163,.28)
+}
+.stat span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+
+/* ---------- بەشەکان ---------- */
+section{padding:70px 0}
+.section-head{max-width:760px;margin-bottom:30px}
+.kicker{
+  direction:ltr;text-align:left;font-family:var(--mono);font-size:11px;font-weight:800;
+  letter-spacing:.16em;color:var(--neon);text-transform:uppercase
+}
+.kicker::before{content:"// ";color:var(--magenta)}
+.section-head h2{
+  margin:10px 0 8px;font-size:clamp(27px,4vw,40px);line-height:1.3;font-weight:900
+}
+.section-head p{margin:0;color:var(--muted);font-size:14.5px;max-width:680px}
+
+/* کۆنترۆڵی توڵەکان */
+.tool-controls{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  margin-bottom:24px
+}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
 .filter{
-  direction:ltr;padding:7px 11px;border:1px solid var(--line);border-radius:999px;
-  color:var(--muted);background:#ffffff06;font-size:11px;cursor:pointer
+  cursor:pointer;padding:7px 15px;border-radius:999px;font-size:12px;font-weight:700;
+  color:var(--muted);background:rgba(0,255,163,.04);border:1px solid var(--line);transition:.2s
 }
-.filter:hover,.filter[aria-pressed="true"]{color:#03111e;background:var(--cyan);border-color:var(--cyan)}
-.search{width:min(100%,270px);min-height:42px;padding:8px 12px;color:var(--text);
-  border:1px solid var(--line);border-radius:12px;background:#ffffff08;direction:auto}
-.search::placeholder{color:#8099ad}
-.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.filter:hover{color:var(--neon);border-color:rgba(0,255,163,.4)}
+.filter[aria-pressed="true"]{
+  color:#02120c;background:linear-gradient(120deg,var(--neon),var(--cyan));
+  border-color:transparent;box-shadow:0 0 18px rgba(0,255,163,.3)
+}
+.search-wrap{position:relative;width:min(100%,300px)}
+.search-wrap::before{
+  content:">";position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  font-family:var(--mono);color:var(--neon);font-size:13px;pointer-events:none
+}
+.search{
+  width:100%;min-height:44px;padding:8px 14px 8px 34px;border-radius:12px;
+  color:var(--text);background:rgba(0,255,163,.04);border:1px solid var(--line);
+  font-family:var(--mono);font-size:12.5px;direction:ltr
+}
+.search:focus{outline:none;border-color:rgba(0,255,163,.55);box-shadow:0 0 0 3px rgba(0,255,163,.12)}
+.search::placeholder{color:#5f8479}
+
+/* کارتی توڵەکان */
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .tool-card{
-  display:flex;flex-direction:column;padding:20px;
-  background:linear-gradient(145deg,#10263add,#091a29ee);
-  border:1px solid var(--line);border-radius:var(--radius);
-  transition:transform .2s,border-color .2s,box-shadow .2s
+  position:relative;display:flex;flex-direction:column;padding:22px;border-radius:var(--radius);
+  border:1px solid var(--line);overflow:hidden;
+  background:linear-gradient(155deg,rgba(9,26,34,.92),rgba(4,11,15,.95));
+  transition:transform .22s,border-color .22s,box-shadow .22s
 }
-.tool-card:hover{transform:translateY(-4px);border-color:#53dafa66;box-shadow:0 12px 35px #0004}
-.tool-card[hidden]{display:none}
-.card-top{display:flex;justify-content:space-between;align-items:center;direction:ltr}
+.tool-card::before{
+  content:"";position:absolute;top:0;right:0;left:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--neon),transparent);
+  transform:scaleX(0);transition:transform .3s;transform-origin:center
+}
+.tool-card:hover{
+  transform:translateY(-6px);border-color:rgba(0,255,163,.45);
+  box-shadow:0 22px 55px rgba(0,0,0,.55),0 0 34px rgba(0,255,163,.09)
+}
+.tool-card:hover::before{transform:scaleX(1)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .tool-icon{
-  width:42px;height:42px;display:grid;place-items:center;border-radius:13px;
-  color:var(--cyan);font-weight:900;background:#53dafa12;border:1px solid #53dafa2b
+  width:46px;height:46px;display:grid;place-items:center;border-radius:13px;
+  font-family:var(--mono);font-weight:900;font-size:16px;color:var(--neon);
+  background:rgba(0,255,163,.08);border:1px solid rgba(0,255,163,.25);
+  box-shadow:inset 0 0 18px rgba(0,255,163,.08);text-shadow:0 0 12px rgba(0,255,163,.5)
 }
-.category{font-size:9px;color:#bdd0df;border:1px solid var(--line);border-radius:999px;padding:3px 8px;direction:ltr}
-.tool-card h3{direction:ltr;text-align:left;margin:13px 0 5px;font-size:19px}
-.tool-card p{margin:0;color:var(--muted);font-size:12px}
-.tool-action{
-  margin-top:15px;padding:8px 11px;cursor:pointer;
-  color:#041522;background:linear-gradient(120deg,var(--cyan),var(--green));
-  border:0;border-radius:10px;font-size:12px;font-weight:900
+.category{
+  direction:ltr;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
+  color:var(--cyan);border:1px solid rgba(0,212,255,.25);border-radius:999px;
+  padding:3px 9px;background:rgba(0,212,255,.05)
 }
-.tool-action:hover{filter:brightness(1.08)}
-.no-results{display:none;margin-top:15px;padding:15px;border:1px solid var(--line);border-radius:12px;color:var(--muted)}
+.tool-card h3{
+  direction:ltr;text-align:left;margin:14px 0 2px;font-family:var(--mono);
+  font-size:19px;font-weight:900;letter-spacing:-.02em
+}
+.tool-tag{font-size:12px;color:var(--cyan);margin:0 0 8px}
+.tool-desc{font-size:13px;color:var(--muted);margin:0;flex:1}
+.tool-meta{
+  display:flex;align-items:center;gap:8px;margin-top:16px;
+  direction:ltr
+}
+.level{
+  font-family:var(--mono);font-size:9.5px;color:var(--amber);
+  border:1px solid rgba(255,204,102,.3);border-radius:999px;padding:2px 9px;
+  background:rgba(255,204,102,.05)
+}
+.tool-open{
+  margin-right:auto;margin-left:0;cursor:pointer;border:0;border-radius:10px;
+  padding:8px 14px;font-weight:800;font-size:11.5px;font-family:var(--mono);
+  color:#02120c;background:linear-gradient(120deg,var(--neon),var(--cyan));
+  transition:filter .2s,transform .2s
+}
+.tool-open:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.no-results{
+  display:none;margin-top:18px;padding:18px;border:1px dashed rgba(0,255,163,.3);
+  border-radius:12px;color:var(--muted);text-align:center
+}
 .no-results.show{display:block}
-.path-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.path-card{padding:18px;border:1px solid var(--line);border-radius:17px;background:#0b1c2cbb}
-.step{direction:ltr;color:var(--cyan);font-size:10px;font-weight:900}
-.path-card h3{direction:ltr;text-align:left;margin:7px 0;font-size:15px}
-.path-card p{margin:0;color:var(--muted);font-size:12px}
+
+/* ---------- ڕێگای فێربوون ---------- */
+.path-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.path-card{
+  position:relative;padding:22px 18px;border-radius:var(--radius);
+  border:1px solid var(--line);background:linear-gradient(160deg,rgba(8,24,32,.85),rgba(4,11,15,.9));
+  overflow:hidden;transition:.25s
+}
+.path-card:hover{transform:translateY(-4px);border-color:rgba(0,255,163,.4)}
+.path-num{
+  position:absolute;left:10px;top:2px;font-family:var(--mono);font-weight:900;
+  font-size:52px;line-height:1;color:transparent;
+  -webkit-text-stroke:1px rgba(0,255,163,.22)
+}
+.path-card h3{direction:ltr;text-align:left;margin:26px 0 4px;font-family:var(--mono);font-size:14.5px}
+.path-card p{margin:0;color:var(--muted);font-size:12.5px}
+
+/* ---------- ئاگاداری ---------- */
 .safety{
-  display:grid;grid-template-columns:auto 1fr;align-items:start;gap:13px;
-  padding:20px;border:1px solid #53dafa30;border-radius:18px;
-  background:linear-gradient(110deg,#53dafa12,#508bff0a)
+  display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;
+  padding:24px;border-radius:18px;border:1px solid rgba(255,46,136,.35);
+  background:linear-gradient(110deg,rgba(255,46,136,.08),rgba(0,255,163,.04));
+  box-shadow:inset 0 0 60px rgba(255,46,136,.04)
 }
-.safety-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;color:#061521;background:var(--green);font-weight:900}
-.safety h3{direction:ltr;text-align:left;margin:0 0 4px}
-.safety p{margin:0;color:var(--muted);font-size:13px}
-.faq{max-width:850px;display:grid;gap:9px}
-details{padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:#0b1c2cbb}
-summary{direction:ltr;text-align:left;cursor:pointer;font-weight:800}
-details p{margin:9px 0 0;color:var(--muted);font-size:13px}
+.safety-icon{
+  width:44px;height:44px;display:grid;place-items:center;border-radius:12px;
+  font-family:var(--mono);font-weight:900;font-size:20px;color:#1a0410;
+  background:linear-gradient(120deg,var(--magenta),#ff7ab0)
+}
+.safety h3{direction:ltr;text-align:left;margin:0 0 4px;font-family:var(--mono);font-size:16px;color:var(--magenta)}
+.safety p{margin:0;color:#cbd9d5;font-size:13.5px}
+
+/* ---------- پرسیارەکان ---------- */
+.faq{max-width:880px;display:grid;gap:10px}
+details{
+  padding:16px 18px;border:1px solid var(--line);border-radius:14px;
+  background:rgba(7,20,27,.7);transition:border-color .2s
+}
+details[open]{border-color:rgba(0,255,163,.4)}
+summary{
+  cursor:pointer;font-weight:800;font-size:14px;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:10px
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"+";font-family:var(--mono);font-size:18px;color:var(--neon);
+  transition:transform .2s;line-height:1
+}
+details[open] summary::after{content:"−";color:var(--magenta)}
+details p{margin:10px 0 0;color:var(--muted);font-size:13px}
+
+/* ---------- CTA ---------- */
 .cta{
-  padding:30px;text-align:center;border:1px solid #53dafa30;border-radius:24px;
-  background:radial-gradient(ellipse at 50% 0,#53dafa18,transparent 70%),#0b1c2cbb
+  position:relative;padding:44px 30px;border-radius:22px;text-align:center;overflow:hidden;
+  border:1px solid rgba(0,255,163,.3);
+  background:radial-gradient(ellipse at 50% 0%,rgba(0,255,163,.12),transparent 65%),rgba(6,18,24,.9)
 }
-.cta h2{direction:ltr;margin:0 0 7px;font-size:clamp(23px,4vw,35px)}
-.cta p{max-width:620px;margin:0 auto 17px;color:var(--muted);font-size:14px}
-footer{padding:21px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
-.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.footer-name{direction:ltr;color:var(--text);font-weight:900}
+.cta::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,255,163,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,163,.06) 1px,transparent 1px);
+  background-size:38px 38px;
+  -webkit-mask-image:radial-gradient(circle at center,#000,transparent 75%);
+  mask-image:radial-gradient(circle at center,#000,transparent 75%)
+}
+.cta h2{direction:ltr;margin:0 0 8px;font-family:var(--mono);font-size:clamp(22px,4vw,34px);position:relative}
+.cta p{max-width:640px;margin:0 auto 20px;color:var(--muted);font-size:14px;position:relative}
+.cta .btn{position:relative}
+
+/* ---------- فوتەر ---------- */
+footer{padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.footer-name{direction:ltr;font-family:var(--mono);font-weight:900;color:var(--text);font-size:13px}
+.footer-name span{color:var(--neon)}
+.footer-lang{
+  direction:ltr;font-family:var(--mono);font-size:10.5px;color:var(--cyan);
+  min-width:110px;text-align:center;display:inline-block;transition:opacity .3s
+}
+.footer-lang.swap{opacity:0}
+
+/* ---------- مۆداڵی تێرمیناڵ ---------- */
 dialog{
-  width:min(620px,calc(100% - 26px));max-height:84vh;overflow:auto;
-  padding:22px;color:var(--text);background:#091a29;border:1px solid #53dafa66;border-radius:21px
+  width:min(860px,calc(100% - 24px));max-height:88vh;padding:0;overflow:hidden;
+  color:var(--text);background:#040c11;border:1px solid rgba(0,255,163,.4);
+  border-radius:18px;box-shadow:0 40px 120px rgba(0,0,0,.8),0 0 60px rgba(0,255,163,.08)
 }
-dialog::backdrop{background:#020913d9;backdrop-filter:blur(6px)}
-.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.dialog-label{direction:ltr;color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:.12em}
-.dialog-close{padding:7px 10px;color:var(--text);background:#ffffff0b;border:1px solid var(--line);border-radius:9px;cursor:pointer}
-dialog h2{direction:ltr;text-align:left;margin:12px 0}
-dialog p{color:var(--muted);font-size:14px}
-.dialog-safety{padding:11px;border-right:3px solid var(--green);border-radius:8px;background:#9bf1c110}
-@keyframes orbit{to{transform:rotate(360deg)}}
-@keyframes node-pulse{0%,100%{opacity:.65;transform:scale(.85)}50%{opacity:1;transform:scale(1.28)}}
-@keyframes icon-glow{0%,100%{box-shadow:0 0 12px #53dafa16}50%{box-shadow:0 0 25px #53dafa4a}}
-@keyframes brand-glow{0%,100%{filter:drop-shadow(0 0 4px #53dafa33)}50%{filter:drop-shadow(0 0 14px #53dafa88)}}
-@keyframes bit-fall{0%{transform:translateY(-70px);opacity:0}18%{opacity:1}82%{opacity:.8}100%{transform:translateY(70px);opacity:0}}
-@keyframes flow{to{stroke-dashoffset:-184}}
-@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-@keyframes canthus-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes crescent-glow{0%,100%{filter:drop-shadow(0 0 4px #53dafa55)}50%{filter:drop-shadow(0 0 16px #53dafa99)}}
-@keyframes word-glow{0%,100%{filter:drop-shadow(0 0 3px #53dafa44)}50%{filter:drop-shadow(0 0 12px #53dafa88)}}
-@keyframes spark-pulse{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1.35)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:850px){
-  .hero-grid{grid-template-columns:1fr}.logo-stage{min-height:340px}
-  .tool-grid{grid-template-columns:repeat(2,1fr)}.path-grid{grid-template-columns:repeat(2,1fr)}
+dialog::backdrop{background:rgba(1,4,6,.82);backdrop-filter:blur(7px)}
+.modal-bar{
+  display:flex;align-items:center;gap:8px;padding:13px 16px;direction:ltr;
+  background:rgba(0,255,163,.06);border-bottom:1px solid var(--line)
 }
-@media(max-width:600px){
+.modal-bar .m-dots{display:flex;gap:7px}
+.modal-bar .m-dots i{width:11px;height:11px;border-radius:50%;display:block}
+.modal-title{
+  margin-left:10px;font-family:var(--mono);font-size:12px;color:var(--neon);
+  font-weight:700;letter-spacing:.06em
+}
+.modal-close{
+  margin-left:auto;cursor:pointer;border:1px solid rgba(255,46,136,.4);
+  color:var(--magenta);background:rgba(255,46,136,.08);border-radius:9px;
+  padding:6px 12px;font-family:var(--mono);font-size:11px;font-weight:800
+}
+.modal-close:hover{background:rgba(255,46,136,.18)}
+.modal-body{padding:24px;overflow:auto;max-height:calc(88vh - 54px)}
+.modal-cat{
+  display:inline-block;direction:ltr;font-family:var(--mono);font-size:10px;
+  letter-spacing:.1em;color:var(--cyan);border:1px solid rgba(0,212,255,.3);
+  border-radius:999px;padding:3px 10px;background:rgba(0,212,255,.05)
+}
+.modal-body h2{
+  direction:ltr;text-align:left;margin:12px 0 2px;font-family:var(--mono);
+  font-size:30px;font-weight:900;letter-spacing:-.03em
+}
+.modal-tag{color:var(--neon);font-size:13px;margin:0 0 10px}
+.modal-desc{color:var(--muted);font-size:14px;margin:0 0 20px}
+.modal-h{
+  display:flex;align-items:center;gap:10px;margin:26px 0 12px;
+  font-weight:900;font-size:15px
+}
+.modal-h::before{
+  content:"";width:22px;height:2px;background:var(--neon);box-shadow:0 0 8px var(--neon)
+}
+.cmd-block{
+  margin-bottom:12px;padding:13px 15px;border-radius:11px;
+  background:#02070a;border:1px solid rgba(0,212,255,.14);border-left:3px solid var(--neon)
+}
+.cmd-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.cmd-label{font-size:12px;font-weight:800;color:#9fe8d5}
+.copy-btn{
+  cursor:pointer;flex-shrink:0;padding:4px 11px;border-radius:8px;
+  font-family:var(--mono);font-size:10.5px;font-weight:700;
+  color:var(--cyan);background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.3);
+  transition:.2s
+}
+.copy-btn:hover{background:rgba(0,212,255,.15)}
+.copy-btn.done{color:#02120c;background:var(--neon);border-color:transparent}
+.cmd-code{
+  margin:0;padding:11px 13px;border-radius:8px;overflow-x:auto;
+  background:rgba(0,255,163,.04);border:1px solid rgba(0,255,163,.1);
+  font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#b8ffe8;
+  direction:ltr;text-align:left;white-space:pre
+}
+.cmd-note{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.list li{
+  position:relative;padding-right:20px;font-size:13px;color:#c8ddd8
+}
+.list li::before{
+  content:"▸";position:absolute;right:0;top:0;color:var(--neon);font-size:12px
+}
+.list.warn li::before{content:"⚠";color:var(--magenta);font-size:11px}
+.modal-safety{
+  margin-top:24px;padding:12px 15px;border-radius:10px;font-size:12px;
+  color:#ffc2dc;background:rgba(255,46,136,.08);border:1px solid rgba(255,46,136,.3)
+}
+
+/* ---------- ریسپۆنسیڤ ---------- */
+@media(max-width:1080px){
+  .path-grid{grid-template-columns:repeat(3,1fr)}
+  .tool-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero{padding-top:54px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+}
+@media(max-width:620px){
   .container{width:calc(100% - 26px)}
-  .nav{min-height:66px;flex-wrap:wrap;padding:8px 0}
-  .nav-links{order:3;width:100%;justify-content:space-between;gap:7px;padding-bottom:5px}
-  .nav-links a{font-size:10px}
-  .brand-icon,.brand-logo{width:36px;height:36px}
+  .nav{height:64px}
+  .brand-mark{width:36px;height:36px}
   .brand-name{font-size:14px}
-  .brand-name small{font-size:8px}
-  .nav>.button{min-height:35px;padding:6px 9px;font-size:10px}
-  .hero{padding-top:39px}.logo-stage{min-height:300px}
-  .tool-grid{grid-template-columns:1fr}.path-grid{grid-template-columns:1fr 1fr}
-  .tool-controls{align-items:stretch}.search{width:100%}
-  section{padding:43px 0}.cta{padding:23px 15px}
+  .brand-name small{font-size:7.5px}
+  .hero{padding:40px 0 46px}
+  .hero-actions .btn{flex:1;min-width:150px}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{padding:16px}
+  .stat b{font-size:26px}
+  .tool-grid{grid-template-columns:1fr}
+  .path-grid{grid-template-columns:1fr 1fr}
+  .safety{grid-template-columns:1fr}
+  section{padding:48px 0}
+  .term-body{font-size:11.5px;min-height:300px;padding:14px}
+  .modal-body{padding:17px}
+  .modal-body h2{font-size:23px}
+  .search-wrap{width:100%}
+  .cta{padding:30px 16px}
 }
-@media(max-width:370px){.path-grid{grid-template-columns:1fr}}
+@media(max-width:380px){
+  .path-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr}
+}
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+  *,*::before,*::after{
+    animation:none!important;transition:none!important;scroll-behavior:auto!important
+  }
+  #matrix{display:none}
 }
 </style>
 </head>
 
 <body>
-<header class="topbar">
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav-wrap">
   <nav class="nav container" aria-label="Main navigation">
     <a class="brand" href="#home" aria-label="Cyber-Samad home">
-      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
         <defs>
-          <radialGradient id="miniBg" cx="55%" cy="38%" r="75%">
-            <stop offset="0%" stop-color="#154263"/>
-            <stop offset="100%" stop-color="#04121f"/>
-          </radialGradient>
-          <linearGradient id="miniCan" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#c9f6ff"/>
-            <stop offset="45%" stop-color="#57d3f7"/>
-            <stop offset="100%" stop-color="#1789bd"/>
-          </linearGradient>
-          <linearGradient id="miniW" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#1b8fd8"/>
-            <stop offset="100%" stop-color="#a6f1ff"/>
+          <linearGradient id="hexGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#00ffa3"/>
+            <stop offset="100%" stop-color="#00d4ff"/>
           </linearGradient>
         </defs>
-        <g transform="translate(-14 -1.7) scale(0.14)">
-          <circle cx="400" cy="212" r="128" fill="url(#miniBg)" stroke="#2a80bd" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
-          <g fill="none" stroke="#46a8e6" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".85">
-            <path d="M300 134 350 111 397 93 448 119 480 160 491 213 462 257 423 286 369 273 323 244 294 195Z"/>
-            <path d="m300 134 23 110 74-151 25 193 58-126-130 113-27-132 125 79 43-60"/>
-          </g>
-          <g fill="#7fe6ff">
-            <circle cx="300" cy="134" r="18"/><circle cx="397" cy="93" r="18"/><circle cx="480" cy="160" r="18"/>
-            <circle cx="491" cy="213" r="18"/><circle cx="423" cy="286" r="18"/><circle cx="323" cy="244" r="18"/>
-            <circle cx="350" cy="178" r="14"/><circle cx="448" cy="230" r="14"/>
-          </g>
-          <g fill="#ff5d91"><circle cx="423" cy="164" r="14"/><circle cx="397" cy="208" r="16"/></g>
-          <path d="M233 125 C191 126 161 153 158 194 C156 220 165 238 157 258 C150 276 137 288 126 305 C117 319 123 331 142 337 C153 341 153 354 160 363 C166 371 160 382 171 391 C181 400 178 414 190 424 C205 438 229 440 249 432 C267 426 278 412 283 390 L297 350 L281 327 C269 307 265 290 273 272 C286 244 294 214 283 183 C274 149 256 129 233 125Z" fill="#063c5c" stroke="#0b7fa8" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
-          <path d="M224 138 C190 141 170 164 168 196 C166 218 174 239 166 258 C159 276 146 291 137 306 C130 317 136 324 151 330 C165 335 162 350 169 358 C176 366 169 378 181 387 C190 394 188 408 198 416 C211 427 230 428 245 421 C260 413 268 399 273 380 L289 350 L273 325 C260 303 259 285 268 266 C281 238 286 211 277 183 C269 155 249 139 224 138Z" fill="url(#miniCan)"/>
-          <path d="M116 332 C92 400 140 448 225 452 C320 456 430 400 510 312 C430 378 330 420 240 418 C168 416 128 378 116 332 Z" fill="url(#miniW)"/>
-        </g>
+        <path d="M32 5 56 18.5v27L32 59 8 45.5v-27Z" fill="rgba(0,255,163,.05)" stroke="url(#hexGrad)" stroke-width="2.4"/>
+        <path d="M32 14 48 23v18L32 50 16 41V23Z" fill="none" stroke="rgba(0,255,163,.25)" stroke-width="1.4"/>
+        <circle cx="32" cy="14" r="2.6" fill="#00ffa3"/>
+        <circle cx="48" cy="23" r="2.2" fill="#00d4ff"/>
+        <circle cx="48" cy="41" r="2.2" fill="#ff2e88"/>
+        <circle cx="32" cy="50" r="2.6" fill="#00ffa3"/>
+        <circle cx="16" cy="41" r="2.2" fill="#00d4ff"/>
+        <circle cx="16" cy="23" r="2.2" fill="#ff2e88"/>
+        <text x="32" y="38" text-anchor="middle" font-family="monospace" font-weight="900" font-size="16" fill="url(#hexGrad)">CS</text>
       </svg>
-      <span class="brand-name">Cyber-Samad<small>CYBERSECURITY • KURDISH LEARNING</small></span>
+      <span class="brand-name">Cyber<span>-Samad</span><small>SECURITY LEARNING TERMINAL</small></span>
     </a>
     <div class="nav-links">
-      <a href="#about">About</a>
       <a href="#tools">Tools</a>
-      <a href="#learning">Learning Path</a>
+      <a href="#path">Path</a>
       <a href="#safety">Safety</a>
+      <a href="#faq">FAQ</a>
     </div>
-    <a class="button secondary english" href="#tools">Explore Tools ↓</a>
+    <a class="btn btn-ghost small" href="#tools">START // ↓</a>
   </nav>
 </header>
 
 <main>
+<!-- ================= HERO ================= -->
 <section class="hero" id="home">
   <div class="hero-grid container">
-    <div>
-      <div class="eyebrow"><span class="dot"></span> CYBERSECURITY LEARNING HUB</div>
-      <h1>Cyber<span>-Samad</span></h1>
-      <div class="hero-subtitle">CYBERSECURITY • KURDISH LEARNING</div>
+    <div class="hero-text">
+      <div class="badge"><span class="pulse-dot"></span> SYSTEM ONLINE — v2.0</div>
+      <h1 class="glitch" data-text="Cyber-Samad">Cyber-Samad</h1>
+      <p class="hero-sub">CYBERSECURITY // KURDISH LEARNING TERMINAL</p>
       <p class="hero-copy">
-        <strong>فێربوونی سایبەر سکیوریتی بە زمانی کوردی.</strong>
-        لێرە بنەما و توڵە گرنگەکان بە شێوەیەکی ڕوون دەناسیت.
-        ئامانجمان فێربوونی بەرگری و بەکارهێنانی بەرپرسیارانەی زانیارییە.
+        <strong>فێربوونی سایبەر سکیوریتی بەرپرسیارانە، بە زمانی کوردی.</strong>
+        ئامرازەکان بناسە، کۆماندەکانیان فێرببە، و باشترین بەرگری بۆ خۆت و سیستەمەکەت دروست بکە.
+        هەموو زانیارییەکان بۆ فێربوون و پاراستنن.
       </p>
       <div class="hero-actions">
-        <a class="button english" href="#tools">Discover the Tools ↓</a>
-        <a class="button secondary english" href="#learning">Start Learning</a>
+        <a class="btn btn-primary" href="#tools">کەشفی ئامرازەکان ↓</a>
+        <a class="btn btn-ghost" href="#path">دەستپێکردن // START</a>
       </div>
       <div class="hero-tags">
-        <span class="tag">NETWORK SECURITY</span>
+        <span class="tag">NETWORK</span>
         <span class="tag">WEB SECURITY</span>
-        <span class="tag">DEFENSIVE LEARNING</span>
+        <span class="tag">LINUX HARDENING</span>
+        <span class="tag">ETHICAL LEARNING</span>
       </div>
     </div>
 
-    <div class="logo-stage">
-      <div class="logo-wrap">
-        <!-- لۆگۆی نوێی جوڵاوی Cyber-Samad؛ هەموو ئەنیمەیشنەکان بە CSS و JavaScript کار دەکەن -->
-        <svg class="logo-svg" viewBox="0 0 640 580" role="img" aria-label="لۆگۆی جوڵاوی Cyber-Samad powered by Ai">
-          <defs>
-            <radialGradient id="brainBg" cx="55%" cy="38%" r="75%">
-              <stop offset="0%" stop-color="#154263"/>
-              <stop offset="65%" stop-color="#0a2439"/>
-              <stop offset="100%" stop-color="#04121f"/>
-            </radialGradient>
-            <linearGradient id="canthusGrad" x1="0.15" y1="0" x2="0.75" y2="1">
-              <stop offset="0%" stop-color="#c9f6ff"/>
-              <stop offset="45%" stop-color="#57d3f7"/>
-              <stop offset="100%" stop-color="#1789bd"/>
-            </linearGradient>
-            <linearGradient id="crescentGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#1b8fd8" stop-opacity=".1"/>
-              <stop offset="30%" stop-color="#2faee8"/>
-              <stop offset="70%" stop-color="#49c9f5"/>
-              <stop offset="100%" stop-color="#a6f1ff"/>
-            </linearGradient>
-            <linearGradient id="wordGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#9beeff"/>
-              <stop offset="50%" stop-color="#4cc4ff"/>
-              <stop offset="100%" stop-color="#9beeff"/>
-            </linearGradient>
-            <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur stdDeviation="4" result="b"/>
-              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-          </defs>
-
-          <!-- ژمارە باینەرییەکان: بە JavaScript دروست دەکرێن و دەجوڵێن -->
-          <g id="binary-layer" aria-hidden="true"></g>
-
-          <!-- بازنەکانی دەرەوەی مێشک -->
-          <circle class="ring-dash" cx="400" cy="212" r="148" fill="none" stroke="#3e9de0" stroke-width="1.5" stroke-dasharray="4 14" opacity=".35"/>
-          <circle class="ring-dash rev" cx="400" cy="212" r="132" fill="none" stroke="#53dafa" stroke-width="1" stroke-dasharray="2 22" opacity=".4"/>
-
-          <!-- مێشکی تۆڕی -->
-          <g class="brain-group">
-            <circle cx="400" cy="212" r="128" fill="url(#brainBg)" stroke="#1d5d8a" stroke-width="2.5"/>
-            <circle class="ring-dash" cx="400" cy="212" r="108" fill="none" stroke="#2b8fd4" stroke-width="1.5" stroke-dasharray="3 9" opacity=".55"/>
-
-            <g class="net-line">
-              <path d="M300 134 350 111 397 93 448 119 480 160 491 213 462 257 423 286 369 273 323 244 294 195Z"/>
-              <path d="m300 134 23 110 74-151 25 193 58-126-130 113-27-132 125 79 43-60"/>
-              <path d="m350 111 72 175 58-126-83-67-74 151-29-110 141-15 56 94"/>
-              <path d="m294 195 103 13 83-48-111 113-46-162 139 102-139-5-73-74"/>
-            </g>
-
-            <g class="net-flow">
-              <path d="M300 134 350 111 397 93 448 119 480 160 491 213 462 257 423 286 369 273 323 244 294 195Z"/>
-              <path d="m300 134 23 110 74-151 25 193 58-126-130 113-27-132 125 79 43-60" style="animation-delay:-1.4s"/>
-              <path d="m350 111 72 175 58-126-83-67-74 151-29-110 141-15 56 94" style="animation-delay:-2.8s"/>
-              <path d="m294 195 103 13 83-48-111 113-46-162 139 102-139-5-73-74" style="animation-delay:-3.6s"/>
-            </g>
-
-            <g fill="#53dafa" filter="url(#glow)">
-              <circle class="net-node" cx="300" cy="134" r="5" style="animation-delay:0s"/>
-              <circle class="net-node" cx="350" cy="111" r="5" style="animation-delay:-.4s"/>
-              <circle class="net-node" cx="397" cy="93" r="5" style="animation-delay:-.8s"/>
-              <circle class="net-node" cx="448" cy="119" r="5" style="animation-delay:-1.2s"/>
-              <circle class="net-node" cx="480" cy="160" r="5" style="animation-delay:-1.6s"/>
-              <circle class="net-node" cx="491" cy="213" r="5" style="animation-delay:-2s"/>
-              <circle class="net-node" cx="462" cy="257" r="5" style="animation-delay:-.2s"/>
-              <circle class="net-node" cx="423" cy="286" r="5" style="animation-delay:-.6s"/>
-              <circle class="net-node" cx="369" cy="273" r="5" style="animation-delay:-1s"/>
-              <circle class="net-node" cx="323" cy="244" r="5" style="animation-delay:-1.4s"/>
-              <circle class="net-node" cx="294" cy="195" r="5" style="animation-delay:-1.8s"/>
-            </g>
-            <g fill="#ff5d91" filter="url(#glow)">
-              <circle class="net-node" cx="350" cy="178" r="4" style="animation-delay:-.5s"/>
-              <circle class="net-node" cx="423" cy="164" r="4" style="animation-delay:-1.1s"/>
-              <circle class="net-node" cx="397" cy="208" r="5" style="animation-delay:-1.7s"/>
-              <circle class="net-node" cx="448" cy="230" r="4" style="animation-delay:-.9s"/>
-              <circle class="net-node" cx="347" cy="231" r="4" style="animation-delay:-1.3s"/>
-            </g>
-
-            <!-- دوودڵەکانی ڕووناکی دەرەوەی مێشک -->
-            <g filter="url(#glow)">
-              <circle class="spark" cx="318" cy="84" r="3" fill="#53dafa"/>
-              <circle class="spark" cx="462" cy="70" r="3" fill="#ff5d91" style="animation-delay:-.7s"/>
-              <circle class="spark" cx="515" cy="118" r="2.5" fill="#53dafa" style="animation-delay:-1.4s"/>
-              <circle class="spark" cx="534" cy="190" r="3" fill="#ff5d91" style="animation-delay:-.4s"/>
-              <circle class="spark" cx="528" cy="268" r="2.5" fill="#53dafa" style="animation-delay:-1.9s"/>
-              <circle class="spark" cx="492" cy="330" r="2.5" fill="#ff5d91" style="animation-delay:-1.1s"/>
-              <circle class="spark" cx="288" cy="72" r="2.5" fill="#ff5d91" style="animation-delay:-2.3s"/>
-            </g>
-          </g>
-
-          <!-- پڕۆفایلی ڕوونی ئێسک (سەرەچاو) -->
-          <g class="canthus-group">
-            <path class="person-shadow"
-              d="M233 125 C191 126 161 153 158 194
-              C156 220 165 238 157 258
-              C150 276 137 288 126 305
-              C117 319 123 331 142 337
-              C153 341 153 354 160 363
-              C166 371 160 382 171 391
-              C181 400 178 414 190 424
-              C205 438 229 440 249 432
-              C267 426 278 412 283 390
-              L297 350 L281 327
-              C269 307 265 290 273 272
-              C286 244 294 214 283 183
-              C274 149 256 129 233 125Z"/>
-            <path class="person-fill"
-              d="M224 138 C190 141 170 164 168 196
-              C166 218 174 239 166 258
-              C159 276 146 291 137 306
-              C130 317 136 324 151 330
-              C165 335 162 350 169 358
-              C176 366 169 378 181 387
-              C190 394 188 408 198 416
-              C211 427 230 428 245 421
-              C260 413 268 399 273 380
-              L289 350 L273 325
-              C260 303 259 285 268 266
-              C281 238 286 211 277 183
-              C269 155 249 139 224 138Z"/>
-            <path class="person-light"
-              d="M193 164 C176 180 175 202 181 223
-              C187 242 181 260 169 280
-              L151 306 C146 313 149 317 160 321
-              C176 327 176 343 181 351
-              C188 363 182 371 194 381
-              C205 390 200 403 214 410
-              C226 416 240 410 249 399
-              C259 386 259 369 252 354
-              C245 339 248 323 258 306
-              C269 286 271 260 268 238
-              C265 204 251 176 230 163
-              C217 155 203 157 193 164Z"/>
-          </g>
-
-          <!-- داسەکەی ژێرەوە -->
-          <g class="crescent-group">
-            <path class="crescent"
-              d="M116 332 C92 400 140 448 225 452 C320 456 430 400 510 312 C430 378 330 420 240 418 C168 416 128 378 116 332 Z"/>
-            <path class="crescent-edge"
-              d="M116 332 C92 400 140 448 225 452 C320 456 430 400 510 312"/>
-          </g>
-
-          <!-- ناوونیشان -->
-          <text class="logo-word" x="320" y="498" text-anchor="middle">Cyber-Samad</text>
-          <text class="logo-caption" x="320" y="540" text-anchor="middle">powered by <tspan class="ai">Ai</tspan></text>
-        </svg>
-
-        <!-- نیشانی فرەزمانی: بە خۆکار دەگۆڕێت -->
-        <div class="lang-ticker" id="lang-ticker">
-          <span class="lang-dot" aria-hidden="true"></span>
-          <span id="lang-word" dir="auto">سڵاو</span>
-        </div>
+    <div class="terminal" aria-label="تێرمیناڵی نمایش">
+      <div class="term-bar">
+        <span class="dot r"></span>
+        <span class="dot y"></span>
+        <span class="dot g"></span>
+        <span class="term-title">samad@cyber: ~</span>
       </div>
+      <div class="term-body" id="term-body" dir="ltr"></div>
     </div>
   </div>
 </section>
 
-<section id="about">
-  <div class="container">
-    <div class="section-head">
-      <div class="kicker">ABOUT THE PLATFORM</div>
-      <h2>فێربوونی بەرپرسیارانە بە زمانی کوردی</h2>
-      <p>سایبەر سکیوریتی تەنها توڵ نییە؛ تێگەیشتنە لە مەترسی، پاراستنی زانیاری و بەکارهێنانی زانیاریی تەکنیکی بە شێوەیەکی یاسایی.</p>
-    </div>
-    <div class="path-grid">
-      <article class="path-card"><div class="step">01 / FOUNDATIONS</div><h3>Security Basics</h3><p>بنەماکانی پاراستنی زانیاری و هەژمارەکان فێر ببە.</p></article>
-      <article class="path-card"><div class="step">02 / NETWORKS</div><h3>Network Security</h3><p>تۆڕ و ڕێگاکانی چاودێری و پاراستنی تێبگە.</p></article>
-      <article class="path-card"><div class="step">03 / WEB</div><h3>Web Security</h3><p>بنەمای پاراستنی ماڵپەڕ و بەرنامەی وێب بناسە.</p></article>
-      <article class="path-card"><div class="step">04 / DEFENSE</div><h3>Defensive Practice</h3><p>فێر ببە نیشانەی مەترسی بناسیت و بەرگری باشتر بکەیت.</p></article>
-    </div>
+<!-- ================= STATS ================= -->
+<section class="stats">
+  <div class="stats-grid container">
+    <div class="stat"><b id="stat-tools">0</b><span>ئامراز و چەمک</span></div>
+    <div class="stat"><b id="stat-cmds">0</b><span>کۆماندی ئامادە</span></div>
+    <div class="stat"><b id="stat-cats">0</b><span>پۆلی جیاواز</span></div>
+    <div class="stat"><b>100%</b><span>بە زمانی کوردی</span></div>
   </div>
 </section>
 
+<!-- ================= TOOLS ================= -->
 <section id="tools">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">CYBERSECURITY TOOLKIT</div>
-      <h2>توڵەکان بناسە</h2>
-      <p>ناوی توڵەکان بە ئینگلیزییە؛ لەسەر هەر توڵێک کرتە بکە بۆ خوێندنەوەی وردەکارییەکە بە کوردی.</p>
+      <div class="kicker">TOOLS &amp; CONCEPTS</div>
+      <h2>ئامرازەکان و چەمکەکان</h2>
+      <p>لەسەر هەر کارتێک کرتە بکە؛ شیکاریی کوردی، کۆماندەکان، سوودەکان و ئاگادارییەکانت بۆ دەکرێتەوە.</p>
     </div>
 
     <div class="tool-controls">
       <div class="filters" role="group" aria-label="Filter tools">
-        <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter" type="button" data-filter="network" aria-pressed="false">Network</button>
-        <button class="filter" type="button" data-filter="web" aria-pressed="false">Web Security</button>
-        <button class="filter" type="button" data-filter="platform" aria-pressed="false">Platforms</button>
-        <button class="filter" type="button" data-filter="concept" aria-pressed="false">Concepts</button>
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">هەموو</button>
+        <button class="filter" type="button" data-filter="network" aria-pressed="false">تۆڕ</button>
+        <button class="filter" type="button" data-filter="web" aria-pressed="false">وێب</button>
+        <button class="filter" type="button" data-filter="concept" aria-pressed="false">چەمک</button>
+        <button class="filter" type="button" data-filter="defense" aria-pressed="false">بەرگری</button>
+        <button class="filter" type="button" data-filter="platform" aria-pressed="false">پلاتفۆرم</button>
       </div>
-      <input class="search" id="tool-search" type="search" placeholder="Search tools..." aria-label="گەڕان بەدوای توڵەکان">
+      <div class="search-wrap">
+        <input class="search" id="tool-search" type="search" placeholder="search tools..." aria-label="گەڕان">
+      </div>
     </div>
 
-    <div class="tool-grid" id="tool-grid">
-      <article class="tool-card" data-category="network">
-        <div class="card-top"><span class="tool-icon">N</span><span class="category">NETWORK</span></div>
-        <h3>Nmap</h3>
-        <p>توڵێکە بۆ ناسینی ئامێر و خزمەتگوزارییەکانی تۆڕێکی مۆڵەتپێدراو. بۆ فێربوون تۆڕی تاقیکردنەوەی خۆت بەکاربهێنە.</p>
-      </article>
-
-      <article class="tool-card" data-category="network">
-        <div class="card-top"><span class="tool-icon">W</span><span class="category">NETWORK</span></div>
-        <h3>Wireshark</h3>
-        <p>یارمەتیدەدات ترافیکی تۆڕ شیکاری بکەیت و کێشەی پەیوەندی بناسیت. تەنها ترافیکی خۆت یان ژینگەی مۆڵەتپێدراو بپشکنە.</p>
-      </article>
-
-      <article class="tool-card" data-category="platform">
-        <div class="card-top"><span class="tool-icon">K</span><span class="category">PLATFORM</span></div>
-        <h3>Kali Linux</h3>
-        <p>سیستەمی کارپێکردنێکی لینوکسە کە توڵی فێرکاری و پشکنینی ئەمنی تێدایە. باشترە لە ماشینێکی مەجازی فێری ببیت.</p>
-      </article>
-
-      <article class="tool-card" data-category="web">
-        <div class="card-top"><span class="tool-icon">B</span><span class="category">WEB SECURITY</span></div>
-        <h3>Burp Suite</h3>
-        <p>توڵێکە بۆ تێگەیشتن لە داواکارییەکانی وێب و پشکنینی بەرنامەی خۆت لە ژینگەیەکی مۆڵەتپێدراو.</p>
-      </article>
-
-      <article class="tool-card" data-category="web">
-        <div class="card-top"><span class="tool-icon">Z</span><span class="category">WEB SECURITY</span></div>
-        <h3>OWASP ZAP</h3>
-        <p>یارمەتیدەری پشکنینی ئاسایشی ماڵپەڕە. تاقیکردنەوەکە تەنها لەسەر ماڵپەڕی خۆت یان تاقیگەی فێرکاری ئەنجام بدە.</p>
-      </article>
-
-      <article class="tool-card" data-category="platform">
-        <div class="card-top"><span class="tool-icon">M</span><span class="category">LAB ONLY</span></div>
-        <h3>Metasploit</h3>
-        <p>چوارچێوەیەکی فێرکاری و پشکنینی ئەمنییە. بەکاریبهێنە تەنها لە تاقیگەی داخراو و سیستەمی مەجازیی خۆتدا.</p>
-      </article>
-
-      <article class="tool-card" data-category="concept">
-        <div class="card-top"><span class="tool-icon">SQL</span><span class="category">WEB CONCEPT</span></div>
-        <h3>SQL Injection</h3>
-        <p>کێشەیەکی بەرنامەسازییە کە لە تێکەڵکردنی ناپارێزراوی داتا و داواکاریی داتابەیسەوە دروست دەبێت. گرنگی بە بەرگری بدە.</p>
-      </article>
-
-      <article class="tool-card" data-category="concept">
-        <div class="card-top"><span class="tool-icon">X</span><span class="category">WEB CONCEPT</span></div>
-        <h3>Cross-Site Scripting (XSS)</h3>
-        <p>جۆرێکە لە کێشەی ماڵپەڕ کە دەتوانێت بەهۆی مامەڵەی ناپارێزراو لەگەڵ ناوەڕۆک ڕووبدات. پاککردنەوە و پاراستنی دەرخستنی ناوەڕۆک گرنگە.</p>
-      </article>
-
-      <article class="tool-card" data-category="network">
-        <div class="card-top"><span class="tool-icon">F</span><span class="category">DEFENSE</span></div>
-        <h3>Firewall &amp; IDS</h3>
-        <p>یارمەتیدەدەن پەیوەندییەکان ڕێکبخرێن و نیشانەی ڕەفتاری گومانلێکراو بناسرێت. ئاگادارکردنەوەکان بە وردی هەڵبسەنگێنە.</p>
-      </article>
-
-      <article class="tool-card" data-category="concept">
-        <div class="card-top"><span class="tool-icon">2FA</span><span class="category">ACCOUNT SAFETY</span></div>
-        <h3>Multi-Factor Authentication</h3>
-        <p>زیادکردنی هەنگاوێکی دڵنیایی بۆ چوونەژوورەوەی هەژمارەکانە. بۆ پاراستنی هەژمارەکانت چوونەژوورەوەی دوو هەنگاوی چالاک بکە.</p>
-      </article>
-
-      <article class="tool-card" data-category="concept">
-        <div class="card-top"><span class="tool-icon">TLS</span><span class="category">ENCRYPTION</span></div>
-        <h3>HTTPS &amp; TLS</h3>
-        <p>پەیوەندیی نێوان وێبگەڕ و ماڵپەڕ بە شێوەیەکی پارێزراوتر دەکات. لە ماڵپەڕەکاندا نیشانی HTTPS بپشکنە.</p>
-      </article>
-
-      <article class="tool-card" data-category="platform">
-        <div class="card-top"><span class="tool-icon">L</span><span class="category">OPERATING SYSTEM</span></div>
-        <h3>Linux Security</h3>
-        <p>بنەمای بەڕێوەبردنی دەسەڵات، نوێکردنەوە و چاودێری سیستەمی لینوکس فێر ببە و پاراستنی ئامێرەکەت بەهێز بکە.</p>
-      </article>
-    </div>
-    <div class="no-results" id="no-results">هیچ توڵێک بەو وشەیە نەدۆزرایەوە؛ وشەیەکی تر تاقی بکەرەوە.</div>
+    <div class="tool-grid" id="tool-grid"></div>
+    <div class="no-results" id="no-results">هیچ ئەنجامێک نەدۆزرایەوە. وشەیەکی تر تاقی بکەرەوە.</div>
   </div>
 </section>
 
-<section id="learning">
+<!-- ================= PATH ================= -->
+<section id="path">
   <div class="container">
     <div class="section-head">
       <div class="kicker">LEARNING PATH</div>
-      <h2>ڕێگای پێشنیارکراوی فێربوون</h2>
-      <p>بە هەنگاو دەست پێ بکە؛ سەرەتا بنەما، دواتر ژینگەی تاقیکردنەوە و پاشان فێربوونی بەرگری.</p>
+      <h2>ڕێگای فێربوون</h2>
+      <p>بەم پێنج هەنگاوە بە ڕێکخراوی بچۆرە ناو جیهانی ئاسایشی سایبەر.</p>
     </div>
     <div class="path-grid">
-      <article class="path-card"><div class="step">STEP 01</div><h3>Learn the Basics</h3><p>بنەمای تۆڕ، سیستەم و پاراستنی زانیاری فێر ببە.</p></article>
-      <article class="path-card"><div class="step">STEP 02</div><h3>Use a Safe Lab</h3><p>تاقیگەی مەجازی و جیاواز لە فایلە گرنگەکانت ئامادە بکە.</p></article>
-      <article class="path-card"><div class="step">STEP 03</div><h3>Practice Defense</h3><p>لەسەر سیستەمی خۆت ڕاپۆرت بخوێنەوە و پاراستن باشتر بکە.</p></article>
-      <article class="path-card"><div class="step">STEP 04</div><h3>Keep Learning</h3><p>زانیارییەکانت نوێ بکەرەوە و تاقیکردنەوەکانت تۆمار بکە.</p></article>
+      <article class="path-card"><span class="path-num">01</span><h3>SECURITY BASICS</h3><p>بنەمای پاراستنی زانیاری، هەژمار و ئامێر فێرببە.</p></article>
+      <article class="path-card"><span class="path-num">02</span><h3>NETWORK</h3><p>پاکێج، پۆرت و پەیوەندییەکانی تۆڕ بناسە.</p></article>
+      <article class="path-card"><span class="path-num">03</span><h3>WEB SECURITY</h3><p>کێشە باوەکانی وێب و چارەسەرەکانیان بزانە.</p></article>
+      <article class="path-card"><span class="path-num">04</span><h3>LINUX HARDENING</h3><p>سیستەمەکەت بە firewall، SSH و ڕێکخستنی باش بپارێزە.</p></article>
+      <article class="path-card"><span class="path-num">05</span><h3>MONITOR &amp; DEFEND</h3><p>لۆگەکان چاودێری بکە و نیشانەی مەترسی بناسە.</p></article>
     </div>
   </div>
 </section>
 
+<!-- ================= SAFETY ================= -->
 <section id="safety">
   <div class="container">
     <div class="safety">
-      <div class="safety-icon" aria-hidden="true">✓</div>
+      <div class="safety-icon" aria-hidden="true">!</div>
       <div>
         <h3>RESPONSIBLE USE</h3>
-        <p>هەر پشکنینێک تەنها لەسەر ئامێر و تۆڕی خۆت، تاقیگەی فێرکاری، یان سیستەمێک ئەنجام بدە کە مۆڵەتی ڕوونت بۆی هەیە. بەبێ مۆڵەت پشکنینی سیستەمی کەسانی تر مەکە.</p>
+        <p>
+          هەموو کۆماند و ئامرازەکانی ئەم پێگەیە تەنها بۆ فێربوون و پاراستنن.
+          تاقیکردنەوە و پشکنین تەنها لەسەر ئامێر و تۆڕی خۆت، تاقیگەی مۆڵەتپێدراو،
+          یان سیستەمێک بکە کە مۆڵەتی ڕوونی خاوەنەکەی هەبێت. پشکنینی سیستەمی کەسانی تر بەبێ مۆڵەت نایاساییە.
+        </p>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ================= FAQ ================= -->
 <section id="faq">
   <div class="container">
-    <div class="section-head"><div class="kicker">FAQ</div><h2>پرسیارە باوەکان</h2></div>
+    <div class="section-head">
+      <div class="kicker">FAQ</div>
+      <h2>پرسیارە باوەکان</h2>
+    </div>
     <div class="faq">
-      <details><summary>Do I need previous experience?</summary><p>نەخێر. لە بنەماوە دەست پێ بکە و هەنگاو بە هەنگاو فێر ببە.</p></details>
-      <details><summary>Can I test any website?</summary><p>نەخێر. تەنها ماڵپەڕی خۆت یان ماڵپەڕێک تاقی بکەرەوە کە مۆڵەتی ڕوونی خاوەنەکەی هەبێت.</p></details>
-      <details><summary>Does this page collect my data?</summary><p>ئەم وێبسایتە فۆڕمی تۆمارکردن و کۆکردنەوەی زانیاریی تێدا نییە. گەڕان و فلتەرکردنی توڵەکان لە ناو وێبگەڕەکەتدا ئەنجام دەدرێت.</p></details>
+      <details>
+        <summary>ئایا پێویستم بە ئەزموونی پێشوو هەیە؟</summary>
+        <p>نەخێر. بە بنەمایەکانی سادە دەست پێ بکە، پاشان بچۆرە سەر تۆڕ، وێب و ڕێکخستنی سێرڤەر.</p>
+      </details>
+      <details>
+        <summary>ئایا دەتوانم ئەم کۆماندانە لەسەر هەر ماڵپەڕێک بەکاربهێنم؟</summary>
+        <p>نەخێر. تەنها ماڵپەڕ و سیستەمی خۆت یان ئەوەی مۆڵەتی ڕوونت پێی هەیە. ئەم کۆماندانە بۆ فێربوون و بەرگرییە.</p>
+      </details>
+      <details>
+        <summary>بۆچی لە هەندێک کۆماند داواکراوە "localhost" بەکاربهێنم؟</summary>
+        <p>چونکە localhost (127.0.0.1) سیستەمی خۆتە و هەرگیز زیانی بۆ کەسانی تر نییە؛ باشترین شوێنە بۆ تاقیکردنەوە.</p>
+      </details>
+      <details>
+        <summary>ئایا ئەم پێگەیە زانیارییەکانم کۆدەکاتەوە؟</summary>
+        <p>نەخێر. هەموو گەڕان و فلتەرکردن لە ناو وێبگەڕەکەی خۆتدا ئەنجام دەدرێت، هیچ سێرڤەرێک زانیاریی تێدا نییە.</p>
+      </details>
+      <details>
+        <summary>لە کوێیەوە دەست پێبکەم؟</summary>
+        <p>بچۆرە بەشی "تۆڕ" و Nmap، Wireshark و tcpdump بناسە؛ پاشان "وێب" و "بەرگری".</p>
+      </details>
     </div>
   </div>
 </section>
 
+<!-- ================= CTA ================= -->
 <section>
   <div class="container">
     <div class="cta">
-      <h2>Learn Security. Build Better Defense.</h2>
+      <h2>Learn Security. Build Defense.</h2>
       <p>زانیاریی دروست و ڕەفتاری بەرپرسیارانە بنەمای پاراستنی دیجیتاڵن.</p>
-      <a class="button english" href="#tools">Explore the Tools ↑</a>
+      <a class="btn btn-primary" href="#tools">گەڕانەوە بۆ ئامرازەکان ↑</a>
     </div>
   </div>
 </section>
@@ -648,168 +721,765 @@ dialog p{color:var(--muted);font-size:14px}
 
 <footer>
   <div class="footer-row container">
-    <span class="footer-name">Cyber-Samad</span>
+    <span class="footer-name">Cyber<span>-Samad</span></span>
+    <span class="footer-lang" id="footer-lang" dir="ltr">سڵاو</span>
     <span>ئاسایش · فێربوون · بەرپرسیاری</span>
-    <span>ناوەڕۆک بۆ فێربوونی بەرگریی یاساییە.</span>
   </div>
 </footer>
 
-<dialog id="tool-dialog" aria-labelledby="dialog-title">
-  <div class="dialog-top">
-    <span class="dialog-label">TOOL DETAILS</span>
-    <button class="dialog-close" id="dialog-close" type="button">داخستن ✕</button>
+<!-- ================= MODAL ================= -->
+<dialog id="modal" aria-labelledby="modal-name">
+  <div class="modal-bar">
+    <span class="m-dots">
+      <i style="background:#ff5f57"></i>
+      <i style="background:#febc2e"></i>
+      <i style="background:#28c840"></i>
+    </span>
+    <span class="modal-title" id="modal-window-title">tool --details</span>
+    <button class="modal-close" id="modal-close" type="button">بەستن ✕</button>
   </div>
-  <h2 id="dialog-title"></h2>
-  <p id="dialog-description"></p>
-  <p id="dialog-details"></p>
-  <p class="dialog-safety">تەنها لەسەر سیستەمی خۆت، تاقیگەی فێرکاری، یان بە مۆڵەتی ڕوون تاقی بکەرەوە.</p>
+  <div class="modal-body" id="modal-body"></div>
 </dialog>
 
 <script>
-(() => {
-  /* ---------- 1) دروستکردنی ژمارە باینەرییە جوڵاوەکان ---------- */
-  (function buildBinary() {
-    const layer = document.getElementById("binary-layer");
-    if (!layer) return;
-    const NS = "http://www.w3.org/2000/svg";
-    // PRNGـی سادە بۆ ئەوەی هەموو جارێک دیمەنێکی خۆش و جێگیر بێت
-    let seed = 20261222;
-    const rnd = () => {
-      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
-      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
+/* ============================================================
+   Cyber-Samad — داتای ئامرازەکان و چەمکەکان
+   ============================================================ */
+const TOOLS = [
+  /* -------------------- NETWORK -------------------- */
+  {
+    id:"nmap",
+    name:"Nmap",
+    cat:"network",
+    catLabel:"NETWORK",
+    level:"سەرەتایی",
+    icon:"N",
+    tag:"نەخشەکێشانی تۆڕ و ناسینی خزمەتگوزارییەکان",
+    desc:"Nmap (Network Mapper) یەکێکە لە گرنگترین ئامرازەکانی ئاسایشی تۆڕ. بەکاری دەهێنرێت بۆ دۆزینەوەی ئامێرە چالاکەکان لەناو تۆڕێکدا، ناسینی پۆرتە کراوەکان، و دیاریکردنی جۆر و وەشانی خزمەتگوزارییەکان. لە ڕووی بەرگرییەوە، Nmap یارمەتی شارەزایانی ئاسایش دەدات بزانن چی لە تۆڕەکەیاندا کراوەیە و کوێ پێویستی بە داخستن یان سنووردارکردنە. تاقیکردنەوە لەسەر تۆڕی خۆت و تاقیگە زۆر باشترین ڕێگایە بۆ فێربوون.",
+    commands:[
+      {label:"پشکنینی پۆرتەکانی ئامێرێکی ناوخۆیی", code:"nmap 192.168.1.10", note:"پۆرتە کراوەکانی ئامێرێک لە تۆڕی خۆت پیشان دەدات."},
+      {label:"دۆزینەوەی ئامێرە چالاکەکان لە تۆڕی ماڵەوە", code:"nmap -sn 192.168.1.0/24", note:"تەنها ئامێرە زیندووەکان دەدۆزێتەوە بەبێ پشکنینی پۆرت."},
+      {label:"ناسینی وەشانی خزمەتگوزارییەکان", code:"nmap -sV -p 22,80,443 192.168.1.10", note:"-sV هەوڵ دەدات جۆر و وەشانی خزمەتگوزاری دیاری بکات."},
+      {label:"پشکنینی هەموو پۆرتەکان", code:"nmap -p- 192.168.1.10", note:"هەموو ٦٥٥٣٥ پۆرتەکە دەپشکنێت؛ کاتی زیاتری دەوێت."},
+      {label:"پشکنینی پێشکەوتوو لە تاقیگەدا", code:"nmap -A -T4 192.168.1.10", note:"سیستەم، وەشان و هەندێک زانیاریی تر کۆدەکاتەوە؛ تەنها لەسەر سیستەمی خۆت."},
+      {label:"هەڵگرتنی ئەنجام لە فایلێکدا", code:"nmap -sV 192.168.1.10 -oN scan-result.txt", note:"ئەنجامەکان بۆ ڕاپۆرتی دواتر هەڵدەگیرێن."},
+      {label:"بەکارهێنانی NSE scripts لە تاقیگە", code:"nmap --script vuln 192.168.1.10", note:"سکریپتەکانی NSE کێشە دیاریکراوەکان دەپشکنن؛ تەنها لەسەر سیستەمی خۆت."}
+    ],
+    benefits:[
+      "دۆزینەوەی ئامێرە نەناسراوەکان لە تۆڕدا",
+      "بینینی پۆرت و خزمەتگوزارییە کراوەکەکان",
+      "یارمەتی دانانی ڕێسای firewall",
+      "ڕاپۆرتی ڕوون بۆ پشکنینی تاقیگە"
+    ],
+    notes:[
+      "پشکنینی تۆڕی کەسانی تر بەبێ مۆڵەت نایاساییە",
+      "هەندێک سکریپت دەتوانن سیستەم سست بکەن؛ بە وریایی بەکاربهێنە",
+      "لە تۆڕی گشتی پشکنین دەتوانرێت وەک هێرش هەژمار بکرێت"
+    ]
+  },
+  {
+    id:"wireshark",
+    name:"Wireshark",
+    cat:"network",
+    catLabel:"NETWORK",
+    level:"مامناوەند",
+    icon:"W",
+    tag:"شیکەرەوەی پاکێجی تۆڕ",
+    desc:"Wireshark ئامرازێکی بەهێزە بۆ هەڵگرتن و شیکردنەوەی پاکێجەکانی تۆڕ. بەکاری دەهێنرێت بۆ تێگەیشتن لەوەی کە لەناو تۆڕدا چی ڕوودەدات: پەیوەندییەکان، داواکارییەکانی HTTP/DNS و کێشەکانی پەیوەندی. فلتەرەکان (display filters) یارمەتیت دەدەن بە خێرایی ئەو داتایە بدۆزیتەوە کە گرنگە. گرنگ: ترافیکی کەسانی تر بەبێ مۆڵەت مەگرە.",
+    commands:[
+      {label:"فلتەری IP", code:'ip.addr == 192.168.1.10', note:"هەموو پاکێجەکانی نێوان ئەم IPـە و ئامێرەکەت پیشان دەدات."},
+      {label:"فلتەری پۆرتی 443", code:'tcp.port == 443', note:"ترافیکی HTTPS."},
+      {label:"فلتەری داواکاری HTTP", code:'http.request.method == "GET"', note:"تەنها داواکارییەکانی GET."},
+      {label:"فلتەری DNS", code:'dns', note:"داواکارییەکانی ناوی domain."},
+      {label:"فلتەری SYN بێ ACK", code:'tcp.flags.syn == 1 && tcp.flags.ack == 0', note:"دەتوانێت یارمەتی ناسینی هەوڵی پشکنینی پۆرت بدات."},
+      {label:"هەڵگرتنی ترافیک بە tshark", code:'sudo tshark -i eth0 -f "port 443" -w capture.pcapng', note:"وەشانی فەرمانیی Wireshark بۆ هەڵگرتنی ترافیک."},
+      {label:"خوێندنەوەی فایلی هەڵگیراو", code:'tshark -r capture.pcapng -Y "http"', note:"فیلتەرکردنی فایلەکە بە فلتەری display."}
+    ],
+    benefits:[
+      "بینینی ڕاستەقینەی ترافیکی تۆڕ",
+      "دۆزینەوەی کێشەی پەیوەندی و کاتی وەڵام",
+      "ناسینی پاکێجە نامۆکان",
+      "فێربوونی پڕۆتۆکۆلەکانی وەک TCP، DNS و HTTP"
+    ],
+    notes:[
+      "ترافیکی HTTPS داواکراوە بێ کلیلەکان ناخوێندرێتەوە",
+      "تەنها ترافیکی خۆت یان تۆڕی مۆڵەتپێدراو بپشکنە",
+      "فایلی pcap دەتوانێت زانیاریی تایبەت لەخۆبگرێت؛ بە وریایی پارێزە"
+    ]
+  },
+  {
+    id:"tcpdump",
+    name:"tcpdump",
+    cat:"network",
+    catLabel:"NETWORK",
+    level:"مامناوەند",
+    icon:"T",
+    tag:"هەڵگرتنی پاکێج لە تێرمیناڵ",
+    desc:"tcpdump ئامرازێکی فەرمانیی بەهێزە بۆ هەڵگرتن و بینینی پاکێجەکانی تۆڕ لەسەر لینوکس. سوودی ئەوەیە کە بەبێ ڕووکاری گرافیکی، لەسەر سێرڤەرەکانیش کار دەکات. بە فلتەرەکانی سادە دەتوانیت تەنها پۆرت، IP یان پڕۆتۆکۆلێکی دیاریکراو ببینیت. زۆر جار لەگەڵ Wireshark بەکاردێت: بە tcpdump ترافیک هەڵدەگریت و پاشان فایلەکە لە Wireshark شیکدەکەیت.",
+    commands:[
+      {label:"بینینی هەموو ترافیکی کارتێک", code:"sudo tcpdump -i eth0", note:"پێویستی بە دەسەڵاتی root هەیە."},
+      {label:"فلتەرکردن بە پۆرت", code:"sudo tcpdump -i any -n port 443", note:"-n ناوەکان ناگۆڕێت بۆ IP."},
+      {label:"هەڵگرتن لە فایلی pcap", code:"sudo tcpdump -i eth0 -w capture.pcap", note:"بۆ شیکردنەوەی دواتر بە Wireshark."},
+      {label:"خوێندنەوەی فایلی pcap", code:"sudo tcpdump -r capture.pcap -nn", note:"-nn واتە نە DNS نە پۆرت ناگۆڕێت."},
+      {label:"بینینی ناوەڕۆکی HTTP بە دەق", code:"sudo tcpdump -i eth0 -A port 80", note:"-A ناوەڕۆکی ASCII پیشان دەدات."},
+      {label:"هەڵگرتنی تەنها ۲۰ پاکێج", code:"sudo tcpdump -i eth0 -c 20 -n", note:"-c ژمارەی پاکێجەکان سنووردار دەکات."}
+    ],
+    benefits:[
+      "کارکردن لەسەر سێرڤەری بێ ڕووکاری گرافیکی",
+      "هەڵگرتنی ترافیک بۆ شیکردنەوەی دواتر",
+      "فلتەرکردنی خێرا بە پۆرت و IP",
+      "کێشەدۆزینەوەی پەیوەندییەکان"
+    ],
+    notes:[
+      "پێویستی بە دەسەڵاتی sudo هەیە",
+      "زانیاریی هەستیار لەناو پاکێجەکاندا دەتوانێت بێت",
+      "تەنها ترافیکی خۆت هەڵبگرە"
+    ]
+  },
+  {
+    id:"netcat",
+    name:"Netcat",
+    cat:"network",
+    catLabel:"NETWORK",
+    level:"سەرەتایی",
+    icon:"NC",
+    tag:"چەقۆی سویسی تۆڕ",
+    desc:"Netcat (nc) ئامرازێکی سادە و بەهێزە بۆ کارکردن لەگەڵ پەیوەندییەکانی TCP و UDP. بەکاری دەهێنرێت بۆ تاقیکردنەوەی پۆرتەکان، ناردنی داتای سادە، گوێگرتن لەسەر پۆرتێک و تاقیکردنەوەی خزمەتگوزارییەکان. زۆر جار لە تاقیگەدا بەکاردێت بۆ تێگەیشتن لە چۆنیەتی پەیوەندیی تۆڕ.",
+    commands:[
+      {label:"تاقیکردنەوەی پەیوەندی بە پۆرتێک", code:"nc -zv 192.168.1.10 22", note:"-z تەنها پەیوەندی تاقی دەکاتەوە بێ ئەوەی داتا بنێرێت."},
+      {label:"پشکنینی مەودایەک لە پۆرت", code:"nc -zv 192.168.1.10 80-90", note:"بۆ زانینی کامیان کراوەن."},
+      {label:"گوێگرتن لەسەر پۆرتێکی ناوخۆیی", code:"nc -l 9000", note:"بۆ تاقیکردنەوەی پەیوەندی لەسەر ئامێری خۆت."},
+      {label:"ناردنی داتای سادە بۆ خۆت", code:"echo \"hello\" | nc 127.0.0.1 9000", note:"لە تێرمیناڵێکی ترەوە دەنێردرێت."},
+      {label:"خوێندنەوەی bannerـی خزمەتگوزاری", code:"nc -v 192.168.1.10 22", note:"لەوانەیە وەشانی خزمەتگوزاری پیشان بدات."},
+      {label:"تاقیکردنەوەی UDP", code:"nc -u -zv 8.8.8.8 53", note:"تاقیکردنەوەی گەیشتن بە خزمەتگوزاری DNS."}
+    ],
+    benefits:[
+      "تاقیکردنەوەی خێرای پۆرتەکان",
+      "تێگەیشتن لە TCP و UDP",
+      "سادەیی و بەردەستبوون لە هەموو لینوکسێکدا",
+      "یارمەتی تاقیکردنەوەی سێرڤەری خۆت"
+    ],
+    notes:[
+      "بەکاری مەهێنە بۆ چوونە ناو سیستەمی کەسانی تر",
+      "لە تۆڕی گشتی گوێگرتن لەسەر پۆرت ڕەنگە مەترسیی ئاسایشی هەبێت",
+      "هەمیشە پۆرتی گوێگرتن دابخە کاتێک کارت تەواو بوو"
+    ]
+  },
 
-    for (let c = 0; c < 18; c++) {
-      const col = document.createElementNS(NS, "g");
-      const red = rnd() < 0.34;
-      col.setAttribute("class", "bit-col" + (red ? " red" : ""));
-      const dur = 7 + rnd() * 7;
-      col.style.animationDuration = dur.toFixed(2) + "s";
-      col.style.animationDelay = "-" + (rnd() * dur).toFixed(2) + "s";
+  /* -------------------- WEB -------------------- */
+  {
+    id:"curl",
+    name:"cURL",
+    cat:"web",
+    catLabel:"WEB",
+    level:"سەرەتایی",
+    icon:"C",
+    tag:"ناردنی داواکاری HTTP لە تێرمیناڵ",
+    desc:"curl ئامرازێکی بنەڕەتییە بۆ ناردنی داواکاریی HTTP/HTTPS و پڕۆتۆکۆلەکانی تر. زۆر بەکاردێت بۆ تاقیکردنەوەی API، بینینی headerـەکان، پشکنینی وەڵامەکان و تاقیکردنەوەی ماڵپەڕی خۆت. زۆر جار یەکەم ئامرازی تاقیکردنەوەیە کاتێک دەتەوێت بزانیت سێرڤەرێک چۆن وەڵام دەداتەوە.",
+    commands:[
+      {label:"بینینی headerـەکانی وەڵام", code:"curl -I https://example.com", note:"-I تەنها headerـەکان دەهێنێت."},
+      {label:"بینینی وردەکاریی TLS", code:"curl -vI https://example.com", note:"زانیاریی دەستپێکردنی TLS و headerـەکان."},
+      {label:"تەنها کۆدی وەڵام", code:"curl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com", note:"بۆ زانینی 200، 404، 500 ..."},
+      {label:"بینینی ناوەڕۆکی وەڵام", code:"curl -s https://example.com | head -n 20", note:"دەقی HTML پیشان دەدات."},
+      {label:"ناردنی JSON بۆ APIـی خۆت", code:"curl -X POST -H \"Content-Type: application/json\" -d '{\"name\":\"test\"}' http://localhost:8080/api", note:"تەنها بۆ ئەندپۆینتی خۆت."},
+      {label:"تاقیکردنەوە لە ڕێگەی proxyـی ناوخۆیی", code:"curl -x http://127.0.0.1:8080 https://localhost:8443", note:"بۆ تاقیکردنەوەی Burp Suite."},
+      {label:"بینینی security headers", code:"curl -sD - -o /dev/null https://example.com", note:"HSTS، CSP، X-Frame-Options ..."}
+    ],
+    benefits:[
+      "تاقیکردنەوەی خێرای API",
+      "بینینی headerـەکانی ئاسایش",
+      "تێگەیشتن لە داواکاری و وەڵامی HTTP",
+      "بەردەست لەسەر هەموو سیستەمەکان"
+    ],
+    notes:[
+      "داتای هەستیار وەک وشەی نهێنی لە کۆمانددا مەدانێ",
+      "تەنها ئەندپۆینتی خۆت تاقی بکەرەوە",
+      "هەندێک ماڵپەڕ داواکاریی بێ header یان بێ user-agent ڕەت دەکەنەوە"
+    ]
+  },
+  {
+    id:"zap",
+    name:"OWASP ZAP",
+    cat:"web",
+    catLabel:"WEB SECURITY",
+    level:"مامناوەند",
+    icon:"Z",
+    tag:"پشکنینی ئاسایشی ماڵپەڕ",
+    desc:"OWASP ZAP ئامرازێکی سەرچاوەکراوەیە بۆ پشکنینی ئاسایشی بەرنامەکانی وێب. بە شێوەی خۆکار یا نیمچە خۆکار ماڵپەڕەکەت پشکنین دەکات و ڕاپۆرتێکی کێشەکان دەدات: headerـە لاوازەکان، cookieـی ناپارێزراو، کێشەی CSP و زۆری تر. سوودی گەورەی ئەوەیە کە دەتوانیت لەسەر ماڵپەڕی خۆت لە ژینگەی ناوخۆیی بیپشکنیت و پاشان چارەسەر بکەیت.",
+    commands:[
+      {label:"پشکنینی خێرا بە Docker", code:"docker run --rm -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:8080", note:"تەنها ماڵپەڕی ناوخۆیی خۆت."},
+      {label:"پشکنینی تەواو لەگەڵ ڕاپۆرت", code:"docker run --rm -v \"$(pwd):/zap/wrk/:rw\" -t ghcr.io/zaproxy/zaproxy:stable zap-full-scan.py -t http://localhost:8080 -r report.html", note:"ڕاپۆرتی HTML لە فۆڵدەری ئێستا هەڵدەگرێت."},
+      {label:"دەستپێکردنی ZAP وەک daemon", code:"zaproxy -daemon -host 127.0.0.1 -port 8090", note:"بۆ بەکارهێنان لە ڕێگەی API."},
+      {label:"پشکنینی API", code:"docker run --rm -t ghcr.io/zaproxy/zaproxy:stable zap-api-scan.py -t http://localhost:8080/openapi.json -f openapi", note:"بۆ APIـی خۆت کە OpenAPI هەیە."}
+    ],
+    benefits:[
+      "دۆزینەوەی کێشە باوەکانی وێب",
+      "ڕاپۆرتی ڕوون بۆ چارەسەرکردن",
+      "پشتگیری لە CI/CD بۆ دڵنیایی بەردەوام",
+      "سەرچاوەکراوە و بێ خەرجی"
+    ],
+    notes:[
+      "پشکنینی ماڵپەڕی کەسانی تر بەبێ مۆڵەت نایاساییە",
+      "هەندێک پشکنین دەتوانن بارگرانی لەسەر سێرڤەر دروست بکەن",
+      "ڕاپۆرتەکان بە وریایی پێداچوونەوە بکەن؛ هەموو ئاگادارییەک کێشە نییە"
+    ]
+  },
+  {
+    id:"burp",
+    name:"Burp Suite",
+    cat:"web",
+    catLabel:"WEB SECURITY",
+    level:"مامناوەند",
+    icon:"B",
+    tag:"proxyـی تاقیکردنەوەی وێب",
+    desc:"Burp Suite ئامرازێکی ناودارە بۆ تاقیکردنەوەی ئاسایشی وێب. وەک proxyـێک لە نێوان وێبگەڕ و ماڵپەڕ دادەنیشێت و ڕێگەت پێدەدات داواکارییەکان ببینی و دەستکاری بکەیت. بەشەکانی وەک Proxy، Repeater و Intruder یارمەتیت دەدەن بە وردی تێبگەیت کە ماڵپەڕەکە چۆن کار دەکات. Community Edition بەخۆڕاییە.",
+    commands:[
+      {label:"دەستپێکردنی Community Edition", code:"java -jar burpsuite_community.jar", note:"پێویستە Java دابمەزرێت."},
+      {label:"تاقیکردنەوەی proxy", code:"curl -x http://127.0.0.1:8080 http://localhost:8080", note:"داواکارییەکە بە Burp تێدەپەڕێت."},
+      {label:"ڕێکخستنی وێبگەڕ", code:"Proxy: 127.0.0.1 — Port: 8080", note:"لە ڕێکخستنی proxyـی وێبگەڕ یان FoxyProxy."},
+      {label:"دەستگەیشتن بە CA بۆ HTTPS", code:"http://burp", note:"CA certificate دابگرە و متمانەپێی بکە بۆ تاقیکردنەوەی HTTPS."}
+    ],
+    benefits:[
+      "بینینی و دەستکاریکردنی داواکارییەکان",
+      "تێگەیشتن لە لاگێکی ماڵپەڕ",
+      "Repeater بۆ دووبارەکردنەوەی داواکاری",
+      "یارمەتی فێربوونی HTTP و session"
+    ],
+    notes:[
+      "تەنها ماڵپەڕی خۆت یان مۆڵەتپێدراو",
+      "Intruder لە وەشانی Community سنووردارە",
+      "هەرگیز زانیاریی هەستیاری لە ڕاپۆرتدا مەهێڵە"
+    ]
+  },
 
-      const count = 4 + Math.floor(rnd() * 3);
-      for (let k = 0; k < count; k++) {
-        const t = document.createElementNS(NS, "text");
-        t.setAttribute("x", (6 + c * 36 + rnd() * 12).toFixed(0));
-        t.setAttribute("y", (30 + rnd() * 500).toFixed(0));
-        const bits = 1 + Math.floor(rnd() * 4);
-        let s = "";
-        for (let b = 0; b < bits; b++) s += rnd() < 0.5 ? "0" : "1";
-        t.textContent = s;
-        t.style.opacity = (0.3 + rnd() * 0.55).toFixed(2);
-        col.appendChild(t);
+  /* -------------------- CONCEPTS -------------------- */
+  {
+    id:"sqli",
+    name:"SQL Injection",
+    cat:"concept",
+    catLabel:"WEB CONCEPT",
+    level:"مامناوەند",
+    icon:"SQL",
+    tag:"کێشەی تێکەڵکردنی داتا لەگەڵ داواکاری",
+    desc:"SQL Injection کێشەیەکی بەرنامەسازییە کە کاتێک ڕوودەدات بەکارهێنەر دەتوانێت داتای خۆی تێکەڵ بکات لەگەڵ داواکارییەکەی داتابەیس. ئەنجامەکە دەتوانێت خوێندنەوەی ناپارێزراوی داتا، گۆڕینی زانیاری یان تێکدانی سیستەم بێت. چارەسەرە بنەڕەتییەکە بەکارهێنانیونە (Prepared Statements) و سنووردارکردنی دەسەڵاتی داتابەیسە، نەک هەوڵی "پاککردنەوەی"' دەق بە دەستی.",
+    commands:[
+      {label:"نموونەی کۆدی لاواز (PHP)", code:"$sql = \"SELECT * FROM users WHERE id = \" . $_GET['id'];", note:"بەکارهێنەر دەتوانێت ناوەڕۆکی داواکاری بگۆڕێت."},
+      {label:"چارەسەری پارێزراو بە Prepared Statement", code:"$stmt = $pdo->prepare(\"SELECT * FROM users WHERE id = ?\");\n$stmt->execute([$_GET['id']]);\n$user = $stmt->fetch();", note:"داتا وەک پارامێتەر دەنێردرێت، نەک وەک کۆد."},
+      {label:"دروستکردنی بەکارهێنەری داتابەیس بە کەمترین دەسەڵات", code:"CREATE USER 'appuser'@'localhost' IDENTIFIED BY 'StrongPass!123';\nGRANT SELECT, INSERT, UPDATE ON appdb.* TO 'appuser'@'localhost';\nFLUSH PRIVILEGES;", note:"تەنها ئەو مافانەی پێویستن بدرێت."},
+      {label:"سەیرکردنی مافەکان", code:"SHOW GRANTS FOR 'appuser'@'localhost';", note:"دڵنیابەرەوە کە هیچ مافی زیادە نییە."},
+      {label:"ڕێکخستنی هەڵەکان", code:"$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);", note:"هەڵەکانی داتابەیس بۆ بەکارهێنەر پیشان مەدە."}
+    ],
+    benefits:[
+      "تێگەیشتن لە بنەمای داواکاریی SQL",
+      "ناسینی ئیرۆری باوی بەرنامەسازی وێب",
+      "فێربوونی پرەنسیپی کەمترین دەسەڵات",
+      "دروستکردنی کۆدی پارێزراو لە پڕۆژەکاندا"
+    ],
+    notes:[
+      "هەرگیز داتای بەکارهێنەر ڕاستەوخۆ لەگەڵ SQL تێکەڵ مەکە",
+      "دەسەڵاتی بەکارهێنەری ئەپ سنووردار بکە",
+      "پشکنین تەنها لەسەر ئەپی خۆت ئەنجام بدە"
+    ]
+  },
+  {
+    id:"xss",
+    name:"Cross-Site Scripting (XSS)",
+    cat:"concept",
+    catLabel:"WEB CONCEPT",
+    level:"مامناوەند",
+    icon:"XSS",
+    tag:"جێبەجێکردنی کۆدی ناپارێزراو لە وێبگەڕ",
+    desc:"XSS کێشەیەکە کە تێیدا ناوەڕۆکی ناپارێزراو لە ماڵپەڕێکدا وەک کۆدی JavaScript جێبەجێ دەکرێت. ئەمە دەتوانێت ئەنجامی ناخۆش هەبێت: دزینی session، گۆڕینی ناوەڕۆکی پەڕە، یان ناردنی داواکاری بە ناوی بەکارهێنەرەوە. بەرگری باش لەسەر سەرەتای کۆدەوە دەست پێدەکات: پاککردنەوە یان کۆدکردنی دەرخستن، پاراستنی cookie و CSP.",
+    commands:[
+      {label:"پاراستنی ناوەڕۆک لە PHP", code:"echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');", note:"نیشانەکانی HTML دەگۆڕێت بۆ کۆدی پارێزراو."},
+      {label:"دانانی ناوەڕۆک لە JavaScript", code:"element.textContent = userInput;", note:"textContent وەک کۆد جێبەجێ نابێت، بە پێچەوانەی innerHTML."},
+      {label:"Headerـی CSP", code:"Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'", note:"سنووردارکردنی سەرچاوەکانی سکریپت."},
+      {label:"CSP لە Nginx", code:"add_header Content-Security-Policy \"default-src 'self'; script-src 'self'\" always;", note:"لە ڕێکخستنی سێرڤەردا زیاد بکرێت."},
+      {label:"Cookie بە HttpOnly و Secure", code:"Set-Cookie: session=abc123; HttpOnly; Secure; SameSite=Strict", note:"ڕێگە نادات JavaScript کۆکی بخوێنێتەوە."},
+      {label:"Helmet لە Express", code:"app.use(helmet.contentSecurityPolicy());", note:"یارمەتیدەری ڕێکخستنی headerـەکانی ئەمنی."}
+    ],
+    benefits:[
+      "تێگەیشتن لە جۆرەکانی XSS",
+      "پاراستنی هەژمار و sessionـی بەکارهێنەر",
+      "بەکارهێنانی CSP بۆ قەدەغەکردنی سکریپتی نەناسراو",
+      "نووسینی کۆدی وێب بە ڕێگای پارێزراو"
+    ],
+    notes:[
+      "هەرگیز innerHTML بە داتای بەکارهێنەر مەپڕێژە",
+      "Cookies بە HttpOnly و Secure دانێن",
+      "زانیاریی بەکارهێنەر هەمیشە کۆد بکە بەپێی شوێنی دەرخستن"
+    ]
+  },
+  {
+    id:"password",
+    name:"Password Security",
+    cat:"concept",
+    catLabel:"ACCOUNT SAFETY",
+    level:"سەرەتایی",
+    icon:"🔑",
+    tag:"وشەی نهێنی بەهێز و hashکردن",
+    desc:"وشەی نهێنی بەهێز یەکەم بەرگریی هەژمارەکانە. گرنگە تێبگەیت کە سێرڤەرەکان نابێت وشەی نهێنی وەک دەق هەڵبگرن؛ پێویستە بە الگۆریتمێکی پارێزراو وەک bcrypt یان Argon2 hash بکرێن. هەروەها دوو هەنگاوی چوونەژوورەوە (2FA) یارمەتیدەدات تەنانەت ئەگەر وشەی نهێنی بدزرێت، هەژمارەکەت بە ئاسانی نەکرێتەوە.",
+    commands:[
+      {label:"دروستکردنی وشەی نهێنی بەهێز", code:"openssl rand -base64 24", note:"٢٤ بایت لە خاوکردنەوەی ئارەزوومەندانە پرۆدەکات."},
+      {label:"دروستکردنی چەند وشەی نهێنی بەکەڵک", code:"pwgen -s 20 5", note:"پێویستە pwgen دابمەزرێت."},
+      {label:"hashکردنی وشەی نهێنی", code:"openssl passwd -6 \"YourStrongPassword\"", note:"SHA-512 crypt؛ بۆ تێگەیشتن لە hash."},
+      {label:"دروستکردنی token بە Python", code:"python3 -c \"import secrets; print(secrets.token_urlsafe(24))\"", note:"بۆ token و کلیلەکان."},
+      {label:"hashکردن بە bcrypt", code:"python3 -c \"import bcrypt; print(bcrypt.hashpw(b'StrongPass', bcrypt.gensalt()).decode())\"", note:"bcrypt دابمەزرێت؛ بۆ بەرنامەکانی ڕاستەقینە باشترە."},
+      {label:"پێداویستییەکانی وشەی نهێنی PAM", code:"sudo apt install -y libpam-pwquality", note:"لەگەڵ /etc/security/pwquality.conf ڕێک بخە."}
+    ],
+    benefits:[
+      "پاراستنی هەژمارەکان لە مەترسی",
+      "تێگەیشتن لە hash و salt",
+      "بەکارهێنانی 2FA و کلیلەکان",
+      "دروستکردنی وشەی نهێنی نەشیاو بۆ پێشبینیکردن"
+    ],
+    notes:[
+      "هـەرگیز وشەی نهێنی وەک دەق لە داتابەیس مەهێڵە",
+      "وشەی نهێنی یەکسان بۆ چەند بەش مەبەکارهێنە",
+      "هەرگیز وشەی نهێنی لە کۆمانددا لە مێژووی shel مەهێڵە"
+    ]
+  },
+  {
+    id:"tls",
+    name:"HTTPS & TLS",
+    cat:"concept",
+    catLabel:"ENCRYPTION",
+    level:"سەرەتایی",
+    icon:"TLS",
+    tag:"پەیوەندیی پارێزراو لەگەڵ ماڵپەڕ",
+    desc:"HTTPS پەیوەندیی نێوان وێبگەڕ و ماڵپەڕ بە TLS پارێزراو دەکات. TLS دەبێتە هۆی کۆدکردنی داتا لەڕێگاوە، ناسینەوەی سێرڤەر بە certificate و پێشگرتن لە دەستکاریکردن. هەروەها گرنگە تێبگەیت کە HTTPS بە تەنها واتای 'ماڵپەڕەکە پارێزراوە' نییە؛ دەبێت certificate و ناونیشانەکەش بپشکنیت.",
+    commands:[
+      {label:"دروستکردنی certificateـی خۆجێیی", code:"openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes -subj \"/CN=localhost\"", note:"بۆ تاقیکردنەوەی ناوخۆیی."},
+      {label:"پشکنینی certificateـی ماڵپەڕ", code:"openssl s_client -connect example.com:443 -servername example.com", note:"زنجیرەی certificate و زانیاریی handshake پیشان دەدات."},
+      {label:"خوێندنەوەی زانیاریی certificate", code:"openssl x509 -in cert.pem -noout -text", note:"بەروار، issuer و مەودای دروستی."},
+      {label:"وەرگرتنی certificate بە Let's Encrypt", code:"sudo certbot --nginx -d example.com -d www.example.com", note:"بۆ ماڵپەڕی ڕاستەقینە."},
+      {label:"تاقیکردنەوەی نوێکردنەوە", code:"sudo certbot renew --dry-run", note:"دڵنیابەرەوە کە نوێکردنەوە کار دەکات."},
+      {label:"تاقیکردنەوەی HTTPS", code:"curl -vI https://example.com", note:"بینینی وەشانی TLS و headerـەکان."}
+    ],
+    benefits:[
+      "کۆدکردنی داتا لەڕێگاوە",
+      "پاراستن لە دەستکاریکردن",
+      "متمانەی بەکارهێنەر",
+      "بەرزکردنەوەی پلەی SEO"
+    ],
+    notes:[
+      "certificateـی نوێنەکراو یان بەسەرچوو هەرگیز مەپارێزە",
+      "TLS بێ headerـەکانی ئاسایش وەک HSTS تەواو نییە",
+      "کلیلە تایبەتەکان بە دەسەڵاتی سنووردار پارێزە"
+    ]
+  },
+
+  /* -------------------- DEFENSE -------------------- */
+  {
+    id:"ufw",
+    name:"UFW Firewall",
+    cat:"defense",
+    catLabel:"DEFENSE",
+    level:"سەرەتایی",
+    icon:"UFW",
+    tag:"دیواری ئاگرێکی سادە بۆ لینوکس",
+    desc:"UFW (Uncomplicated Firewall) ڕووکارێکی سادەیە بۆ iptables لە ئوبونتو و زۆر دابەشکراوەی لینوکس. یارمەتیدەدات هاتووچۆی تۆڕ بە ڕێسای ڕوون ڕێکبخەیت. بنەمای باش: هەموو هاتووەکان ڕەت بکەرەوە، تەنها ئەو پۆرتانە بکەرەوە کە پێویستن. بەم شێوەیە ڕووبەری هێرش کەم دەبێتەوە.",
+    commands:[
+      {label:"ڕەتکردنەوەی هەموو هاتووەکان", code:"sudo ufw default deny incoming", note:"بنەمای پارێزراو."},
+      {label:"ڕێگەدان بە دەرچوون", code:"sudo ufw default allow outgoing", note:"بۆ داواکارییەکانی دەرەوە."},
+      {label:"کردنەوەی پۆرتی SSH", code:"sudo ufw allow 22/tcp", note:"ئەگەر پۆرتی SSHـت گۆڕیوە، ئەو پۆرتە بکەرەوە."},
+      {label:"کردنەوەی پۆرتی HTTPS", code:"sudo ufw allow 443/tcp", note:"بۆ ماڵپەڕی پارێزراو."},
+      {label:"چالاککردنی UFW", code:"sudo ufw enable", note:"دڵنیابەرەوە کە پۆرتی SSH کراوەیە پێش چالاککردن."},
+      {label:"بینینی دۆخ", code:"sudo ufw status verbose", note:"ڕێسا چالاکەکان پیشان دەدات."},
+      {label:"سڕینەوەی ڕێسا", code:"sudo ufw delete allow 22/tcp", note:"بۆ لابردنی ڕێسایەکی نەخوازراو."}
+    ],
+    benefits:[
+      "کەمکردنەوەی ڕووبەری هێرش",
+      "ڕێکخستنی سادە بە فەرمان",
+      "پاراستنی سێرڤەر لە پۆرتە نەخوازراوەکان",
+      "تۆمارکردنی لۆگی ڕێسا"
+    ],
+    notes:[
+      "پێش enable دڵنیابەرەوە کە پۆرتی SSH کراوەیە",
+      "ڕێسای زۆر نییە؛ هەر پۆرتێک کە پێویست نییە دایبخە",
+      "لە پشت proxy یان NAT ڕەنگە ڕێکخستن جیاواز بێت"
+    ]
+  },
+  {
+    id:"ssh",
+    name:"SSH Hardening",
+    cat:"defense",
+    catLabel:"DEFENSE",
+    level:"مامناوەند",
+    icon:"SSH",
+    tag:"پاراستنی چوونەژوورەوەی دوور",
+    desc:"SSH ڕێگای سەرەکی چوونەژوورەوەی دوورە بۆ سێرڤەرەکان. بەشێکی گەورەی هێرشەکان لەسەر SSH پشتیوانی لە وشەی نهێنی لاواز دەکەن. بە چەند ڕێکخستنێکی سادە دەتوانیت ئەمنیەتی زۆر باشتر بکەیت: قەدەغەکردنی چوونەژوورەوەی root، هەڵگرتنی ڕێگەدان بە وشەی نهێنی و بەکارهێنانی کلیلەکان.",
+    commands:[
+      {label:"دروستکردنی کلیلێکی نوێ", code:"ssh-keygen -t ed25519 -C \"samad@laptop\"", note:"ed25519 باشترین هەڵبژاردەی ئێستایە."},
+      {label:"ناردنی کلیل بۆ سێرڤەر", code:"ssh-copy-id -i ~/.ssh/id_ed25519.pub user@server", note:"کلیلەکە زیاد دەکات بۆ authorized_keys."},
+      {label:"دەستکاریکردنی ڕێکخستن", code:"sudo nano /etc/ssh/sshd_config", note:"فایلی ڕێکخستنی SSH."},
+      {label:"ڕێکخستنی پارێزراو", code:"PermitRootLogin no\nPasswordAuthentication no\nPort 2222\nMaxAuthTries 3", note:"لە sshd_config دابنێ."},
+      {label:"تاقیکردنەوەی ڕێکخستن", code:"sudo sshd -t", note:"پێش restart دڵنیابەرەوە کە هەڵە نییە."},
+      {label:"دووبارە دەستپێکردنەوەی SSH", code:"sudo systemctl restart ssh", note:"دوای تاقیکردنەوە."},
+      {label:"چوونەژوورەوە بە پۆرتی نوێ", code:"ssh -p 2222 user@server", note:"پۆرتی نوێ لە firewall بکەرەوە."}
+    ],
+    benefits:[
+      "پاراستن لە هێرشی وشەی نهێنی",
+      "کەمکردنەوەی ڕووبەری هێرش",
+      "چوونەژوورەوەی پارێزراو بە کلیل",
+      "تۆمارکردنی هەوڵەکان بە ئاسانی"
+    ],
+    notes:[
+      "پێش PasswordAuthentication no دڵنیابەرەوە کە کلیلی کاردەکات",
+      "پۆرتی نوێ بۆ firewall زیاد بکە",
+      "کلیلە تایبەتەکان بە passphrase پارێزە"
+    ]
+  },
+  {
+    id:"fail2ban",
+    name:"Fail2ban",
+    cat:"defense",
+    catLabel:"DEFENSE",
+    level:"مامناوەند",
+    icon:"F2B",
+    tag:"بلۆککردنی خۆکاری هەوڵە سەرکەوتوو نەبووەکان",
+    desc:"Fail2ban لۆگەکانی سیستەم چاودێری دەکات و ئەگەر IPـێک چەند جارێک هەوڵی چوونەژوورەوەی شکستخواردوو بدات، بە خۆکاری بۆ ماوەیەک بلۆکی دەکات. سوودی ئەمە ئەوەیە کە ڕێگا لە هێرشی brute-force دەگرێت بەبێ ئەوەی خۆت بەردەوام چاودێری بکەیت.",
+    commands:[
+      {label:"دامەزراندن", code:"sudo apt install fail2ban -y", note:"لە ئوبونتو/دێبیان."},
+      {label:"دروستکردنی jail.local", code:"sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local", note:"ڕێکخستنەکان لە jail.local دەگۆڕدرێن."},
+      {label:"چالاککردن", code:"sudo systemctl enable --now fail2ban", note:"دەستپێکردن و چالاککردن لە boot."},
+      {label:"دۆخی SSH", code:"sudo fail2ban-client status sshd", note:"بینینی IPـی بلۆککراو و ئامار."},
+      {label:"لابردنی ban", code:"sudo fail2ban-client set sshd unbanip 192.168.1.50", note:"ئەگەر خۆت بە هەڵە بلۆک کرایت."},
+      {label:"لۆگەکان", code:"sudo journalctl -u fail2ban -n 50 --no-pager", note:"دوایین ڕووداوەکان."}
+    ],
+    benefits:[
+      "پاراستن لە brute-force",
+      "چاودێریی خۆکار لە پاشەوە",
+      "ڕێکخستنی ئاسان",
+      "پشتگیری لە چەند خزمەتگوزاری"
+    ],
+    notes:[
+      "بە وریایی ban_time و findtime ڕێک بخە",
+      "لە پشتی CDN هەموو IPـەکان یەکسان دەبنەوە",
+      "هەمیشە دڵنیابەرەوە کە IPـی خۆت نابلۆکرێت"
+    ]
+  },
+  {
+    id:"logs",
+    name:"Linux Logs",
+    cat:"defense",
+    catLabel:"MONITORING",
+    level:"سەرەتایی",
+    icon:"LOG",
+    tag:"چاودێریکردن و ناسینی ڕووداوەکان",
+    desc:"لۆگەکان دەنگ و چاوەکانی سیستەمن. بە خوێندنەوەی لۆگەکان دەتوانیت زوو بزانیت کە هەوڵی چوونەژوورەوە، گۆڕانکاریی خزمەتگوزاری یان کێشەی سیستەم ڕوویداوە. لینوکس لۆگەکانی بە systemd journal و فایلەکانی وەک /var/log/auth.log هەڵدەگرێت.",
+    commands:[
+      {label:"بینینی لۆگی سیستەم", code:"journalctl -xe", note:"دوایین ڕووداوەکان و هەڵەکان."},
+      {label:"لۆگی SSH", code:"journalctl -u ssh --since \"1 hour ago\"", note:"ڕووداوەکانی کاتژمێری ڕابردوو."},
+      {label:"چاودێریکردنی auth.log", code:"sudo tail -f /var/log/auth.log", note:"بەردەوام نوێ دەبێتەوە."},
+      {label:"چوونەژوورەوەکانی نوێ", code:"last -a | head -n 15", note:"پێڕستی چوونەژوورەوەکان."},
+      {label:"بەکارهێنەرانی ئێستا", code:"who", note:"کێ ئێستا لۆگین بووە."},
+      {label:"گەڕان بۆ هەوڵە شکستخواردووەکان", code:"sudo grep -i \"failed\" /var/log/auth.log | tail -n 20", note:"نیشانەی هەوڵی چوونەژوورەوەی نامۆ."},
+      {label:"لۆگی kernel", code:"sudo dmesg | tail -n 30", note:"ڕووداوەکانی ئاستی kernel و ئامێرەکان."}
+    ],
+    benefits:[
+      "ناسینی خێرای ڕووداوی نامۆ",
+      "تاقیکردنەوەی کاریگەریی ڕێکخستنەکان",
+      "پێداچوونەوەی چوونەژوورەوەکان",
+      "ئامادەکردنی ڕاپۆرتی ڕووداو"
+    ],
+    notes:[
+      "لۆگەکان دەتوانن زانیاریی هەستیار لەخۆبگرن",
+      "لۆگەکان بە ڕێکخستنی logrotate بەڕێوە ببە",
+      "هەمیشە کاتی سیستەم ڕێک بخە بۆ شیکردنەوەی دروست"
+    ]
+  },
+
+  /* -------------------- PLATFORM -------------------- */
+  {
+    id:"kali",
+    name:"Kali Linux",
+    cat:"platform",
+    catLabel:"PLATFORM",
+    level:"سەرەتایی",
+    icon:"K",
+    tag:"دابەشکراوەیەکی لینوکس بۆ فێربوونی ئاسایش",
+    desc:"Kali Linux دابەشکراوەیەکی لینوکسە کە ژمارەیەکی زۆر لە ئامرازەکانی ئاسایشی تێدایە: Nmap، Wireshark، Burp Suite، Metasploit و زۆری تر. بەکارهێنانی وەک ئامرازێکی فێربوون و تاقیکردنەوە زۆر باشە، بەڵام دەبێت بیر لە مۆڵەت و یاسا بکەیت. باشترین ڕێگا: لە ماشینێکی مەجازی (VirtualBox/VMware)دا بیبەکاربهێنە و تۆڕی خۆت تاقی بکەرەوە.",
+    commands:[
+      {label:"نوێکردنەوەی سیستەم", code:"sudo apt update && sudo apt full-upgrade -y", note:"هەمیشە نوێ بە هەڵگرتنی ئەمنی."},
+      {label:"زانیاریی سیستەم", code:"lsb_release -a && uname -a", note:"وەشان و kernel."},
+      {label:"دامەزراندنی توڵەکان", code:"sudo apt install -y nmap wireshark tcpdump curl zaproxy netcat-openbsd", note:"تەنها ئەوەی پێویستت."},
+      {label:"داگرتنی گروپی توڵەکان", code:"sudo apt install -y kali-linux-default", note:"کۆمەڵەیەکی گەورە لە ئامرازەکان."},
+      {label:"بینینی خزمەتگوزاری SSH", code:"sudo systemctl status ssh", note:"بۆ دڵنیابوون لە دۆخ."},
+      {label:"دروستکردنی snapshot", code:"sudo timeshift --create --comments \"before-lab\"", note:"پێویستە timeshift دابمەزرێت."}
+    ],
+    benefits:[
+      "هەموو ئامرازەکان لە یەک شوێندا",
+      "وێنە و ئامرازی فێربوونی زۆر",
+      "گونجاوە بۆ تاقیگەی مەجازی",
+      "کۆمەڵگەیەکی گەورەی فێربوون"
+    ],
+    notes:[
+      "بەکارهێنانی Kali تەنها بۆ ئامرازەکانی فێربوون",
+      "هەرگیز بێ مۆڵەت تاقیکردنەوە مەکە",
+      "snapshot بەر لە هەر تاقیکردنەوەیەک"
+    ]
+  }
+];
+
+/* ============================================================
+   SUPABASE? no — Logic
+   ============================================================ */
+const $ = (s, ctx = document) => ctx.querySelector(s);
+const $$ = (s, ctx = document) => [...ctx.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"']/g, (m) => (
+  { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]
+));
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const TOTAL_COMMANDS = TOOLS.reduce((n, t) => n + t.commands.length, 0);
+const TOTAL_CATS = new Set(TOOLS.map((t) => t.cat)).size;
+
+/* ---------- ئامارەکان ---------- */
+function countUp(el, target, duration = 900) {
+  if (reduceMotion) { el.textContent = target; return; }
+  const start = performance.now();
+  function step(now) {
+    const p = Math.min(1, (now - start) / duration);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = target;
+  }
+  requestAnimationFrame(step);
+}
+countUp($("#stat-tools"), TOOLS.length);
+countUp($("#stat-cmds"), TOTAL_COMMANDS);
+countUp($("#stat-cats"), TOTAL_CATS);
+
+/* ---------- کارتی توڵەکان ---------- */
+const grid = $("#tool-grid");
+const search = $("#tool-search");
+const noResults = $("#no-results");
+let currentFilter = "all";
+
+function renderCards() {
+  grid.innerHTML = TOOLS.map((t) => `
+    <article class="tool-card" data-cat="${esc(t.cat)}" data-name="${esc((t.name + " " + t.tag + " " + t.desc + " " + t.commands.map(c => c.label + " " + c.code).join(" ")).toLowerCase())}">
+      <div class="card-top">
+        <span class="tool-icon">${esc(t.icon)}</span>
+        <span class="category">${esc(t.catLabel)}</span>
+      </div>
+      <h3>${esc(t.name)}</h3>
+      <p class="tool-tag">${esc(t.tag)}</p>
+      <p class="tool-desc">${esc(t.desc)}</p>
+      <div class="tool-meta">
+        <span class="level">${esc(t.level)}</span>
+        <button class="tool-open" type="button" data-open="${esc(t.id)}">وردەکاری ←</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function applyFilters() {
+  const q = search.value.trim().toLowerCase();
+  let shown = 0;
+  $$(".tool-card", grid).forEach((card) => {
+    const catOk = currentFilter === "all" || card.dataset.cat === currentFilter;
+    const qOk = !q || card.dataset.name.includes(q);
+    const visible = catOk && qOk;
+    card.style.display = visible ? "" : "none";
+    if (visible) shown++;
+  });
+  noResults.classList.toggle("show", shown === 0);
+}
+
+renderCards();
+applyFilters();
+
+$$(".filter").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    currentFilter = btn.dataset.filter;
+    $$(".filter").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    applyFilters();
+  });
+});
+search.addEventListener("input", applyFilters);
+
+/* ---------- مۆداڵ ---------- */
+const modal = $("#modal");
+const modalBody = $("#modal-body");
+const modalTitle = $("#modal-window-title");
+const modalClose = $("#modal-close");
+
+function openTool(id) {
+  const t = TOOLS.find((x) => x.id === id);
+  if (!t) return;
+
+  modalTitle.textContent = "cyber-samad ~ " + t.name + " --details";
+  modalBody.innerHTML = `
+    <span class="modal-cat">${esc(t.catLabel)} // ${esc(t.level)}</span>
+    <h2>${esc(t.name)}</h2>
+    <p class="modal-tag">${esc(t.tag)}</p>
+    <p class="modal-desc">${esc(t.desc)}</p>
+
+    <div class="modal-h">کۆماندەکان</div>
+    ${t.commands.map((c, i) => `
+      <div class="cmd-block">
+        <div class="cmd-head">
+          <span class="cmd-label">${esc(c.label)}</span>
+          <button class="copy-btn" type="button" data-copy="${i}">کۆپی</button>
+        </div>
+        <pre class="cmd-code"><code>${esc(c.code)}</code></pre>
+        ${c.note ? `<p class="cmd-note">${esc(c.note)}</p>` : ""}
+      </div>
+    `).join("")}
+
+    <div class="modal-h">سوودەکان</div>
+    <ul class="list">${t.benefits.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+
+    <div class="modal-h">ئاگاداری و بەرگری</div>
+    <ul class="list warn">${t.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
+
+    <div class="modal-safety">تەنها لەسەر سیستەمی خۆت، تاقیگەی مۆڵەتپێدراو، یان بە مۆڵەتی ڕوون تاقی بکەرەوە.</div>
+  `;
+
+  $$(".copy-btn", modalBody).forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const code = t.commands[Number(btn.dataset.copy)].code;
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = code; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); ta.remove();
       }
-      layer.appendChild(col);
+      btn.textContent = "کۆپی کرا ✓";
+      btn.classList.add("done");
+      setTimeout(() => { btn.textContent = "کۆپی"; btn.classList.remove("done"); }, 1500);
+    });
+  });
+
+  modal.showModal();
+  modalBody.scrollTop = 0;
+}
+
+grid.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-open]");
+  if (btn) openTool(btn.dataset.open);
+});
+
+modalClose.addEventListener("click", () => modal.close());
+modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
+
+/* ---------- Matrix rain ---------- */
+(function matrixRain() {
+  const canvas = $("#matrix");
+  if (!canvas || reduceMotion) return;
+  const ctx = canvas.getContext("2d");
+  const glyphs = "01アイウエオカキクケコサシスセソ{}[]<>/=+*#$@%&abcdef0123456789";
+  const fs = 16;
+  let cols = 0, drops = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    cols = Math.floor(canvas.width / fs);
+    drops = Array(cols).fill(0).map(() => Math.random() * canvas.height / fs);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  function draw() {
+    ctx.fillStyle = "rgba(3,7,10,0.09)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.font = fs + "px monospace";
+    for (let i = 0; i < cols; i++) {
+      const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
+      const x = i * fs;
+      const y = drops[i] * fs;
+      const r = Math.random();
+      ctx.fillStyle = r > 0.965 ? "#ff2e88" : r > 0.9 ? "#00d4ff" : "#00ffa3";
+      ctx.globalAlpha = 0.85;
+      ctx.fillText(ch, x, y);
+      if (y > canvas.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i] += 0.55;
     }
-  })();
+    ctx.globalAlpha = 1;
+  }
+  setInterval(draw, 55);
+})();
 
-  /* ---------- 2) نیشانی فرەزمانی (دەگۆڕێت بە TIME) ---------- */
-  (function languageTicker() {
-    const ticker = document.getElementById("lang-ticker");
-    const word = document.getElementById("lang-word");
-    if (!ticker || !word) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+/* ---------- تێرمیناڵی هیرۆ ---------- */
+(function heroTerminal() {
+  const body = $("#term-body");
+  if (!body) return;
 
-    const greetings = [
-      "سڵاو", "Hello", "Merhaba", "Hola", "Bonjour", "مرحبا",
-      "Привет", "你好", "こんにちは", "안녕하세요", "Olá", "Ciao",
-      "Hallo", "Γεια σου", "नमस्ते", "سلام", "Salut", "Hej",
-      "Ahoj", "Xin chào", "Kamusta", "Sawubona"
-    ];
-    let i = 0;
+  const session = [
+    { cmd: "whoami", out: "cyber-samad" },
+    { cmd: "cat mission.txt", out: "فێربوونی سایبەر سکیوریتی — بەرپرسیارانە، بە کوردی." },
+    { cmd: "ls ./tools", out: "nmap  wireshark  tcpdump  netcat  curl  zap  burp  ..." },
+    { cmd: "echo $COUNT", out: `tools=${TOOLS.length}  commands=${TOTAL_COMMANDS}` },
+    { cmd: "sudo ./start --learning", out: "[OK] mode: defensive learning — [READY] بەخێربێی ✦" }
+  ];
 
-    setInterval(() => {
-      ticker.classList.add("swap");
-      setTimeout(() => {
-        i = (i + 1) % greetings.length;
-        word.textContent = greetings[i];
-        ticker.classList.remove("swap");
-      }, 300);
-    }, 2600);
-  })();
-
-  /* ---------- 3) فلتەر و گەڕانی توڵەکان ---------- */
-  const cards = [...document.querySelectorAll(".tool-card")];
-  const filters = [...document.querySelectorAll(".filter")];
-  const search = document.getElementById("tool-search");
-  const noResults = document.getElementById("no-results");
-  const dialog = document.getElementById("tool-dialog");
-  const titleBox = document.getElementById("dialog-title");
-  const descriptionBox = document.getElementById("dialog-description");
-  const detailsBox = document.getElementById("dialog-details");
-  let currentFilter = "all";
-
-  const details = {
-    "Nmap": "Nmap توڵێکە بۆ ناسینی ئامێر و خزمەتگوزارییەکانی تۆڕێکی مۆڵەتپێدراو. بۆ فێربوون، تۆڕی تاقیکردنەوەی خۆت بەکاربهێنە و ئەنجامەکان وەک زانیارییەکی بەرگری بخوێنەوە.",
-    "Wireshark": "Wireshark ترافیکی تۆڕ پیشان دەدات و یارمەتیدەدات کێشەی پەیوەندی بناسیت. ترافیک دەتوانێت زانیاریی تایبەتی تێدا بێت؛ تەنها داتای خۆت یان ژینگەی مۆڵەتپێدراو بپشکنە.",
-    "Kali Linux": "Kali Linux دابەشکراوەیەکی لینوکسە کە توڵی پشکنینی ئەمنی و فێرکاری تێدایە. خۆی بە تەنها هێرش نییە؛ مۆڵەت و شێوازی بەکارهێنان گرنگن. بۆ دەستپێک، لە ماشینێکی مەجازی جێی تاقیکردنەوە بکەرەوە.",
-    "Burp Suite": "Burp Suite یارمەتیدەدات داواکارییەکانی نێوان وێبگەڕ و ماڵپەڕ تێبگەیت. لە ژینگەی تاقیکردنەوەی خۆتدا فێری ببە و زانیاریی نهێنی تێدا مەخە.",
-    "OWASP ZAP": "OWASP ZAP یارمەتیدەری پشکنینی بەرنامەی وێبە. ڕاپۆرتەکانی بخوێنەوە و لە ژینگەی تاقیگەیی فێری چارەسەرکردنی کێشەکان ببە؛ ماڵپەڕی کەسانی تر بەبێ مۆڵەت مەپشکنە.",
-    "Metasploit": "Metasploit چوارچێوەیەکی فێرکاری و پشکنینی ئەمنییە. تەنها لە تاقیگەی داخراو و سیستەمی مەجازیی خۆتدا بەکاری بهێنە؛ هیچ تاقیکردنەوەیەک لەسەر سیستەمی کەسانی تر بەبێ مۆڵەت مەکە.",
-    "SQL Injection": "SQL Injection کێشەیەکی بەرنامەسازییە؛ کاتێک داتای بەکارهێنەر بە شێوەی ناپارێزراو تێکەڵی داواکاریی داتابەیس دەکرێت. بەرگرییە باشەکان: داواکاریی پارامێتەردار، سنووردارکردنی دەسەڵات و نەدەرخستنی هەڵەی نهێنی.",
-    "Cross-Site Scripting (XSS)": "XSS کێشەیەکە کە ڕەنگە لە مامەڵەی ناپارێزراو لەگەڵ ناوەڕۆکی بەکارهێنەر دروست بێت. بەرگرییەکان بریتین لە پاککردنەوە و کۆدکردنی دەرخستنی ناوەڕۆک و بەکارهێنانی ڕێنمایی پاراستنی وێب.",
-    "Firewall & IDS": "Firewall هاتوچۆی تۆڕ بە بنەمای ڕێساکان ڕێکدەخات؛ IDS نیشانە گومانلێکراوەکان ئاگادار دەکات. ئاگادارکردنەوەکان بە وردی هەڵبسەنگێنە، چونکە هەر ئاگادارکردنەوەیەک بەڵگەی هێرش نییە.",
-    "Multi-Factor Authentication": "پشتڕاستکردنەوەی چەند هەنگاوی هەنگاوێکی دڵنیایی زیاتر بۆ پاراستنی هەژمار زیاد دەکات. بۆ هەژمارە گرنگەکانت چالاکی بکە و کۆدی پشتگیری لە شوێنێکی پارێزراو هەڵبگرە.",
-    "HTTPS & TLS": "HTTPS/TLS پەیوەندیی نێوان وێبگەڕ و ماڵپەڕ پارێزراوتر دەکات. HTTPS بە تەنها نیشانەی متمانەپێکراوبوونی ناوەڕۆکی ماڵپەڕ نییە؛ ناونیشانی ماڵپەڕیش بە وردی بپشکنە.",
-    "Linux Security": "لە لینوکسدا بەکارهێنانی دەسەڵاتی کەمترین پێویست، نوێکردنەوەی سیستەم، پاراستنی چوونەژوورەوە و چاودێری تۆمارەکان یارمەتیدەدەن مەترسی کەم بکرێتەوە."
-  };
-
-  function refreshCards() {
-    const query = search.value.trim().toLocaleLowerCase();
-    let shown = 0;
-
-    for (const card of cards) {
-      const categoryMatch =
-        currentFilter === "all" ||
-        card.dataset.category.split(" ").includes(currentFilter);
-      const textMatch = card.textContent.toLocaleLowerCase().includes(query);
-      const visible = categoryMatch && textMatch;
-      card.hidden = !visible;
-      if (visible) shown++;
-    }
-
-    noResults.classList.toggle("show", shown === 0);
+  if (reduceMotion) {
+    body.innerHTML = session.map((s) =>
+      `<div class="term-line"><span class="t-prompt">samad@cyber:~$ </span><span class="t-cmd">${esc(s.cmd)}</span></div>` +
+      `<div class="term-line t-out">${esc(s.out)}</div>`
+    ).join("") +
+      `<div class="term-line"><span class="t-prompt">samad@cyber:~$ </span><span class="t-cursor"></span></div>`;
+    return;
   }
 
-  filters.forEach((button) => {
-    button.addEventListener("click", () => {
-      currentFilter = button.dataset.filter;
-      filters.forEach((item) =>
-        item.setAttribute("aria-pressed", String(item === button))
-      );
-      refreshCards();
-    });
-  });
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  search.addEventListener("input", refreshCards);
+  async function run() {
+    for (const item of session) {
+      const line = document.createElement("div");
+      line.className = "term-line";
+      const prompt = document.createElement("span");
+      prompt.className = "t-prompt";
+      prompt.textContent = "samad@cyber:~$ ";
+      const cmd = document.createElement("span");
+      cmd.className = "t-cmd";
+      line.appendChild(prompt);
+      line.appendChild(cmd);
+      body.appendChild(line);
 
-  cards.forEach((card) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "tool-action";
-    button.textContent = "زانیاریی وردەتر ←";
-    card.appendChild(button);
+      for (const ch of item.cmd) {
+        cmd.textContent += ch;
+        await sleep(28);
+      }
+      await sleep(180);
 
-    button.addEventListener("click", () => {
-      const name = card.querySelector("h3").textContent.trim();
-      titleBox.textContent = name;
-      descriptionBox.textContent = card.querySelector("p").textContent.trim();
-      detailsBox.textContent = details[name] || "ئەم بابەتە بۆ فێربوونی بەرپرسیارانە و پاراستن بەکاربهێنە.";
-      dialog.showModal();
-    });
-  });
+      const out = document.createElement("div");
+      out.className = "term-line t-out";
+      out.textContent = item.out;
+      body.appendChild(out);
+      await sleep(260);
+    }
 
-  document.getElementById("dialog-close").addEventListener("click", () => {
-    dialog.close();
-  });
+    const last = document.createElement("div");
+    last.className = "term-line";
+    last.innerHTML = '<span class="t-prompt">samad@cyber:~$ </span><span class="t-cursor"></span>';
+    body.appendChild(last);
+  }
+  run();
+})();
 
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-
-  refreshCards();
+/* ---------- نیشانی فرەزمانی لە فوتەر ---------- */
+(function footerTicker() {
+  const el = $("#footer-lang");
+  if (!el || reduceMotion) return;
+  const greetings = [
+    "سڵاو", "Hello", "Merhaba", "Hola", "Bonjour", "مرحبا",
+    "Привет", "你好", "こんにちは", "안녕하세요", "Olá", "Ciao",
+    "Hallo", "Γεια σου", "नमस्ते", "سلام", "Salut", "Hej"
+  ];
+  let i = 0;
+  setInterval(() => {
+    el.classList.add("swap");
+    setTimeout(() => {
+      i = (i + 1) % greetings.length;
+      el.textContent = greetings[i];
+      el.classList.remove("swap");
+    }, 300);
+  }, 2600);
 })();
 </script>
 </body>
