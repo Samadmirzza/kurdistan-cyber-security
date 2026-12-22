@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#020608">
-<meta name="description" content="Cyber-Samad — پلاتفۆرمی فێربوونی سایبەر سکیوریتی بە زمانی کوردی، لەگەڵ لۆگۆ، شیکاری و کۆماندی هەر ئامرازێک.">
-<title>Cyber-Samad // Cybersecurity Terminal</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23020608'/%3E%3Cpath%20d='M32%206%2054%2019v26L32%2058%2010%2045V19Z'%20fill='%23081a20'%20stroke='%2300ff9d'%20stroke-width='3'/%3E%3Ctext%20x='32'%20y='42'%20font-family='monospace'%20font-size='22'%20font-weight='900'%20fill='%2300ff9d'%20text-anchor='middle'%3ECS%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Powered By Ai — پلاتفۆرمی فێربوونی سایبەر سکیوریتی بە زمانی کوردی، لەگەڵ لۆگۆ، شیکاری و کۆماندی هەر ئامرازێک.">
+<title>Powered By Ai // Cybersecurity Terminal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23020608'/%3E%3Cpath%20d='M32%206%2054%2019v26L32%2058%2010%2045V19Z'%20fill='%23081a20'%20stroke='%2300ff9d'%20stroke-width='3'/%3E%3Ctext%20x='32'%20y='42'%20font-family='monospace'%20font-size='22'%20font-weight='900'%20fill='%2300ff9d'%20text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
 
 <style>
 :root{
@@ -650,6 +650,119 @@ dialog::backdrop{background:rgba(1,3,5,.84);backdrop-filter:blur(8px);-webkit-ba
   .terminal{transform:none}
   .hero-grid > div:first-child,.hero-title{transform:none}
 }
+
+/* ====== کەڤەری نوێ: AI CORE ====== */
+.hero{
+  position:relative;overflow:hidden;min-height:100vh;
+  padding:120px 0 90px;display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(ellipse at 50% 38%,rgba(0,70,55,.5),transparent 62%),
+    linear-gradient(180deg,#020608 0%,#030e10 50%,#020608 100%);
+  border-bottom:1px solid rgba(0,255,157,.12);
+}
+.hero::before,.hero::after{content:none}
+.hero-scene{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-floor{
+  position:absolute;left:-50%;right:-50%;bottom:-12%;height:62%;
+  background-image:
+    linear-gradient(rgba(0,255,157,.22) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,157,.22) 1px,transparent 1px);
+  background-size:70px 70px;
+  transform:perspective(520px) rotateX(72deg);
+  transform-origin:bottom center;
+  -webkit-mask-image:linear-gradient(to top,#000 0%,transparent 85%);
+  mask-image:linear-gradient(to top,#000 0%,transparent 85%);
+  animation:floor-move 6s linear infinite;
+  opacity:.5;
+}
+@keyframes floor-move{to{background-position:0 70px,0 0}}
+.hero-horizon{
+  position:absolute;left:0;right:0;top:58%;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(0,255,157,.9),rgba(0,217,255,.9),transparent);
+  box-shadow:0 0 30px rgba(0,255,157,.6),0 0 80px rgba(0,217,255,.35);
+  opacity:.6;
+}
+.hero-core{
+  position:absolute;left:50%;top:46%;width:min(760px,95vw);aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(0,255,157,.08),transparent 62%);
+  filter:drop-shadow(0 0 40px rgba(0,255,157,.15));
+}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(0,255,157,.2)}
+.ring.r1{inset:0;border-style:dashed;border-color:rgba(0,255,157,.22);animation:spin-c 60s linear infinite}
+.ring.r2{inset:11%;border-color:rgba(0,217,255,.28);border-top-color:transparent;border-bottom-color:transparent;animation:spin-c 26s linear infinite reverse}
+.ring.r3{inset:22%;border-color:rgba(255,46,136,.22);border-left-color:transparent;border-right-color:transparent;animation:spin-c 18s linear infinite}
+.ring.r4{inset:33%;border:2px solid rgba(0,255,157,.35);box-shadow:0 0 60px rgba(0,255,157,.2),inset 0 0 80px rgba(0,255,157,.08);animation:core-pulse 4s ease-in-out infinite}
+@keyframes spin-c{to{transform:rotate(360deg)}}
+@keyframes core-pulse{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.04);opacity:1}}
+.hero-beam{
+  position:absolute;left:50%;top:46%;width:min(760px,95vw);aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:.5;
+  background:conic-gradient(from 0deg,rgba(0,255,157,0) 0deg,rgba(0,255,157,.22) 40deg,rgba(0,255,157,0) 90deg,transparent 360deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 32%,#000 33%,#000 100%);
+  mask-image:radial-gradient(circle,transparent 32%,#000 33%,#000 100%);
+  animation:beam-spin 10s linear infinite;
+}
+@keyframes beam-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+.hero-inner{
+  position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;
+  text-align:center;max-width:920px;
+}
+.hero-inner::before,.hero-inner::after{
+  content:"";position:absolute;width:26px;height:26px;border:1px solid rgba(0,255,157,.4);pointer-events:none
+}
+.hero-inner::before{top:-30px;left:-10px;border-right:0;border-bottom:0}
+.hero-inner::after{bottom:-30px;right:-10px;border-left:0;border-top:0}
+
+.hero-title{
+  position:relative;display:flex;flex-direction:column;align-items:center;
+  direction:ltr;text-align:center;margin:26px 0 10px;
+  background:none;color:inherit;filter:none;animation:none;transform:none;
+  font-family:var(--mono);line-height:.9;
+}
+.hero-title::before,.hero-title::after{content:none}
+.hero-title .t-small{
+  font-size:clamp(12px,2vw,22px);font-weight:800;letter-spacing:.6em;
+  color:var(--cyan);text-shadow:0 0 16px rgba(0,217,255,.55);
+  padding-left:.6em;margin-bottom:6px;
+}
+.hero-title .t-big{
+  position:relative;display:inline-block;
+  font-size:clamp(120px,26vw,300px);line-height:.82;font-weight:900;letter-spacing:-.06em;
+  background:linear-gradient(180deg,#ffffff 0%,#c9fff1 22%,#00ff9d 55%,#00b7ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 40px rgba(0,255,157,.35)) drop-shadow(0 0 110px rgba(0,217,255,.25));
+  animation:ai-breathe 5s ease-in-out infinite;
+}
+@keyframes ai-breathe{
+  0%,100%{filter:drop-shadow(0 0 30px rgba(0,255,157,.3)) drop-shadow(0 0 80px rgba(0,217,255,.18))}
+  50%{filter:drop-shadow(0 0 60px rgba(0,255,157,.55)) drop-shadow(0 0 130px rgba(0,217,255,.35))}
+}
+.hero-title .t-big::before,.hero-title .t-big::after{
+  content:attr(data-text);position:absolute;inset:0;color:transparent;pointer-events:none;
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  clip-path:inset(0 0 100% 0);
+}
+.hero-title .t-big::before{text-shadow:-4px 0 var(--magenta);animation:glitch-a 3.6s infinite steps(1)}
+.hero-title .t-big::after{text-shadow:4px 0 var(--cyan);animation:glitch-b 3s infinite steps(1)}
+
+.hero .title-bar{margin:0 auto 16px}
+.hero-sub{direction:ltr;text-align:center;margin:14px 0 14px}
+.hero-desc{text-align:center;max-width:640px;margin:0 auto}
+.hero-actions{justify-content:center}
+.hero-tags{justify-content:center}
+
+.hero-terminal{width:100%;max-width:620px;margin:34px auto 0;transform:none;text-align:left}
+.hero-terminal:hover{transform:none}
+.hero-terminal .term-body{min-height:220px}
+
+@media(max-width:620px){
+  .hero{padding:80px 0 60px;min-height:0}
+  .hero-inner::before,.hero-inner::after{display:none}
+  .hero-title .t-big{font-size:clamp(110px,34vw,180px)}
+  .hero-terminal .term-body{min-height:190px}
+}
 </style>
 </head>
 
@@ -663,7 +776,7 @@ dialog::backdrop{background:rgba(1,3,5,.84);backdrop-filter:blur(8px);-webkit-ba
 <!-- ================= ناڤبار ================= -->
 <header class="nav">
   <div class="nav-inner container">
-    <a class="brand" href="#home" aria-label="Cyber-Samad">
+    <a class="brand" href="#home" aria-label="Powered By Ai">
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
         <defs>
           <linearGradient id="hexGrad" x1="0" y1="0" x2="1" y2="1">
@@ -679,9 +792,9 @@ dialog::backdrop{background:rgba(1,3,5,.84);backdrop-filter:blur(8px);-webkit-ba
         <circle cx="32" cy="50" r="2.6" fill="#00ff9d"/>
         <circle cx="16" cy="41" r="2.2" fill="#00d9ff"/>
         <circle cx="16" cy="23" r="2.2" fill="#ff2e88"/>
-        <text x="32" y="38" text-anchor="middle" font-family="monospace" font-weight="900" font-size="16" fill="url(#hexGrad)">CS</text>
+        <text x="32" y="38" text-anchor="middle" font-family="monospace" font-weight="900" font-size="16" fill="url(#hexGrad)">AI</text>
       </svg>
-      <span class="brand-text">Cyber<span>-Samad</span><small>SECURITY LEARNING TERMINAL</small></span>
+      <span class="brand-text">Powered<span> By Ai</span><small>SECURITY LEARNING TERMINAL</small></span>
     </a>
     <nav class="links" aria-label="Main navigation">
       <a href="#tools">Tools</a>
@@ -694,37 +807,50 @@ dialog::backdrop{background:rgba(1,3,5,.84);backdrop-filter:blur(8px);-webkit-ba
 </header>
 
 <main id="home">
-<!-- ================= هیرۆ ================= -->
+<!-- ================= کەڤەری نوێ ================= -->
 <section class="hero">
-  <div class="hero-grid container">
-    <div>
-      <div class="badge"><span class="pulse-dot"></span> SYSTEM ONLINE — v3.0 <span class="sep">//</span> KURDISTAN CYBER SECURITY</div>
-      <h1 class="hero-title" data-text="Cyber-Samad">Cyber-Samad</h1>
-      <div class="title-bar" aria-hidden="true"></div>
-      <p class="hero-sub">CYBERSECURITY // KURDISH LEARNING TERMINAL</p>
-      <p class="hero-desc">
-        <strong>فێربوونی سایبەر سکیوریتی بەرپرسیارانە، بە زمانی کوردی.</strong>
-        ئامرازەکان بناسە، کۆماندەکانیان فێرببە، و باشترین بەرگری بۆ خۆت و سیستەمەکەت دروست بکە.
-        هەموو زانیارییەکان بۆ فێربوون و پاراستنن.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#tools">کەشفی ئامرازەکان ↓</a>
-        <a class="btn btn-ghost" href="#path">دەستپێکردن // START</a>
-      </div>
-      <div class="hero-tags">
-        <span class="tag">NETWORK</span>
-        <span class="tag">WEB SECURITY</span>
-        <span class="tag">LINUX HARDENING</span>
-        <span class="tag">ETHICAL LEARNING</span>
-      </div>
+  <div class="hero-scene" aria-hidden="true">
+    <div class="hero-core">
+      <span class="ring r1"></span>
+      <span class="ring r2"></span>
+      <span class="ring r3"></span>
+      <span class="ring r4"></span>
+    </div>
+    <div class="hero-beam"></div>
+    <div class="hero-horizon"></div>
+    <div class="hero-floor"></div>
+  </div>
+
+  <div class="hero-inner container">
+    <div class="badge"><span class="pulse-dot"></span> SYSTEM ONLINE — v4.0 <span class="sep">//</span> KURDISTAN CYBER SECURITY</div>
+    <h1 class="hero-title" aria-label="Powered By Ai">
+      <span class="t-small">POWERED BY</span>
+      <span class="t-big" data-text="AI">AI</span>
+    </h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <p class="hero-sub">CYBERSECURITY // KURDISH LEARNING TERMINAL</p>
+    <p class="hero-desc">
+      <strong>فێربوونی سایبەر سکیوریتی بەرپرسیارانە، بە زمانی کوردی.</strong>
+      ئامرازەکان بناسە، کۆماندەکانیان فێرببە، و باشترین بەرگری بۆ خۆت و سیستەمەکەت دروست بکە.
+      هەموو زانیارییەکان بۆ فێربوون و پاراستنن.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#tools">کەشفی ئامرازەکان ↓</a>
+      <a class="btn btn-ghost" href="#path">دەستپێکردن // START</a>
+    </div>
+    <div class="hero-tags">
+      <span class="tag">NETWORK</span>
+      <span class="tag">WEB SECURITY</span>
+      <span class="tag">LINUX HARDENING</span>
+      <span class="tag">ETHICAL LEARNING</span>
     </div>
 
-    <div class="terminal" aria-label="تێرمیناڵی نمایش">
+    <div class="terminal hero-terminal" aria-label="تێرمیناڵی نمایش">
       <div class="term-bar">
         <span class="dot r"></span>
         <span class="dot y"></span>
         <span class="dot g"></span>
-        <span class="term-title">samad@cyber: ~</span>
+        <span class="term-title">ai@terminal: ~</span>
       </div>
       <div class="term-body" id="term-body" dir="ltr"></div>
     </div>
@@ -849,7 +975,7 @@ dialog::backdrop{background:rgba(1,3,5,.84);backdrop-filter:blur(8px);-webkit-ba
 
 <footer>
   <div class="footer-row container">
-    <span class="footer-name">Cyber<span>-Samad</span></span>
+    <span class="footer-name">Powered<span> By Ai</span></span>
     <span>ئاسایش · فێربوون · بەرپرسیاری</span>
     <span>KURDISTAN CYBER SECURITY</span>
   </div>
@@ -870,7 +996,7 @@ dialog::backdrop{background:rgba(1,3,5,.84);backdrop-filter:blur(8px);-webkit-ba
 
 <script>
 /* ============================================================
-   Cyber-Samad v3 — لۆگۆی تایبەت بۆ هەر ئامرازێک
+   Powered By Ai — لۆگۆی تایبەت بۆ هەر ئامرازێک
    ============================================================ */
 const LOGOS = {
   nmap: `<circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="12" opacity=".45"/><path d="M24 24 L40 8"/><path d="M24 4v4M44 24h-4M24 44v-4M4 24h4"/><circle cx="32" cy="16" r="2" fill="currentColor" stroke="none"/><circle cx="36" cy="28" r="1.6" fill="currentColor" stroke="none"/><circle cx="20" cy="35" r="1.6" fill="currentColor" stroke="none"/>`,
@@ -1742,7 +1868,7 @@ function openTool(id){
   const t = TOOLS.find((x) => x.id === id);
   if (!t) return;
 
-  modalTitle.textContent = "cyber-samad ~ " + t.name + " --details";
+  modalTitle.textContent = "powered-by-ai ~ " + t.name + " --details";
   modalBody.innerHTML = `
     <div class="tool-hero" data-cat="${esc(t.cat)}">
       <div class="logo-tile big">${logoMarkup(t.id)}</div>
@@ -1797,7 +1923,7 @@ function openStep(index){
   const p = PATH_STEPS[index];
   if (!p) return;
 
-  modalTitle.textContent = "cyber-samad ~ path/" + p.num + " --details";
+  modalTitle.textContent = "powered-by-ai ~ path/" + p.num + " --details";
   modalBody.innerHTML = `
     <span class="cat-line">LEARNING PATH // STEP ${esc(p.num)}</span>
     <h2 style="direction:ltr;text-align:left;margin:6px 0 2px;font-family:var(--mono);font-size:clamp(22px,4vw,28px)">${esc(p.title)}</h2>
@@ -1891,7 +2017,7 @@ modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); 
   if (!body) return;
 
   const session = [
-    { c:"whoami", o:"cyber-samad" },
+    { c:"whoami", o:"powered-by-ai" },
     { c:"cat mission.txt", o:"فێربوونی سایبەر سکیوریتی — بەرپرسیارانە، بە کوردی." },
     { c:"ls ./tools", o:"nmap  wireshark  tcpdump  netcat  curl  zap  ..." },
     { c:"echo $COUNT", o:"tools=" + TOOLS.length + "  commands=" + TOTAL_COMMANDS },
@@ -1900,10 +2026,10 @@ modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); 
 
   if (reduceMotion) {
     body.innerHTML = session.map((s) =>
-      `<div class="term-line"><span class="t-prompt">samad@cyber:~$ </span><span class="t-cmd">${esc(s.c)}</span></div>` +
+      `<div class="term-line"><span class="t-prompt">ai@terminal:~$ </span><span class="t-cmd">${esc(s.c)}</span></div>` +
       `<div class="term-line t-out">${esc(s.o)}</div>`
     ).join("") +
-      `<div class="term-line"><span class="t-prompt">samad@cyber:~$ </span><span class="t-cursor"></span></div>`;
+      `<div class="term-line"><span class="t-prompt">ai@terminal:~$ </span><span class="t-cursor"></span></div>`;
     return;
   }
 
@@ -1915,7 +2041,7 @@ modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); 
       line.className = "term-line";
       const prompt = document.createElement("span");
       prompt.className = "t-prompt";
-      prompt.textContent = "samad@cyber:~$ ";
+      prompt.textContent = "ai@terminal:~$ ";
       const cmd = document.createElement("span");
       cmd.className = "t-cmd";
       line.appendChild(prompt);
@@ -1937,7 +2063,7 @@ modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); 
 
     const last = document.createElement("div");
     last.className = "term-line";
-    last.innerHTML = '<span class="t-prompt">samad@cyber:~$ </span><span class="t-cursor"></span>';
+    last.innerHTML = '<span class="t-prompt">ai@terminal:~$ </span><span class="t-cursor"></span>';
     body.appendChild(last);
   }
   run();
