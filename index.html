@@ -601,6 +601,38 @@ dialog::backdrop{background:rgba(1,3,5,.84);backdrop-filter:blur(8px);-webkit-ba
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ====== کەڤەر: باکگراوندی نوێی سایبەری ====== */
+#matrix{opacity:.16}
+.scanlines{display:none}
+.vignette{background:radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.72) 100%)}
+
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 70% at 50% 110%,rgba(0,255,157,.12),rgba(0,255,157,.03) 38%,transparent 70%),
+    radial-gradient(70% 50% at 50% -10%,rgba(0,120,255,.10),transparent 70%),
+    linear-gradient(180deg,#020608 0%,#041210 48%,#020608 100%);
+  border-bottom:1px solid rgba(0,255,157,.10);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(0,255,157,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,157,.055) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 35%,#000 0%,transparent 72%);
+  mask-image:radial-gradient(ellipse at 50% 35%,#000 0%,transparent 72%);
+  animation:hero-grid 16s linear infinite;
+}
+@keyframes hero-grid{to{background-position:56px 56px,56px 56px}}
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:160px;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60% 100% at 50% 100%,rgba(0,255,157,.16),transparent 70%),
+    linear-gradient(to top,#020608,transparent);
+}
+.hero-grid{position:relative;z-index:2}
 </style>
 </head>
 
