@@ -274,6 +274,21 @@ body.has-pointer #cursor{opacity:1}
 .hw-icon{flex:0 0 auto;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;border:1px solid #ff6b6b;color:#ff6b6b;font-family:var(--mono);font-weight:900;font-size:16px;background:rgba(255,60,60,.12);animation:warnPulse 1.8s ease-in-out infinite}
 @keyframes warnPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,60,60,.45)}50%{box-shadow:0 0 0 8px rgba(255,60,60,0)}}
 
+/* زمانی زیاتر — ڕازاندنەوە */
+.hero-langs{
+  display:flex;flex-wrap:wrap;gap:7px 16px;justify-content:center;
+  margin-top:22px;max-width:820px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  color:#8f97ad;direction:ltr;
+}
+.hero-langs span{opacity:.5;unicode-bidi:isolate;transition:opacity .3s,color .3s}
+.hero-langs span:hover{opacity:1;color:var(--cyan)}
+
+/* بازنەی 3D ی زمانەکان */
+.lang-ring{position:relative;width:min(640px,90vw);height:60px;margin:16px auto 0;perspective:800px;transform-style:preserve-3d;pointer-events:none}
+.lang-ring-track{position:absolute;inset:0;transform-style:preserve-3d;animation:langSpin 26s linear infinite}
+.lang-ring span{position:absolute;left:50%;top:50%;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--cyan);white-space:nowrap;text-shadow:0 0 16px rgba(84,232,255,.5);backface-visibility:hidden}
+@keyframes langSpin{to{transform:rotateY(360deg)}}
+
 .hero-rule{width:min(420px,66vw);height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--mint),var(--cyan),var(--violet),transparent);box-shadow:0 0 22px rgba(125,255,192,.45)}
 .hero-tag{
   margin-top:14px;
@@ -292,14 +307,6 @@ body.has-pointer #cursor{opacity:1}
 .hero-stats div{text-align:center;direction:ltr}
 .hero-stats b{display:block;font-family:var(--mono);font-size:26px;font-weight:900;color:var(--mint);text-shadow:0 0 24px rgba(125,255,192,.45)}
 .hero-stats span{font-size:10.5px;color:var(--muted);letter-spacing:.1em}
-
-.hero-langs{
-  display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;
-  margin-top:20px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
-  color:#8f97ad;direction:ltr;
-}
-.hero-langs span{opacity:.55;unicode-bidi:isolate;transition:opacity .3s}
-.hero-langs span:hover{opacity:1;color:var(--mint)}
 
 .hero-terminal{
   width:100%;max-width:660px;margin:24px auto 0;text-align:left;
@@ -600,6 +607,7 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
   .hero-stats{gap:16px}
   .hero-stats b{font-size:20px}
   .hero-langs{font-size:9px;gap:6px 12px}
+  .lang-ring{height:48px}
   .grid{grid-template-columns:1fr}
   .path-grid{grid-template-columns:1fr 1fr}
   .safety{grid-template-columns:1fr}
@@ -692,6 +700,35 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
       <span class="hw-icon" aria-hidden="true">!</span>
       <span class="hw-text">پشکنین یان تاقیکردنەوە لەسەر وێبسایتێک کە هی خۆت نییە یان مۆڵەتت پێی نییە نایاساییە.</span>
     </div>
+
+    <div class="hero-langs" aria-hidden="true">
+      <span lang="en">CYBER SECURITY</span>
+      <span lang="ku">ئاسایشی سایبەری</span>
+      <span lang="ar">الأمن السيبراني</span>
+      <span lang="fa">امنیت سایبری</span>
+      <span lang="tr">Siber Güvenlik</span>
+      <span lang="ja">サイバーセキュリティ</span>
+      <span lang="ko">사이버 보안</span>
+      <span lang="zh">网络安全</span>
+      <span lang="ru">Кибербезопасность</span>
+      <span lang="fr">Cybersécurité</span>
+      <span lang="de">Cybersicherheit</span>
+      <span lang="es">Ciberseguridad</span>
+      <span lang="it">Sicurezza informatica</span>
+      <span lang="pt">Segurança cibernética</span>
+      <span lang="nl">Cyberbeveiliging</span>
+      <span lang="sv">Cybersäkerhet</span>
+      <span lang="pl">Cyberbezpieczeństwo</span>
+      <span lang="el">Κυβερνοασφάλεια</span>
+      <span lang="hi">साइबर सुरक्षा</span>
+      <span lang="he">אבטחת סייבר</span>
+      <span lang="uk">Кібербезпека</span>
+      <span lang="th">ความปลอดภัยไซเบอร์</span>
+      <span lang="vi">An ninh mạng</span>
+      <span lang="id">Keamanan Siber</span>
+    </div>
+
+    <div class="lang-ring" id="lang-ring" aria-hidden="true"></div>
   </div>
 
   <div class="hero-scroll" aria-hidden="true">SCROLL ↓</div>
@@ -1238,6 +1275,20 @@ function logoMarkup(id){
   }
 })();
 
+/* ─────────── بازنەی 3D ی زمانەکان ─────────── */
+(function langRing(){
+  const ring=$("#lang-ring");if(!ring)return;
+  const words=["CYBER SECURITY","ئاسایشی سایبەری","الأمن السيبراني","امنیت سایبری","Siber Güvenlik","サイバーセキュリティ","사이버 보안","网络安全","Кибербезопасность","Cybersécurité","Cybersicherheit","Ciberseguridad","Sicurezza informatica","Segurança cibernética","Cyberbeveiliging","Cybersäkerhet","Cyberbezpieczeństwo","Κυβερνοασφάλεια","साइबर सुरक्षा","אבטחת סייבר","Кібербезпека","ความปลอดภัยไซเบอร์","An ninh mạng","Keamanan Siber"];
+  const track=document.createElement("div");track.className="lang-ring-track";ring.appendChild(track);
+  const n=words.length;
+  words.forEach((w,i)=>{
+    const s=document.createElement("span");
+    s.textContent=w;
+    s.style.transform="translate(-50%,-50%) rotateY("+(i*(360/n)).toFixed(1)+"deg) translateZ(230px)";
+    track.appendChild(s);
+  });
+})();
+
 /* ─────────── شاشەی چوونەژوور — شێوازی Kali Installer ─────────── */
 (function boot(){
   const el=$("#boot"),linesBox=$("#boot-lines"),bar=$("#boot-bar"),pct=$("#boot-pct");
@@ -1410,7 +1461,7 @@ if(hk)hk.textContent=TOTAL_CATS;
     "GOBUSTER","NIKTO","SQL INJECTION","XSS","PASSWORD SECURITY","HTTPS / TLS",
     "UFW","SSH HARDENING","FAIL2BAN","LINUX LOGS","KALI LINUX"
   ];
-  const words=["الأمن السيبراني","サイバーセキュリティ","Cybersécurité","Cybersicherheit","Ciberseguridad","Siber Güvenlik","Кибербезопасность","网络安全","사이버 보안","Κυβερνοασφάλεια","साइबर सुरक्षा","אבטחת סייבר"];
+  const words=["الأمن السيبراني","サイバーセキュリティ","Cybersécurité","Cybersicherheit","Ciberseguridad","Siber Güvenlik","Кибербезопасность","网络安全","사이버 보안","Κυβερνοασφάλεια","साइबर सुरक्षा","אבטחת סייבר","Sicurezza informatica","Segurança cibernética","Cyberbeveiliging","Cybersäkerhet","Cyberbezpieczeństwo","Кібербезпека","ความปลอดภัยไซเบอร์","An ninh mạng","Keamanan Siber","امنیت سایبری","ئاسایشی سایبەری","Cybersecurity"];
   const mixed=items.map((x,i)=>`<span><b>◆</b> ${x}</span>${i%2===0?`<em>${words[i%words.length]}</em>`:""}`).join("");
   tr.innerHTML=mixed+mixed;
 })();
@@ -1418,7 +1469,7 @@ if(hk)hk.textContent=TOTAL_CATS;
 /* ─────────── فوتەر: زمانەکان بە شێوەی جوڵاو ─────────── */
 (function footerLangs(){
   const tr=$("#footer-langs-track");if(!tr)return;
-  const langs=["EN","العربية","日本語","한국어","中文","Русский","FR","DE","ES","TR","Ελληνικά","हिन्दी","עברית","فارسی"];
+  const langs=["EN","العربية","日本語","한국어","中文","Русский","FR","DE","ES","TR","Ελληνικά","हिन्दी","עברית","فارسی","Kurdî","Italiano","Português","Nederlands","Svenska","Polski","Українська","ไทย","Tiếng Việt","Bahasa"];
   const half=langs.map(x=>`<i>${x}</i>`).join('<i>·</i>');
   tr.innerHTML=half+'<i>·</i>'+half;
 })();
