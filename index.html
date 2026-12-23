@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#04050a">
-<meta name="description" content="CYBER SENTINEL — پلاتفۆرمی فێربوونی سایبەر سکیوریتی بە زمانی کوردی: ئامراز، کۆماند و شیکاری.">
-<title>CYBER SENTINEL // سایبەر سکیوریتی کوردستان</title>
+<meta name="description" content="CYBER NEXUS — پلاتفۆرمی فێربوونی سایبەر سکیوریتی بە زمانی کوردی: ئامراز، کۆماند و شیکاری.">
+<title>CYBER NEXUS // سایبەر سکیوریتی کوردستان</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%2304050a'/%3E%3Cpath%20d='M32%208%2054%2018%2054%2032%2046%2048%2032%2058%2018%2048%2010%2032%2010%2018Z'%20fill='none'%20stroke='%23f2c87a'%20stroke-width='3'/%3E%3Cpath%20d='M22%2032l8%208%2014-16'%20fill='none'%20stroke='%2354e8ff'%20stroke-width='3'%20stroke-linecap='round'/%3E%3C/svg%3E">
 
 <style>
 /* ═══════════════════════════════════════════════════════════
-   CYBER SENTINEL — ROYAL CYBER 3D INTERFACE
+   CYBER NEXUS — ROYAL CYBER 3D INTERFACE
    ═══════════════════════════════════════════════════════════ */
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 
@@ -58,6 +58,10 @@ svg{display:block}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--violet));border-radius:99px}
 
 .container{width:min(1240px,calc(100% - 40px));margin-inline:auto}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
 
 /* ═══════════════ شاشەی چوونەژوور — شێوازی Kali Installer ═══════════════ */
 #boot{
@@ -173,81 +177,112 @@ body.has-pointer #cursor{opacity:1}
 .btn-ghost{color:var(--gold);background:rgba(242,200,122,.05);border-color:var(--line-2)}
 .btn-ghost:hover{transform:translateY(-3px);background:rgba(242,200,122,.12)}
 
-/* ═══════════════ کەڤەر ═══════════════ */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:90px 0 70px;perspective:1200px;overflow:hidden}
-.hero-veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,rgba(4,5,10,.82) 0%,rgba(4,5,10,.45) 42%,transparent 70%)}
+/* ═══════════════ کەڤەر — شێوازی TUI ی Kali ═══════════════ */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:86px 0 66px;
+  perspective:1200px;
+  overflow:hidden;
+}
+.hero-veil{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 55%,rgba(4,5,10,.86) 0%,rgba(4,5,10,.5) 45%,transparent 70%);
+}
 .hero-in{
-  position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;
-  text-align:center;max-width:1000px;transform-style:preserve-3d;
-  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s ease-out;
+  position:relative;z-index:5;
+  width:100%;max-width:980px;margin-inline:auto;
+  display:flex;flex-direction:column;align-items:stretch;gap:14px;
+  font-family:var(--mono);
+  transform-style:preserve-3d;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .5s ease-out;
 }
-.hero-kicker{
-  display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;
-  border:1px solid var(--line-2);background:rgba(242,200,122,.05);
-  font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--gold);
-  direction:ltr;text-transform:uppercase;
-}
-.hero-kicker .lamp{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 14px var(--mint);animation:lamp 2s ease-out infinite}
-@keyframes lamp{0%{box-shadow:0 0 0 0 rgba(125,255,192,.6)}70%{box-shadow:0 0 0 10px rgba(125,255,192,0)}100%{box-shadow:0 0 0 0 rgba(125,255,192,0)}}
 
-.hero-title{
-  position:relative;margin:20px 0 2px;font-family:var(--mono);font-weight:900;
-  direction:ltr;line-height:.84;letter-spacing:-.03em;
-  font-size:clamp(54px,12vw,168px);
-  display:flex;flex-direction:column;align-items:center;text-transform:uppercase;
+/* تێرمیناڵی سەرەکی — Kali TUI */
+.tui{
+  border:1px solid #24414d;
+  border-radius:12px;
+  overflow:hidden;
+  background:#030d14;
+  box-shadow:0 0 0 1px rgba(84,232,255,.05),0 30px 80px rgba(0,0,0,.7),0 0 90px rgba(84,232,255,.06);
+  direction:ltr;
+  text-align:left;
 }
-.hero-title .ln{
-  display:block;
-  background:linear-gradient(180deg,#fffdf6 0%,#fdf0cf 12%,#f2c87a 42%,#c9963f 62%,#8f6a3a 78%,#f2c87a 100%);
-  background-size:100% 240%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  text-shadow:0 1px 0 rgba(242,200,122,.26),0 2px 0 rgba(242,200,122,.18),0 3px 0 rgba(242,200,122,.12),0 4px 0 rgba(242,200,122,.07),0 22px 50px rgba(0,0,0,.7);
-  animation:titleShine 9s ease-in-out infinite;
+.tui-head{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:9px 14px;
+  background:#0a1d27;
+  border-bottom:1px solid #1c3541;
+  font-size:11.5px;
+  color:#8ba3b0;
+  letter-spacing:.03em;
 }
-.hero-title .ln2{
-  letter-spacing:.14em;font-size:.72em;
-  background:linear-gradient(90deg,#b79cff,#54e8ff 55%,#f2c87a);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  text-shadow:none;
-  filter:drop-shadow(0 0 30px rgba(84,232,255,.35));
+.tui-head .hi{color:var(--cyan)}
+.tui-body{padding:16px 18px;font-size:13px;line-height:1.7;color:#cfe9e0}
+.tui-row{margin:0;white-space:pre-wrap}
+.tui-ps{color:var(--cyan)}
+.tui-ok{color:var(--mint)}
+.tui-warn{color:var(--gold)}
+.tui-dim{color:#6f8792}
+.tui-banner{
+  margin:10px 0 6px;
+  font-size:clamp(7px,1.85vw,15px);
+  line-height:1.05;
+  color:#eafff7;
+  white-space:pre;
+  overflow-x:auto;
+  text-shadow:0 0 24px rgba(125,255,192,.22);
 }
-@keyframes titleShine{0%,100%{background-position:50% 0%}50%{background-position:50% 100%}}
+.tui-cursor{
+  display:inline-block;width:9px;height:16px;background:var(--mint);
+  vertical-align:middle;animation:blink 1s steps(1) infinite;
+}
+@keyframes blink{50%{opacity:0}}
 
-.hero-title::before,.hero-title::after{
-  content:attr(data-text);position:absolute;inset:0;pointer-events:none;
-  white-space:pre-line;text-align:center;opacity:.75;
-  clip-path:inset(0 0 100% 0);font-size:1em;line-height:.84;
-}
-.hero-title::before{color:#ffc078;text-shadow:2px 0 #ffc078;animation:glitchA 5.6s infinite steps(1);mix-blend-mode:screen}
-.hero-title::after{color:var(--cyan);text-shadow:-2px 0 var(--cyan);animation:glitchB 4.8s infinite steps(1);mix-blend-mode:screen}
-@keyframes glitchA{0%,88%,100%{clip-path:inset(0 0 100% 0)}89%{clip-path:inset(12% 0 72% 0);transform:translate(-3px,0)}91%{clip-path:inset(58% 0 26% 0);transform:translate(3px,0)}93%{clip-path:inset(0 0 100% 0)}}
-@keyframes glitchB{0%,84%,100%{clip-path:inset(0 0 100% 0)}85%{clip-path:inset(68% 0 8% 0);transform:translate(3px,0)}88%{clip-path:inset(30% 0 52% 0);transform:translate(-3px,0)}90%{clip-path:inset(0 0 100% 0)}}
-
-.hero-rule{width:min(420px,66vw);height:1px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),var(--violet),transparent);box-shadow:0 0 22px rgba(242,200,122,.6)}
 .hero-tag{
-  margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;
-  color:var(--cyan);direction:ltr;text-shadow:0 0 18px rgba(84,232,255,.45);
+  margin:2px 0 0;
+  text-align:center;
+  font-size:11.5px;
+  letter-spacing:.16em;
+  color:var(--cyan);
+  direction:ltr;
+  text-shadow:0 0 18px rgba(84,232,255,.45);
 }
-.hero-copy{max-width:660px;color:#cfd5e2;font-size:15.5px;margin:14px 0 0}
+.hero-copy{
+  max-width:780px;
+  margin:0 auto;
+  text-align:center;
+  color:#c3d6d2;
+  font-size:13.5px;
+  line-height:1.9;
+}
 .hero-copy strong{color:var(--ivory)}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
-.hero-tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:22px;direction:ltr}
-.tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:#dcccaa;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(242,200,122,.03)}
-.hero-stats{display:flex;gap:30px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;direction:ltr}
+.tag{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:#9fd0c0;
+  padding:5px 11px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(0,255,157,.02);
+}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap;justify-content:center}
 .hero-stats div{text-align:center;direction:ltr}
-.hero-stats b{display:block;font-family:var(--mono);font-size:28px;font-weight:900;color:var(--gold);text-shadow:0 0 24px rgba(242,200,122,.5)}
+.hero-stats b{display:block;font-family:var(--mono);font-size:26px;font-weight:900;color:var(--mint);text-shadow:0 0 24px rgba(125,255,192,.45)}
 .hero-stats span{font-size:10.5px;color:var(--muted);letter-spacing:.1em}
 
 .hero-langs{
   display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;
-  margin-top:20px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;
   color:#8f97ad;direction:ltr;
 }
 .hero-langs span{opacity:.55;unicode-bidi:isolate;transition:opacity .3s}
-.hero-langs span:hover{opacity:1;color:var(--gold)}
+.hero-langs span:hover{opacity:1;color:var(--mint)}
 
 .hero-terminal{
-  width:100%;max-width:660px;margin:26px auto 0;text-align:left;
+  width:100%;max-width:660px;margin:0 auto;text-align:left;
   border:1px solid var(--line-2);border-radius:16px;overflow:hidden;
   background:rgba(4,6,12,.92);
   box-shadow:0 0 0 1px rgba(242,200,122,.05),0 26px 70px rgba(0,0,0,.6),0 0 60px rgba(242,200,122,.06);
@@ -505,7 +540,6 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
   .brand-txt b{font-size:12.5px}
   .brand-txt small{font-size:7.5px}
   .hero{padding:74px 0 58px;min-height:0}
-  .hero-title{font-size:clamp(44px,15vw,78px)}
   .hero-actions .btn{flex:1;min-width:150px}
   .hero-stats{gap:16px}
   .hero-stats b{font-size:20px}
@@ -524,6 +558,7 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
   .boot-term{padding:18px 12px}
   .boot-bar span{height:11px}
   .boot-lines{min-height:100px;font-size:11px}
+  .tui-body{padding:12px;font-size:12px}
 }
 @media(max-width:380px){
   .path-grid{grid-template-columns:1fr}
@@ -539,7 +574,7 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
 <!-- ══════════ شاشەی چوونەژوور — شێوازی Kali Installer ══════════ -->
 <div id="boot" aria-hidden="true">
   <div class="boot-term">
-    <div class="boot-head">CYBER SENTINEL // SETUP — KALI STYLE</div>
+    <div class="boot-head">CYBER NEXUS // SETUP — KALI STYLE</div>
     <div class="boot-lines" id="boot-lines"></div>
     <div class="boot-bar" id="boot-bar"></div>
     <div class="boot-pct"><span id="boot-pct">0</span>%</div>
@@ -557,10 +592,10 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
 
 <header class="nav">
   <div class="nav-in container">
-    <a class="brand" href="#home" aria-label="CYBER SENTINEL">
+    <a class="brand" href="#home" aria-label="CYBER NEXUS">
       <span class="brand-glyph" aria-hidden="true">◆</span>
       <span class="brand-txt">
-        <b>CYBER <i>SENTINEL</i></b>
+        <b>CYBER <i>NEXUS</i></b>
         <small>KURDISTAN // CYBER SECURITY</small>
       </span>
     </a>
@@ -579,13 +614,35 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
   <div class="hero-veil" aria-hidden="true"></div>
 
   <div class="hero-in container">
-    <div class="hero-kicker"><span class="lamp"></span> SYSTEM ONLINE // CYBER DEFENSE ACADEMY</div>
+    <!-- تێرمیناڵی سەرەکی بە شێوازی Kali -->
+    <div class="tui">
+      <div class="tui-head">
+        <span><span class="hi">┌──(nexus㉿kali)</span>-[~/cyber]</span>
+        <span class="tui-ok">● ONLINE</span>
+      </div>
 
-    <h1 class="hero-title" data-text="CYBER&#10;SENTINEL">
-      <span class="ln ln1">CYBER</span>
-      <span class="ln ln2">SENTINEL</span>
-    </h1>
-    <div class="hero-rule"></div>
+      <div class="tui-body">
+        <p class="tui-row"><span class="tui-ps">└─$</span> cat banner.txt</p>
+
+        <pre class="tui-banner" aria-hidden="true">███╗   ██╗███████╗██╗  ██╗██╗   ██╗███████╗
+████╗  ██║██╔════╝╚██╗██╔╝██║   ██║██╔════╝
+██╔██╗ ██║█████╗   ╚███╔╝ ██║   ██║███████╗
+██║╚██╗██║██╔══╝   ██╔██╗ ██║   ██║╚════██║
+██║ ╚████║███████╗██╔╝ ██╗╚██████╔╝███████║
+╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝</pre>
+
+        <p class="tui-row"><span class="tui-ps">└─$</span> ./nexus --status</p>
+        <p class="tui-row tui-ok">[ OK ] system online — cyber defense academy</p>
+        <p class="tui-row tui-ok">[ OK ] tools: 18 · commands: 114 · categories: 5</p>
+        <p class="tui-row tui-warn">[ INFO ] mode: defensive learning · language: kurdish</p>
+        <p class="tui-row tui-dim">[ INFO ] cybersecurity / network / web / linux</p>
+
+        <p class="tui-row"><span class="tui-ps">└─$</span> <span class="tui-cursor"></span></p>
+      </div>
+    </div>
+
+    <h1 class="sr-only">CYBER NEXUS</h1>
+
     <div class="hero-tag">KURDISTAN CYBER SECURITY • سایبەر سکیوریتی کوردستان</div>
 
     <p class="hero-copy">
@@ -633,7 +690,7 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
     <div class="terminal hero-terminal" aria-label="تێرمیناڵی نمایش">
       <div class="term-bar">
         <i></i><i></i><i></i>
-        <span class="term-title">sentinel@terminal: ~</span>
+        <span class="term-title">nexus@terminal: ~</span>
       </div>
       <div class="term-body" id="term-body" dir="ltr"></div>
     </div>
@@ -765,7 +822,7 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
       <div class="sec-num" aria-hidden="true">04</div>
       <div class="kicker">SYSTEM // ABOUT</div>
       <div class="sec-multi"><em>حول</em> · 概要 · À propos · Über · Acerca</div>
-      <h3>چییە CYBER SENTINEL؟</h3>
+      <h3>چییە CYBER NEXUS؟</h3>
       <p>پلاتفۆرمێکی فێربوونی ئاسایشی سایبەرە بە زمانی کوردی — ئامراز، چەمک، کۆماند و ڕێگای فێربوون لە یەک شوێندا، بە شێوەیەکی ڕوون و بەرپرسیارانە.</p>
       <ul class="about-list">
         <li>١٨ ئامراز و چەمکی سایبەر سکیوریتی لەگەڵ لۆگۆی تایبەت</li>
@@ -776,7 +833,7 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
     </div>
 
     <div class="about-table reveal" dir="ltr">
-      <div><b>PLATFORM</b><span>CYBER SENTINEL</span></div>
+      <div><b>PLATFORM</b><span>CYBER NEXUS</span></div>
       <div><b>LANGUAGE</b><span>Kurdish • کوردی</span></div>
       <div><b>TOOLS</b><span>18</span></div>
       <div><b>COMMANDS</b><span>114</span></div>
@@ -789,7 +846,7 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
 
 <footer>
   <div class="footer-row container">
-    <span class="footer-name">CYBER <span>SENTINEL</span></span>
+    <span class="footer-name">CYBER <span>NEXUS</span></span>
     <span class="footer-langs" dir="ltr">
       <i>EN</i> · <i>العربية</i> · <i>日本語</i> · <i>한국어</i> · <i>中文</i> · <i>Русский</i> · <i>FR</i> · <i>DE</i> · <i>ES</i> · <i>TR</i>
     </span>
@@ -804,7 +861,7 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
       <i style="background:#febc2e"></i>
       <i style="background:#28c840"></i>
     </span>
-    <span class="modal-title" id="modal-window-title">sentinel --details</span>
+    <span class="modal-title" id="modal-window-title">nexus --details</span>
     <button class="modal-close" id="modal-close" type="button">بەستن ✕</button>
   </div>
   <div class="modal-body" id="modal-body"></div>
@@ -1197,8 +1254,8 @@ function logoMarkup(id){
   const lines=[
     {at:6, t:"[ OK ] Initializing security core"},
     {at:26,t:"[ OK ] Loading detection modules"},
-    {at:48,t:"[ OK ] Mounting /dev/sentinel"},
-    {at:70,t:"[ OK ] Starting sentinel daemon"},
+    {at:48,t:"[ OK ] Mounting /dev/nexus"},
+    {at:70,t:"[ OK ] Starting nexus daemon"},
     {at:92,t:"[ OK ] Setup complete — launching interface"}
   ];
   let v=0,li=0;
@@ -1440,7 +1497,7 @@ function bindCopy(tool){
 
 function openTool(id){
   const t=TOOLS.find(x=>x.id===id);if(!t)return;
-  modalTitle.textContent="sentinel ~ "+t.name+" --details";
+  modalTitle.textContent="nexus ~ "+t.name+" --details";
   modalBody.innerHTML=`
     <div class="tool-hero" data-cat="${esc(t.cat)}">
       <div class="card-icon">${logoMarkup(t.id)}</div>
@@ -1487,7 +1544,7 @@ function openTool(id){
 
 function openStep(i){
   const p=PATH_STEPS[i];if(!p)return;
-  modalTitle.textContent="sentinel ~ path/"+p.num+" --details";
+  modalTitle.textContent="nexus ~ path/"+p.num+" --details";
   modalBody.innerHTML=`
     <span class="cat-line">LEARNING PATH // STEP ${esc(p.num)}</span>
     <h2 style="direction:ltr;text-align:left;margin:6px 0 2px;font-family:var(--mono);font-size:clamp(22px,4vw,28px)">${esc(p.title)}</h2>
@@ -1562,21 +1619,21 @@ modal.addEventListener("click",e=>{if(e.target===modal)modal.close();});
 (function heroTerminal(){
   const body=$("#term-body");if(!body)return;
   const session=[
-    {c:"whoami",o:"cyber-sentinel"},
+    {c:"whoami",o:"cyber-nexus"},
     {c:"cat mission.txt",o:"فێربوونی سایبەر سکیوریتی — بەرپرسیارانە، بە کوردی."},
     {c:"ls ./tools",o:"nmap  wireshark  tcpdump  netcat  curl  zap  ..."},
     {c:"echo $COUNT",o:"tools="+TOOLS.length+"  commands="+TOTAL_COMMANDS},
     {c:"sudo ./start --learning",o:"[OK] mode: defensive learning — [READY] بەخێربێی ✦"}
   ];
   if(reduceMotion){
-    body.innerHTML=session.map(s=>`<div class="term-line"><span class="t-prompt">sentinel@terminal:~$ </span><span class="t-cmd">${esc(s.c)}</span></div><div class="term-line t-out">${esc(s.o)}</div>`).join("")+`<div class="term-line"><span class="t-prompt">sentinel@terminal:~$ </span><span class="t-cursor"></span></div>`;
+    body.innerHTML=session.map(s=>`<div class="term-line"><span class="t-prompt">nexus@terminal:~$ </span><span class="t-cmd">${esc(s.c)}</span></div><div class="term-line t-out">${esc(s.o)}</div>`).join("")+`<div class="term-line"><span class="t-prompt">nexus@terminal:~$ </span><span class="t-cursor"></span></div>`;
     return;
   }
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   async function run(){
     for(const item of session){
       const line=document.createElement("div");line.className="term-line";
-      const prompt=document.createElement("span");prompt.className="t-prompt";prompt.textContent="sentinel@terminal:~$ ";
+      const prompt=document.createElement("span");prompt.className="t-prompt";prompt.textContent="nexus@terminal:~$ ";
       const cmd=document.createElement("span");cmd.className="t-cmd";
       line.appendChild(prompt);line.appendChild(cmd);body.appendChild(line);
       for(const ch of item.c){cmd.textContent+=ch;await sleep(28);}
@@ -1585,7 +1642,7 @@ modal.addEventListener("click",e=>{if(e.target===modal)modal.close();});
       body.appendChild(out);await sleep(260);
     }
     const last=document.createElement("div");last.className="term-line";
-    last.innerHTML='<span class="t-prompt">sentinel@terminal:~$ </span><span class="t-cursor"></span>';
+    last.innerHTML='<span class="t-prompt">nexus@terminal:~$ </span><span class="t-cursor"></span>';
     body.appendChild(last);
   }
   run();
