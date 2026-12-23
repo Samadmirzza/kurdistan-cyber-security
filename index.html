@@ -24,7 +24,7 @@
   --ivory:#fbf5e6;
   --cyan:#54e8ff;
   --violet:#a78bff;
-  --rose:#ff7ab8;
+  --rose:#ffb86b;
   --mint:#7dffc0;
   --text:#f4f1e7;
   --muted:#8b93ab;
@@ -59,35 +59,45 @@ svg{display:block}
 
 .container{width:min(1240px,calc(100% - 40px));margin-inline:auto}
 
-/* ═══════════════ شاشەی چوونەژوور ═══════════════ */
+/* ═══════════════ شاشەی چوونەژوور — شێوازی Kali Installer ═══════════════ */
 #boot{
   position:fixed;
   inset:0;
   z-index:999;
-  display:grid;
-  place-items:center;
-  background:#04050a;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#000;
+  color:#eaeaea;
+  font-family:var(--mono);
   transition:opacity .7s ease,visibility .7s ease;
 }
 #boot.done{opacity:0;visibility:hidden;pointer-events:none}
-.boot-in{text-align:center;padding:20px}
-.boot-top{font-family:var(--mono);font-size:10px;letter-spacing:.34em;color:var(--muted);direction:ltr}
-.boot-name{
-  font-family:var(--mono);
-  font-weight:900;
-  font-size:clamp(30px,7vw,72px);
-  letter-spacing:.14em;
-  margin-top:10px;
-  direction:ltr;
-  background:linear-gradient(90deg,#fff8e7,#f2c87a 40%,#54e8ff 80%,#a78bff);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  filter:drop-shadow(0 0 24px rgba(242,200,122,.35));
+.boot-term{width:min(880px,92vw);padding:24px 18px;text-align:left;direction:ltr}
+.boot-head{
+  font-size:12px;
+  letter-spacing:.2em;
+  color:#fff;
+  border-bottom:1px solid #333;
+  padding-bottom:10px;
+  margin-bottom:14px;
 }
-.boot-bar{width:min(340px,76vw);height:2px;margin:20px auto 6px;background:rgba(255,255,255,.08);overflow:hidden}
-.boot-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--cyan));transition:width .12s linear}
-.boot-pct{font-family:var(--mono);font-size:11px;color:var(--gold);direction:ltr}
+.boot-lines{font-size:12.5px;line-height:1.9;min-height:120px;color:#8f8f8f}
+.boot-lines div{white-space:pre}
+.boot-bar{display:flex;gap:3px;margin:14px 0 8px}
+.boot-bar span{
+  display:block;
+  flex:1 1 auto;
+  height:14px;
+  background:#0d0d0d;
+  border:1px solid #2a2a2a;
+}
+.boot-bar span.on{
+  background:#eaeaea;
+  border-color:#ffffff;
+  box-shadow:0 0 6px rgba(255,255,255,.55);
+}
+.boot-pct{font-size:12px;color:#fff;letter-spacing:.08em}
 
 /* ═══════════════ هێڵی پێشکەوتن ═══════════════ */
 #progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:120;pointer-events:none}
@@ -208,7 +218,7 @@ body.has-pointer #cursor{opacity:1}
   white-space:pre-line;text-align:center;opacity:.75;
   clip-path:inset(0 0 100% 0);font-size:1em;line-height:.84;
 }
-.hero-title::before{color:var(--rose);text-shadow:2px 0 var(--rose);animation:glitchA 5.6s infinite steps(1);mix-blend-mode:screen}
+.hero-title::before{color:#ffc078;text-shadow:2px 0 #ffc078;animation:glitchA 5.6s infinite steps(1);mix-blend-mode:screen}
 .hero-title::after{color:var(--cyan);text-shadow:-2px 0 var(--cyan);animation:glitchB 4.8s infinite steps(1);mix-blend-mode:screen}
 @keyframes glitchA{0%,88%,100%{clip-path:inset(0 0 100% 0)}89%{clip-path:inset(12% 0 72% 0);transform:translate(-3px,0)}91%{clip-path:inset(58% 0 26% 0);transform:translate(3px,0)}93%{clip-path:inset(0 0 100% 0)}}
 @keyframes glitchB{0%,84%,100%{clip-path:inset(0 0 100% 0)}85%{clip-path:inset(68% 0 8% 0);transform:translate(3px,0)}88%{clip-path:inset(30% 0 52% 0);transform:translate(-3px,0)}90%{clip-path:inset(0 0 100% 0)}}
@@ -228,7 +238,6 @@ body.has-pointer #cursor{opacity:1}
 .hero-stats b{display:block;font-family:var(--mono);font-size:28px;font-weight:900;color:var(--gold);text-shadow:0 0 24px rgba(242,200,122,.5)}
 .hero-stats span{font-size:10.5px;color:var(--muted);letter-spacing:.1em}
 
-/* فرەزمانی — ڕازاندنەوە */
 .hero-langs{
   display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;
   margin-top:20px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
@@ -237,7 +246,6 @@ body.has-pointer #cursor{opacity:1}
 .hero-langs span{opacity:.55;unicode-bidi:isolate;transition:opacity .3s}
 .hero-langs span:hover{opacity:1;color:var(--gold)}
 
-/* تێرمیناڵی کەڤەر (سەرەوە) */
 .hero-terminal{
   width:100%;max-width:660px;margin:26px auto 0;text-align:left;
   border:1px solid var(--line-2);border-radius:16px;overflow:hidden;
@@ -261,7 +269,7 @@ body.has-pointer #cursor{opacity:1}
 .marquee em{font-style:normal;color:#6d93a8}
 @keyframes marq{to{transform:translateX(-50%)}}
 
-/* ═══════════════ ئامارەکان ═────────────── */
+/* ═══════════════ ئامارەکان ═══════════════ */
 .stats{position:relative;z-index:5;padding:44px 0 8px}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .stat{position:relative;padding:22px 20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(165deg,rgba(14,18,32,.86),rgba(5,6,14,.94));overflow:hidden;transition:border-color .3s,transform .3s}
@@ -324,7 +332,7 @@ body.has-pointer #cursor{opacity:1}
 }
 .card[data-cat="network"]{--c:#f2c87a}
 .card[data-cat="web"]{--c:#54e8ff}
-.card[data-cat="concept"]{--c:#ff9ecb}
+.card[data-cat="concept"]{--c:#ffb86b}
 .card[data-cat="defense"]{--c:#a78bff}
 .card[data-cat="platform"]{--c:#7dffc0}
 .card .rim{
@@ -365,9 +373,9 @@ body.has-pointer #cursor{opacity:1}
 .path-hint{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:10px;color:var(--gold);opacity:.85}
 
 /* ═══════════════ ئاگاداری ═══════════════ */
-.safety{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:26px;border-radius:20px;border:1px solid rgba(255,122,184,.32);background:linear-gradient(110deg,rgba(255,122,184,.07),rgba(242,200,122,.04));box-shadow:inset 0 0 70px rgba(255,122,184,.05)}
-.safety-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;font-family:var(--mono);font-weight:900;font-size:20px;color:#1a0410;background:linear-gradient(120deg,var(--rose),#ffb3d1)}
-.safety h3{direction:ltr;text-align:left;margin:0 0 4px;font-family:var(--mono);font-size:16px;color:var(--rose)}
+.safety{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:26px;border-radius:20px;border:1px solid rgba(242,200,122,.32);background:linear-gradient(110deg,rgba(242,200,122,.07),rgba(242,200,122,.03));box-shadow:inset 0 0 70px rgba(242,200,122,.05)}
+.safety-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;font-family:var(--mono);font-weight:900;font-size:20px;color:#140d02;background:linear-gradient(120deg,var(--gold),#ffb45e)}
+.safety h3{direction:ltr;text-align:left;margin:0 0 4px;font-family:var(--mono);font-size:16px;color:var(--gold)}
 .safety p{margin:0;color:#cfd3dd;font-size:13.5px}
 
 /* ═══════════════ FAQ ═══════════════ */
@@ -436,12 +444,12 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
 .m-dots{display:flex;gap:7px}
 .m-dots i{width:11px;height:11px;border-radius:50%;display:block}
 .modal-title{margin-left:10px;font-family:var(--mono);font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.modal-close{margin-left:auto;cursor:pointer;border:1px solid rgba(255,122,184,.4);flex-shrink:0;color:var(--rose);background:rgba(255,122,184,.08);border-radius:9px;padding:6px 12px;font-family:var(--mono);font-size:11px;font-weight:800}
-.modal-close:hover{background:rgba(255,122,184,.18)}
+.modal-close{margin-left:auto;cursor:pointer;border:1px solid rgba(242,200,122,.4);flex-shrink:0;color:var(--gold);background:rgba(242,200,122,.08);border-radius:9px;padding:6px 12px;font-family:var(--mono);font-size:11px;font-weight:800}
+.modal-close:hover{background:rgba(242,200,122,.18)}
 .modal-body{padding:24px;overflow:auto;max-height:calc(90vh - 54px)}
 .tool-hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap;--c:#f2c87a}
 .tool-hero[data-cat="web"]{--c:#54e8ff}
-.tool-hero[data-cat="concept"]{--c:#ff9ecb}
+.tool-hero[data-cat="concept"]{--c:#ffb86b}
 .tool-hero[data-cat="defense"]{--c:#a78bff}
 .tool-hero[data-cat="platform"]{--c:#7dffc0}
 .tool-hero .card-icon{width:74px;height:74px;border-radius:20px}
@@ -466,14 +474,14 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
 .cmd-note{margin:8px 0 0;font-size:11.5px;color:var(--muted);line-height:1.9}
 .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
 .m-card{padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(12,14,24,.6)}
-.m-card.warn{border-color:rgba(255,122,184,.28);background:rgba(255,122,184,.04)}
+.m-card.warn{border-color:rgba(242,200,122,.28);background:rgba(242,200,122,.04)}
 .m-card h4{margin:0 0 10px;font-size:13.5px}
-.m-card.warn h4{color:var(--rose)}
+.m-card.warn h4{color:var(--gold)}
 .list{list-style:none;padding:0;margin:0;display:grid;gap:7px}
 .list li{position:relative;padding-right:19px;font-size:12.5px;color:#cfd3dd;line-height:1.85}
 .list li::before{content:"▸";position:absolute;right:0;top:0;color:var(--gold);font-size:12px}
-.list.warn li::before{content:"⚠";color:var(--rose);font-size:11px}
-.m-safety{margin-top:20px;padding:12px 15px;border-radius:11px;font-size:12px;color:#ffc9dd;background:rgba(255,122,184,.08);border:1px solid rgba(255,122,184,.3)}
+.list.warn li::before{content:"⚠";color:var(--gold);font-size:11px}
+.m-safety{margin-top:20px;padding:12px 15px;border-radius:11px;font-size:12px;color:#f6e3bb;background:rgba(242,200,122,.07);border:1px solid rgba(242,200,122,.3)}
 .tool-jump{cursor:pointer;margin:4px 4px 0 0;padding:8px 14px;border-radius:10px;font-family:var(--mono);font-size:11.5px;font-weight:800;direction:ltr;color:var(--gold);background:rgba(242,200,122,.07);border:1px solid var(--line-2)}
 .tool-jump:hover{background:rgba(242,200,122,.15)}
 
@@ -513,6 +521,9 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
   .cta{padding:32px 16px}
   .sec-num{display:none}
   #cursor{display:none}
+  .boot-term{padding:18px 12px}
+  .boot-bar span{height:11px}
+  .boot-lines{min-height:100px;font-size:11px}
 }
 @media(max-width:380px){
   .path-grid{grid-template-columns:1fr}
@@ -525,11 +536,12 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
 
 <body>
 
+<!-- ══════════ شاشەی چوونەژوور — شێوازی Kali Installer ══════════ -->
 <div id="boot" aria-hidden="true">
-  <div class="boot-in">
-    <div class="boot-top">SECURITY CORE // INITIALIZING</div>
-    <div class="boot-name">CYBER SENTINEL</div>
-    <div class="boot-bar"><i id="boot-bar"></i></div>
+  <div class="boot-term">
+    <div class="boot-head">CYBER SENTINEL // SETUP — KALI STYLE</div>
+    <div class="boot-lines" id="boot-lines"></div>
+    <div class="boot-bar" id="boot-bar"></div>
     <div class="boot-pct"><span id="boot-pct">0</span>%</div>
   </div>
 </div>
@@ -747,7 +759,6 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
   </div>
 </section>
 
-<!-- ══════════ ABOUT — خوارەوەی سایت ══════════ -->
 <section class="section" id="about">
   <div class="container about-grid">
     <div class="about-copy reveal">
@@ -1169,21 +1180,47 @@ function logoMarkup(id){
   return `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 }
 
-/* ─────────── شاشەی چوونەژوور ─────────── */
+/* ─────────── شاشەی چوونەژوور — شێوازی Kali Installer ─────────── */
 (function boot(){
-  const el=$("#boot"),bar=$("#boot-bar"),pct=$("#boot-pct");
+  const el=$("#boot"),linesBox=$("#boot-lines"),bar=$("#boot-bar"),pct=$("#boot-pct");
   if(!el)return;
   document.body.classList.add("booted");
-  let v=0;
+
+  const N=54;
+  if(bar){
+    let s="";
+    for(let i=0;i<N;i++) s+="<span></span>";
+    bar.innerHTML=s;
+  }
+  const cells=bar?Array.from(bar.children):[];
+
+  const lines=[
+    {at:6, t:"[ OK ] Initializing security core"},
+    {at:26,t:"[ OK ] Loading detection modules"},
+    {at:48,t:"[ OK ] Mounting /dev/sentinel"},
+    {at:70,t:"[ OK ] Starting sentinel daemon"},
+    {at:92,t:"[ OK ] Setup complete — launching interface"}
+  ];
+  let v=0,li=0;
+
   const id=setInterval(()=>{
-    v=Math.min(100,v+Math.ceil(Math.random()*14));
-    if(bar)bar.style.width=v+"%";
+    v=Math.min(100,v+Math.ceil(Math.random()*9));
     if(pct)pct.textContent=v;
+    if(cells.length){
+      const on=Math.round(v/100*N);
+      for(let i=0;i<cells.length;i++) cells[i].classList.toggle("on",i<on);
+    }
+    while(li<lines.length && v>=lines[li].at){
+      const d=document.createElement("div");
+      d.textContent=lines[li].t;
+      if(linesBox)linesBox.appendChild(d);
+      li++;
+    }
     if(v>=100){
       clearInterval(id);
-      setTimeout(()=>{el.classList.add("done");document.body.classList.remove("booted");},320);
+      setTimeout(()=>{el.classList.add("done");document.body.classList.remove("booted");},340);
     }
-  },80);
+  },70);
 })();
 
 /* ─────────── ئامارەکان ─────────── */
@@ -1211,7 +1248,7 @@ if(hk)hk.textContent=TOTAL_CATS;
   const canvas=$("#warp");if(!canvas)return;
   const ctx=canvas.getContext("2d");if(!ctx)return;
   const dpr=Math.min(window.devicePixelRatio||1,2);
-  const PAL=[[242,200,122],[84,232,255],[167,139,255],[255,122,184]];
+  const PAL=[[242,200,122],[84,232,255],[167,139,255],[255,184,107]];
   let W=0,H=0,cx=0,cy=0,maxR=0;
   let stars=[];
 
@@ -1317,8 +1354,7 @@ if(hk)hk.textContent=TOTAL_CATS;
   ];
   const words=["الأمن السيبراني","サイバーセキュリティ","Cybersécurité","Cybersicherheit","Ciberseguridad","Siber Güvenlik","Кибербезопасность","网络安全","사이버 보안","Κυβερνοασφάλεια","साइबर सुरक्षा","אבטחת סייבר"];
   const mixed=items.map((x,i)=>`<span><b>◆</b> ${x}</span>${i%2===0?`<em>${words[i%words.length]}</em>`:""}`).join("");
-  const half=mixed;
-  tr.innerHTML=half+half;
+  tr.innerHTML=mixed+mixed;
 })();
 
 /* ─────────── کارتەکان ─────────── */
