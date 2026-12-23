@@ -55,9 +55,9 @@ body.has-pointer #cursor{opacity:1}
 @keyframes scanBeam{0%{top:-30%}100%{top:110%}}
 
 .nav{position:sticky;top:0;z-index:70;background:rgba(4,5,10,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav-in{height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
-.brand-img{display:block;width:40px;height:40px;flex:0 0 auto;object-fit:contain;filter:drop-shadow(0 0 10px rgba(242,200,122,.5));animation:glyphPulse 3.4s ease-in-out infinite;border-radius:6px}
+.nav-in{height:100px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.brand-img{display:block;width:80px;height:80px;flex:0 0 auto;object-fit:contain;filter:drop-shadow(0 0 16px rgba(242,200,122,.55));animation:glyphPulse 3.4s ease-in-out infinite;border-radius:10px}
 @keyframes glyphPulse{0%,100%{opacity:.85}50%{opacity:1}}
 .brand-txt{direction:ltr;font-family:var(--mono);line-height:1.15}
 .brand-txt b{display:block;font-size:15px;font-weight:900;letter-spacing:.12em;background-image:radial-gradient(circle at 50% 50%,var(--ivory) 0 30%,transparent 32%);background-size:.16em .16em;-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -299,8 +299,8 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
 @media(max-width:960px){.nav-links,.nav-cta{display:none}}
 @media(max-width:620px){
   .container{width:calc(100% - 26px)}
-  .nav-in{height:66px}
-  .brand-img{width:30px;height:30px}
+  .nav-in{height:84px}
+  .brand-img{width:60px;height:60px}
   .brand-txt b{font-size:12.5px}
   .brand-txt small{font-size:7.5px}
   .hero{padding:74px 0 58px;min-height:0}
