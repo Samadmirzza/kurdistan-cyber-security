@@ -278,6 +278,145 @@ body.has-pointer #cursor{opacity:1}
 .hero-blocks i{display:block;flex:1;height:10px;background:var(--ivory);box-shadow:0 0 12px rgba(244,241,231,.45);animation:blockPulse 2.6s ease-in-out infinite}
 @keyframes blockPulse{0%,100%{opacity:.35}50%{opacity:1}}
 
+/* ═══════════════ چاوی سایبەری — FACE SCANNER ═══════════════ */
+.cyber-face-wrap{
+  width:min(260px,68vw);
+  margin:18px auto 0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  perspective:900px;
+}
+.cyber-face-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:300 / 340;
+  border:1px solid rgba(84,232,255,.35);
+  border-radius:18px;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%, rgba(84,232,255,.10), rgba(0,0,0,.7) 72%);
+  box-shadow:
+    0 0 50px rgba(84,232,255,.22),
+    inset 0 0 50px rgba(84,232,255,.08);
+  animation:cfFloat 5s ease-in-out infinite;
+}
+@keyframes cfFloat{
+  0%, 100% { transform:translateY(0); }
+  50% { transform:translateY(-6px); }
+}
+.cyber-face-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  filter:drop-shadow(0 0 12px rgba(84,232,255,.5));
+  animation:cfPulse 3.6s ease-in-out infinite;
+  z-index:1;
+}
+@keyframes cfPulse{
+  0%, 100% { filter:drop-shadow(0 0 10px rgba(84,232,255,.4)); }
+  50% { filter:drop-shadow(0 0 22px rgba(84,232,255,.7)); }
+}
+.cyber-face-grid{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:2;
+  background-image:
+    linear-gradient(rgba(84,232,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(84,232,255,.055) 1px, transparent 1px);
+  background-size:22px 22px;
+  animation:cfGridPulse 3s ease-in-out infinite;
+}
+@keyframes cfGridPulse{
+  0%, 100% { opacity:.4; }
+  50% { opacity:.75; }
+}
+.cyber-face-scan{
+  position:absolute;
+  left:-10px;
+  right:-10px;
+  top:0;
+  height:3px;
+  background:linear-gradient(90deg, transparent, #54e8ff, #e8feff, #54e8ff, transparent);
+  box-shadow:
+    0 0 14px #54e8ff,
+    0 0 28px rgba(84,232,255,.85),
+    0 0 55px rgba(84,232,255,.5);
+  z-index:5;
+  pointer-events:none;
+  animation:cfScan 2.8s linear infinite;
+}
+.cyber-face-scan::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:-34px;
+  height:70px;
+  background:linear-gradient(180deg, transparent, rgba(84,232,255,.22), transparent);
+  pointer-events:none;
+}
+.cyber-face-scan::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:3px;
+  height:55px;
+  background:linear-gradient(180deg, rgba(84,232,255,.16), transparent);
+  pointer-events:none;
+}
+@keyframes cfScan{
+  0% { top:-5%; opacity:0; }
+  6% { opacity:1; }
+  94% { opacity:1; }
+  100% { top:105%; opacity:0; }
+}
+.cyber-face-corners{
+  position:absolute;
+  inset:0;
+  z-index:6;
+  pointer-events:none;
+}
+.cyber-face-corners span{
+  position:absolute;
+  width:16px;
+  height:16px;
+  border:2px solid #54e8ff;
+  box-shadow:0 0 12px rgba(84,232,255,.9);
+}
+.cyber-face-corners span:nth-child(1){top:8px;left:8px;border-right:0;border-bottom:0}
+.cyber-face-corners span:nth-child(2){top:8px;right:8px;border-left:0;border-bottom:0}
+.cyber-face-corners span:nth-child(3){bottom:8px;left:8px;border-right:0;border-top:0}
+.cyber-face-corners span:nth-child(4){bottom:8px;right:8px;border-left:0;border-top:0}
+
+.cyber-face-label{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.22em;
+  color:var(--cyan);
+  text-shadow:0 0 12px rgba(84,232,255,.65);
+  direction:ltr;
+}
+.cyber-face-label .cf-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 12px var(--cyan);
+  animation:cfDotPulse 1.2s ease-in-out infinite;
+}
+@keyframes cfDotPulse{
+  0%, 100% { opacity:.5; transform:scale(.9); }
+  50% { opacity:1; transform:scale(1.15); }
+}
+
 /* ئاگاداریی سور */
 .hero-warning{
   display:flex;align-items:center;gap:12px;margin-top:24px;padding:14px 20px;max-width:720px;
@@ -641,6 +780,7 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
   .hero-blocks i{height:7px}
   .hero-warning{font-size:12px;padding:12px 14px}
   #progress span{height:4px}
+  .cyber-face-wrap{width:min(240px,72vw)}
 }
 @media(max-width:380px){
   .path-grid{grid-template-columns:1fr}
@@ -731,6 +871,102 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
     </h1>
 
     <div class="hero-blocks" id="hero-blocks" aria-hidden="true"></div>
+
+    <!-- ═══════════ چاوی سایبەری — FACE SCANNER ═══════════ -->
+    <div class="cyber-face-wrap" aria-label="cyberpunk face scanner">
+      <div class="cyber-face-frame">
+        <svg class="cyber-face-svg" viewBox="0 0 300 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="cfg-hair" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#54e8ff" stop-opacity=".95"/>
+              <stop offset="60%" stop-color="#a78bff" stop-opacity=".7"/>
+              <stop offset="100%" stop-color="#54e8ff" stop-opacity=".35"/>
+            </linearGradient>
+            <linearGradient id="cfg-face" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#54e8ff"/>
+              <stop offset="100%" stop-color="#54e8ff" stop-opacity=".55"/>
+            </linearGradient>
+            <radialGradient id="cfg-eye" cx="50%" cy="50%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="35%" stop-color="#54e8ff"/>
+              <stop offset="100%" stop-color="#54e8ff" stop-opacity=".15"/>
+            </radialGradient>
+            <filter id="cfg-glow">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Hair back (long flowing) -->
+          <path d="M150 25 C75 25 35 85 40 155 C45 225 65 295 88 330" stroke="url(#cfg-hair)" stroke-width="1.6" opacity=".55"/>
+          <path d="M150 25 C225 25 265 85 260 155 C255 225 235 295 212 330" stroke="url(#cfg-hair)" stroke-width="1.6" opacity=".55"/>
+          <path d="M58 90 Q54 150 68 210" stroke="url(#cfg-hair)" stroke-width=".9" opacity=".45"/>
+          <path d="M242 90 Q246 150 232 210" stroke="url(#cfg-hair)" stroke-width=".9" opacity=".45"/>
+
+          <!-- Face outline -->
+          <path d="M150 75 C105 75 78 115 78 170 C78 225 105 275 150 295 C195 275 222 225 222 170 C222 115 195 75 150 75 Z"
+                stroke="url(#cfg-face)" stroke-width="2.4" filter="url(#cfg-glow)" stroke-linejoin="round"/>
+
+          <!-- Bangs -->
+          <path d="M78 165 Q100 105 150 100 Q200 105 222 165" stroke="url(#cfg-hair)" stroke-width="2" opacity=".95"/>
+          <path d="M92 158 Q120 118 150 115 Q180 118 208 158" stroke="url(#cfg-hair)" stroke-width="1.2" opacity=".55"/>
+
+          <!-- Left eye (large anime-style) -->
+          <ellipse cx="115" cy="185" rx="24" ry="16" stroke="#54e8ff" stroke-width="2.6" fill="url(#cfg-eye)" fill-opacity=".12"/>
+          <circle cx="115" cy="185" r="9" fill="url(#cfg-eye)"/>
+          <circle cx="118" cy="182" r="3.5" fill="#ffffff"/>
+          <path d="M91 175 Q115 160 139 175" stroke="#54e8ff" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M93 178 Q95 175 97 178" stroke="#54e8ff" stroke-width="1.5"/>
+          <path d="M133 178 Q135 175 137 178" stroke="#54e8ff" stroke-width="1.5"/>
+
+          <!-- Right eye -->
+          <ellipse cx="185" cy="185" rx="24" ry="16" stroke="#54e8ff" stroke-width="2.6" fill="url(#cfg-eye)" fill-opacity=".12"/>
+          <circle cx="185" cy="185" r="9" fill="url(#cfg-eye)"/>
+          <circle cx="188" cy="182" r="3.5" fill="#ffffff"/>
+          <path d="M161 175 Q185 160 209 175" stroke="#54e8ff" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M163 178 Q165 175 167 178" stroke="#54e8ff" stroke-width="1.5"/>
+          <path d="M203 178 Q205 175 207 178" stroke="#54e8ff" stroke-width="1.5"/>
+
+          <!-- Nose -->
+          <path d="M150 210 L150 232 L146 235" stroke="#54e8ff" stroke-width="1.3" opacity=".7" stroke-linecap="round"/>
+
+          <!-- Mouth -->
+          <path d="M132 258 Q150 273 168 258" stroke="#54e8ff" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M140 263 Q150 268 160 263" stroke="#54e8ff" stroke-width="1" opacity=".5" stroke-linecap="round"/>
+
+          <!-- Cheek tech dots -->
+          <circle cx="100" cy="228" r="1.5" fill="#54e8ff" opacity=".7"/>
+          <circle cx="94" cy="238" r="1" fill="#54e8ff" opacity=".5"/>
+          <circle cx="200" cy="228" r="1.5" fill="#54e8ff" opacity=".7"/>
+          <circle cx="206" cy="238" r="1" fill="#54e8ff" opacity=".5"/>
+
+          <!-- Tech connectors -->
+          <path d="M78 245 L58 245 L50 253" stroke="#54e8ff" stroke-width="1" opacity=".55"/>
+          <circle cx="50" cy="253" r="2.5" fill="none" stroke="#54e8ff" stroke-width="1"/>
+          <path d="M222 245 L242 245 L250 253" stroke="#54e8ff" stroke-width="1" opacity=".55"/>
+          <circle cx="250" cy="253" r="2.5" fill="none" stroke="#54e8ff" stroke-width="1"/>
+
+          <!-- Circuit near hair -->
+          <path d="M40 100 L30 100 L25 95" stroke="#54e8ff" stroke-width=".9" opacity=".4"/>
+          <path d="M260 100 L270 100 L275 95" stroke="#54e8ff" stroke-width=".9" opacity=".4"/>
+        </svg>
+
+        <div class="cyber-face-grid" aria-hidden="true"></div>
+        <div class="cyber-face-scan" aria-hidden="true"></div>
+        <div class="cyber-face-corners" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="cyber-face-label">
+        <span class="cf-dot"></span>
+        <span>SCANNING // FACE-ID</span>
+      </div>
+    </div>
+    <!-- ═══════════════════════════════════════════════════ -->
 
     <div class="hero-tag">KURDISTAN CYBER SECURITY</div>
 
