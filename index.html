@@ -771,7 +771,7 @@ countUp($("#stat-cats"),TOTAL_CATS);
     const n=Math.round(p*N);
     for(let i=0;i<N;i++) cells[i].classList.toggle("on",i<n);
     const sy=window.scrollY;
-    document.documentElement.style.setProperty("--coin",(sy*0.35).toFixed(1)+"deg");
+    document.documentElement.style.setProperty("--coin",(sy*0.45).toFixed(1)+"deg");
     ticking=false;
   }
   window.addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(apply);},{passive:true});
