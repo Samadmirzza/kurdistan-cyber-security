@@ -767,9 +767,9 @@ countUp($("#stat-cats"),TOTAL_CATS);
     const n=Math.round(p*N);
     for(let i=0;i<N;i++) cells[i].classList.toggle("on",i<n);
     const sy=window.scrollY;
-    document.documentElement.style.setProperty("--spin-x",(sy*0.9).toFixed(1)+"deg");
-    document.documentElement.style.setProperty("--spin-y",(Math.sin(sy*0.004)*12).toFixed(1)+"deg");
-    document.documentElement.style.setProperty("--spin-z",(Math.sin(sy*0.006)*8).toFixed(1)+"deg");
+    document.documentElement.style.setProperty("--spin-z",(-sy*0.9).toFixed(1)+"deg");
+    document.documentElement.style.setProperty("--spin-x",(Math.sin(sy*0.01)*6).toFixed(1)+"deg");
+    document.documentElement.style.setProperty("--spin-y",(Math.sin(sy*0.013)*8).toFixed(1)+"deg");
     ticking=false;
   }
   window.addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(apply);},{passive:true});
