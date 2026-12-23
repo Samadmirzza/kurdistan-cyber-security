@@ -10,6 +10,7 @@
 
 <style>
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@property --coin{syntax:"<angle>";inherits:false;initial-value:0deg}
 :root{--bg:#04050a;--ink:#070a12;--gold:#f2c87a;--gold-l:#ffe9bf;--gold-d:#b8873a;--ivory:#fbf5e6;--cyan:#54e8ff;--violet:#a78bff;--rose:#ffb86b;--mint:#7dffc0;--text:#f4f1e7;--muted:#8b93ab;--line:rgba(242,200,122,.16);--line-2:rgba(242,200,122,.42);--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;--sans:"Segoe UI",Tahoma,Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -64,6 +65,7 @@ body.has-pointer #cursor{opacity:1}
 .brand-txt b i{font-style:normal;background-image:radial-gradient(circle at 50% 50%,var(--cyan) 0 30%,transparent 32%);background-size:.16em .16em;-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand-txt small{display:block;font-size:10px;letter-spacing:.22em;color:var(--muted);font-weight:600;margin-top:2px}
 
+/* خۆری ئاڵای کوردستان — ٢١ تیشک + کۆین فلێپ */
 .brand-sun{
   display:inline-block;
   width:90px;
@@ -71,7 +73,7 @@ body.has-pointer #cursor{opacity:1}
   flex:0 0 auto;
   color:var(--gold);
   filter:drop-shadow(0 0 14px rgba(242,200,122,.8));
-  transform:rotate(var(--spin-z,0deg));
+  transform:perspective(600px) rotateY(var(--coin,0deg));
   transform-origin:50% 50%;
   transition:transform .06s linear;
   will-change:transform;
@@ -182,7 +184,7 @@ body.has-pointer #cursor{opacity:1}
 .card[data-cat="concept"]{--c:#ffb86b}
 .card[data-cat="defense"]{--c:#a78bff}
 .card[data-cat="platform"]{--c:#7dffc0}
-.card .rim{position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang),transparent 0 55%,var(--c) 70%,transparent 86%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+.card .rim{position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang),transparent 0 55%,var(--c) 70%,transparent 86%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
 .card:hover .rim{opacity:1;animation:rimSpin 3s linear infinite}
 @keyframes rimSpin{to{--ang:360deg}}
 .card:hover{border-color:var(--c);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 44px rgba(242,200,122,.1)}
@@ -375,31 +377,35 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
         <b>CYBER <i>NEXUS</i></b>
         <small>KURDISTAN // CYBER SECURITY</small>
       </span>
+
+      <!-- خۆری ئاڵای کوردستان — ٢١ تیشک -->
       <span class="brand-sun" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="currentColor">
-          <defs><path id="sunRay" d="M32 4 L36.5 17 L32 19 L27.5 17 Z"/></defs>
+          <defs>
+            <path id="sunRay" d="M32 3 L33.2 24 L30.8 24 Z"/>
+          </defs>
           <circle cx="32" cy="32" r="11"/>
-          <use href="#sunRay" transform="rotate(17.14 32 32)"/>
-          <use href="#sunRay" transform="rotate(34.29 32 32)"/>
-          <use href="#sunRay" transform="rotate(51.43 32 32)"/>
-          <use href="#sunRay" transform="rotate(68.57 32 32)"/>
-          <use href="#sunRay" transform="rotate(85.71 32 32)"/>
-          <use href="#sunRay" transform="rotate(102.86 32 32)"/>
+          <use href="#sunRay"/>
+          <use href="#sunRay" transform="rotate(17.142857 32 32)"/>
+          <use href="#sunRay" transform="rotate(34.285714 32 32)"/>
+          <use href="#sunRay" transform="rotate(51.428571 32 32)"/>
+          <use href="#sunRay" transform="rotate(68.571429 32 32)"/>
+          <use href="#sunRay" transform="rotate(85.714286 32 32)"/>
+          <use href="#sunRay" transform="rotate(102.857143 32 32)"/>
           <use href="#sunRay" transform="rotate(120 32 32)"/>
-          <use href="#sunRay" transform="rotate(137.14 32 32)"/>
-          <use href="#sunRay" transform="rotate(154.29 32 32)"/>
-          <use href="#sunRay" transform="rotate(171.43 32 32)"/>
-          <use href="#sunRay" transform="rotate(188.57 32 32)"/>
-          <use href="#sunRay" transform="rotate(205.71 32 32)"/>
-          <use href="#sunRay" transform="rotate(222.86 32 32)"/>
+          <use href="#sunRay" transform="rotate(137.142857 32 32)"/>
+          <use href="#sunRay" transform="rotate(154.285714 32 32)"/>
+          <use href="#sunRay" transform="rotate(171.428571 32 32)"/>
+          <use href="#sunRay" transform="rotate(188.571429 32 32)"/>
+          <use href="#sunRay" transform="rotate(205.714286 32 32)"/>
+          <use href="#sunRay" transform="rotate(222.857143 32 32)"/>
           <use href="#sunRay" transform="rotate(240 32 32)"/>
-          <use href="#sunRay" transform="rotate(257.14 32 32)"/>
-          <use href="#sunRay" transform="rotate(274.29 32 32)"/>
-          <use href="#sunRay" transform="rotate(291.43 32 32)"/>
-          <use href="#sunRay" transform="rotate(308.57 32 32)"/>
-          <use href="#sunRay" transform="rotate(325.71 32 32)"/>
-          <use href="#sunRay" transform="rotate(342.86 32 32)"/>
-          <use href="#sunRay" transform="rotate(0 32 32)" fill="#54e8ff"/>
+          <use href="#sunRay" transform="rotate(257.142857 32 32)"/>
+          <use href="#sunRay" transform="rotate(274.285714 32 32)"/>
+          <use href="#sunRay" transform="rotate(291.428571 32 32)"/>
+          <use href="#sunRay" transform="rotate(308.571429 32 32)"/>
+          <use href="#sunRay" transform="rotate(325.714286 32 32)"/>
+          <use href="#sunRay" transform="rotate(342.857143 32 32)"/>
         </svg>
       </span>
     </a>
@@ -696,6 +702,7 @@ function logoMarkup(id){
     if(cells.length){const on=Math.round(v/100*N);for(let i=0;i<cells.length;i++)cells[i].classList.toggle("on",i<on);}
     if(v>=100){clearInterval(id);setTimeout(()=>{el.classList.add("done");document.body.classList.remove("booted");},340);}
   },70);
+  setTimeout(()=>{el.classList.add("done");document.body.classList.remove("booted");},4000);
 })();
 
 function countUp(el,target,duration=900){
@@ -746,8 +753,13 @@ countUp($("#stat-cats"),TOTAL_CATS);
     }
   }
   if(reduceMotion){draw(0);return;}
-  function frame(t){requestAnimationFrame(frame);draw(t);}
-  requestAnimationFrame(frame);
+  let raf=0;
+  function frame(t){raf=requestAnimationFrame(frame);draw(t);}
+  raf=requestAnimationFrame(frame);
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){cancelAnimationFrame(raf);}
+    else{last=0;raf=requestAnimationFrame(frame);}
+  });
 })();
 
 (function scrollProgress(){
@@ -761,8 +773,9 @@ countUp($("#stat-cats"),TOTAL_CATS);
     const p=Math.min(1,window.scrollY/max);
     const n=Math.round(p*N);
     for(let i=0;i<N;i++) cells[i].classList.toggle("on",i<n);
+    /* کۆین فلێپ: سکڕۆڵی خوارەوە = + گۆشە (بۆلای ڕاست) */
     const sy=window.scrollY;
-    document.documentElement.style.setProperty("--spin-z",(-sy*0.9).toFixed(1)+"deg");
+    document.documentElement.style.setProperty("--coin",(sy*0.35).toFixed(1)+"deg");
     ticking=false;
   }
   window.addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(apply);},{passive:true});
