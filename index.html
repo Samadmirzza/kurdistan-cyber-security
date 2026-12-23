@@ -121,10 +121,6 @@ body.has-pointer #cursor{opacity:1}
 .hw-icon{flex:0 0 auto;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;border:1px solid #ff6b6b;color:#ff6b6b;font-family:var(--mono);font-weight:900;font-size:16px;background:rgba(255,60,60,.12);animation:warnPulse 1.8s ease-in-out infinite}
 @keyframes warnPulse{0%,100%{opacity:1}50%{opacity:.5}}
 
-.lang-ring{position:relative;width:min(640px,90vw);height:60px;margin:16px auto 0;perspective:800px;pointer-events:none}
-.lang-ring-track{position:absolute;inset:0;transform-style:preserve-3d;animation:langSpin 26s linear infinite}
-.lang-ring span{position:absolute;left:50%;top:50%;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--cyan);white-space:nowrap;backface-visibility:hidden}
-@keyframes langSpin{to{transform:rotateY(360deg)}}
 .hero-tag{margin-top:14px;font-size:11.5px;letter-spacing:.16em;color:var(--cyan);direction:ltr}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:24px}
 
@@ -320,7 +316,6 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
   .brand-sun{width:65px;height:65px}
   .hero{padding:74px 0 58px;min-height:0}
   .hero-actions .btn{flex:1;min-width:150px}
-  .lang-ring{height:48px}
   .grid{grid-template-columns:1fr}
   .path-grid{grid-template-columns:1fr 1fr}
   .safety{grid-template-columns:1fr}
@@ -443,8 +438,6 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
       </div>
       <div class="term-body" id="term-body"></div>
     </div>
-
-    <div class="lang-ring" id="lang-ring" aria-hidden="true"></div>
   </div>
   <div class="hero-scroll" aria-hidden="true">SCROLL ↓</div>
 </section>
@@ -652,19 +645,6 @@ function logoMarkup(id){
 (function heroBlocks(){
   const box=$("#hero-blocks");if(!box)return;
   for(let i=0;i<54;i++) box.appendChild(document.createElement("i"));
-})();
-
-(function langRing(){
-  const ring=$("#lang-ring");if(!ring)return;
-  const words=["CYBER SECURITY","ئاسایشی سایبەری","الأمن السيبراني","امنیت سایبری","Siber Güvenlik","サイバーセキュリティ","사이버 보안","网络安全","Кибербезопасность","Cybersécurité","Cybersicherheit","Ciberseguridad"];
-  const track=document.createElement("div");track.className="lang-ring-track";ring.appendChild(track);
-  const n=words.length;
-  words.forEach((w,i)=>{
-    const s=document.createElement("span");
-    s.textContent=w;
-    s.style.transform="translate(-50%,-50%) rotateY("+(i*(360/n)).toFixed(1)+"deg) translateZ(230px)";
-    track.appendChild(s);
-  });
 })();
 
 (function boot(){
