@@ -64,7 +64,24 @@ body.has-pointer #cursor{opacity:1}
 .brand-txt b i{font-style:normal;background-image:radial-gradient(circle at 50% 50%,var(--cyan) 0 30%,transparent 32%);background-size:.16em .16em;-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand-txt small{display:block;font-size:10px;letter-spacing:.22em;color:var(--muted);font-weight:600;margin-top:2px}
 
-.brand-sun{display:inline-block;width:90px;height:90px;flex:0 0 auto;color:var(--gold);filter:drop-shadow(0 0 14px rgba(242,200,122,.8));transform:rotate(var(--spin,0deg));transform-origin:50% 50%;transition:transform .06s linear;will-change:transform}
+.brand-sun{
+  display:inline-block;
+  width:90px;
+  height:90px;
+  flex:0 0 auto;
+  color:var(--gold);
+  filter:drop-shadow(0 0 14px rgba(242,200,122,.8));
+  transform:
+    perspective(500px)
+    rotateX(var(--spin-x, 0deg))
+    rotateY(var(--spin-y, 0deg))
+    rotateZ(var(--spin-z, 0deg));
+  transform-style:preserve-3d;
+  transform-origin:50% 50%;
+  transition:transform .06s linear;
+  will-change:transform;
+  animation:glyphPulse 3.4s ease-in-out infinite;
+}
 .brand-sun svg{width:100%;height:100%;display:block}
 
 .nav-links{display:flex;gap:26px;direction:ltr}
@@ -749,7 +766,10 @@ countUp($("#stat-cats"),TOTAL_CATS);
     const p=Math.min(1,window.scrollY/max);
     const n=Math.round(p*N);
     for(let i=0;i<N;i++) cells[i].classList.toggle("on",i<n);
-    document.documentElement.style.setProperty("--spin",(window.scrollY*0.55).toFixed(1)+"deg");
+    const sy=window.scrollY;
+    document.documentElement.style.setProperty("--spin-x",(sy*0.55).toFixed(1)+"deg");
+    document.documentElement.style.setProperty("--spin-y",(sy*0.35).toFixed(1)+"deg");
+    document.documentElement.style.setProperty("--spin-z",(sy*0.15).toFixed(1)+"deg");
     ticking=false;
   }
   window.addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(apply);},{passive:true});
