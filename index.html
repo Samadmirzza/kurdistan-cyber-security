@@ -63,7 +63,7 @@ svg{display:block}
   overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
 }
 
-/* ═══════════════ شاشەی چوونەژوور — شێوازی Kali Installer ═══════════════ */
+/* ═══════════════ شاشەی چوونەژوور — CYBER NEXUS بە خاڵی سپی + چوارگۆشەکان ═══════════════ */
 #boot{
   position:fixed;
   inset:0;
@@ -77,18 +77,29 @@ svg{display:block}
   transition:opacity .7s ease,visibility .7s ease;
 }
 #boot.done{opacity:0;visibility:hidden;pointer-events:none}
-.boot-term{width:min(880px,92vw);padding:24px 18px;text-align:left;direction:ltr}
+.boot-term{width:min(880px,92vw);padding:24px 18px;text-align:center;direction:ltr}
 .boot-head{
-  font-size:12px;
-  letter-spacing:.2em;
-  color:#fff;
-  border-bottom:1px solid #333;
-  padding-bottom:10px;
-  margin-bottom:14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin:0 0 20px;
+  border:0;padding:0;
+  font-family:var(--mono);
+  font-weight:900;
+  line-height:.95;
+  letter-spacing:.06em;
+  font-size:clamp(30px,7vw,72px);
+  text-transform:uppercase;
 }
-.boot-lines{font-size:12.5px;line-height:1.9;min-height:120px;color:#8f8f8f}
-.boot-lines div{white-space:pre}
-.boot-bar{display:flex;gap:3px;margin:14px 0 8px}
+.boot-head .bh-ln{
+  display:block;
+  background-image:radial-gradient(circle at 50% 50%,var(--ivory) 0 30%,transparent 32%);
+  background-size:.1em .1em;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(244,241,231,.3));
+}
+.boot-head .bh-ln2{letter-spacing:.16em;font-size:.68em}
+.boot-bar{display:flex;gap:3px;margin:0}
 .boot-bar span{
   display:block;
   flex:1 1 auto;
@@ -101,7 +112,6 @@ svg{display:block}
   border-color:#ffffff;
   box-shadow:0 0 6px rgba(255,255,255,.55);
 }
-.boot-pct{font-size:12px;color:#fff;letter-spacing:.08em}
 
 /* ═══════════════ هێڵی پێشکەوتن — چوارگۆشەی سپی وەک Kali ═══════════════ */
 #progress{position:fixed;top:0;left:0;right:0;height:9px;z-index:120;pointer-events:none;display:flex;gap:2px;padding:2px 2px 0}
@@ -622,7 +632,6 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
   #cursor{display:none}
   .boot-term{padding:18px 12px}
   .boot-bar span{height:11px}
-  .boot-lines{min-height:100px;font-size:11px}
   .about-tui-body{padding:12px;font-size:11.5px}
   .hero-blocks i{height:7px}
   .hero-warning{font-size:12px;padding:12px 14px}
@@ -641,10 +650,11 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
 
 <div id="boot" aria-hidden="true">
   <div class="boot-term">
-    <div class="boot-head">CYBER NEXUS // SETUP — KALI STYLE</div>
-    <div class="boot-lines" id="boot-lines"></div>
+    <div class="boot-head">
+      <span class="bh-ln bh-ln1">CYBER</span>
+      <span class="bh-ln bh-ln2">NEXUS</span>
+    </div>
     <div class="boot-bar" id="boot-bar"></div>
-    <div class="boot-pct"><span id="boot-pct">0</span>%</div>
   </div>
 </div>
 
@@ -1108,7 +1118,7 @@ const TOOLS = [
   {
     id:"password", name:"Password Security", cat:"concept", catLabel:"ACCOUNT SAFETY", level:"سەرەتایی", icon:"Password",
     tag:"وشەی نهێنی بەهێز و hashکردن",
-    desc:"وشەی نهێنی بەهێز یەکەم بەرگریی هەژمارەکانە. گرنگە تێبگەیت کە سێرڤەرەکان نابێت وشەی نهێنی وەک دەق هەڵبگرن؛ پێویستە بە الگۆریتمێکی پارێزراو وەک bcrypt یان Argon2 hash بکرێن. هەروەها دوو هەنگاوی چوونەژوورەوە (2FA) یارمەتیدەدات تەنانەت ئەگەر وشەی نهێنی بدزرێت، هەژمارەکەت بە ئاسانی نەکرێتەوە.",
+    desc:"وشەی نهێنی بەهێز یەکەم بەرگریی هەژمارەکانە. گرنگە تێبگەیت کە سێرڤەرەکان نابێت وشەی نهێنی وەک دەق هەڵبگرن؛ پێویستە بە الگۆریتمێکی پارێزراو وەک bcrypt یان Argon2 hash بکرێن. هەروەها دوو هەنگاوی چوونەژوورەوە (2FA) یارمەتی دەدات تەنانەت ئەگەر وشەی نهێنی بدزرێت، هەژمارەکەت بە ئاسانی نەکرێتەوە.",
     how:["وشەی نهێنی بەهێز دروست دەکەیت (درێژ و نەپێشبینیکراو).","سێرڤەر بە bcrypt یان Argon2 ـی hash دەکات.","لە کاتی چوونەژوورەوە، hash ی نوێ بەراورد دەکرێت.","2FA وەک بەرگریی دووەم زیاد دەکرێت."],
     commands:[
       {label:"دروستکردنی وشەی نهێنی بەهێز", code:`openssl rand -base64 24`, note:"٢٤ بایت بە شێوەیەکی ئارەزوومەندانە دروست دەکات."},
@@ -1140,7 +1150,7 @@ const TOOLS = [
   {
     id:"ufw", name:"UFW Firewall", cat:"defense", catLabel:"DEFENSE", level:"سەرەتایی", icon:"UFW Firewall",
     tag:"دیواری ئاگرێکی سادە بۆ لینوکس",
-    desc:"UFW (Uncomplicated Firewall) ڕووکارێکی سادەیە بۆ iptables لە ئوبونتو و زۆر دابەشکراوەی لینوکس. یارمەتیدەدات هاتووچۆی تۆڕ بە ڕێسای ڕوون ڕێکبخەیت. بنەمای باش: هەموو هاتووەکان ڕەت بکەرەوە، تەنها ئەو پۆرتانە بکەرەوە کە پێویستن. بەم شێوەیە ڕووبەری هێرش کەم دەبێتەوە.",
+    desc:"UFW (Uncomplicated Firewall) ڕووکارێکی سادەیە بۆ iptables لە ئوبونتو و زۆر دابەشکراوەی لینوکس. یارمەتی دەدات هاتووچۆی تۆڕ بە ڕێسای ڕوون ڕێکبخەیت. بنەمای باش: هەموو هاتووەکان ڕەت بکەرەوە، تەنها ئەو پۆرتانە بکەرەوە کە پێویستن. بەم شێوەیە ڕووبەری هێرش کەم دەبێتەوە.",
     how:["ڕێسای بنەڕەتی دیاری دەکەیت (deny incoming).","تەنها ئەو پۆرتانە دەکەیتەوە کە پێویستن (SSH، HTTPS...).","UFW ڕێساکان جێبەجێ دەکات لەسەر iptables.","بە status دەتوانیت ڕێسا چالاکەکان ببینی."],
     commands:[
       {label:"ڕەتکردنەوەی هەموو هاتووەکان", code:`sudo ufw default deny incoming`, note:"بنەمای پارێزراو."},
@@ -1169,7 +1179,7 @@ const TOOLS = [
       {label:"چوونەژوورەوە بە پۆرتی نوێ", code:`ssh -p 2222 user@server`, note:"پۆرتی نوێ لە firewall بکەرەوە."}
     ],
     benefits:["پاراستن لە هێرشی وشەی نهێنی","کەمکردنەوەی ڕووبەری هێرش","چوونەژوورەوەی پارێزراو بە کلیل","تۆمارکردنی هەوڵەکان بە ئاسانی"],
-    notes:["پێش PasswordAuthentication no دڵنیابەرەوە کە کلیلی کاردەکات","پۆرتی نوێ بۆ firewall زیاد بکە","کلیلە تایبەتەکان بە passphrase پارێزە","هەرگیز کلیلەکە لەسەر ئامێرێکی گشتی مەهێڵە"]
+    notes:["پێش PasswordAuthentication no دڵنیابەرەوە کە کلیلەکە کاردەکات","پۆرتی نوێ بۆ firewall زیاد بکە","کلیلە تایبەتەکان بە passphrase پارێزە","هەرگیز کلیلەکە لەسەر ئامێرێکی گشتی مەهێڵە"]
   },
   {
     id:"fail2ban", name:"Fail2ban", cat:"defense", catLabel:"DEFENSE", level:"مامناوەند", icon:"Fail2ban",
@@ -1291,9 +1301,9 @@ function logoMarkup(id){
   });
 })();
 
-/* ─────────── شاشەی چوونەژوور — شێوازی Kali Installer ─────────── */
+/* ─────────── شاشەی چوونەژوور — CYBER NEXUS بە خاڵی سپی + چوارگۆشەکان ─────────── */
 (function boot(){
-  const el=$("#boot"),linesBox=$("#boot-lines"),bar=$("#boot-bar"),pct=$("#boot-pct");
+  const el=$("#boot"),bar=$("#boot-bar");
   if(!el)return;
   document.body.classList.add("booted");
 
@@ -1304,28 +1314,13 @@ function logoMarkup(id){
     bar.innerHTML=s;
   }
   const cells=bar?Array.from(bar.children):[];
-
-  const lines=[
-    {at:6, t:"[ OK ] Initializing security core"},
-    {at:26,t:"[ OK ] Loading detection modules"},
-    {at:48,t:"[ OK ] Mounting /dev/nexus"},
-    {at:70,t:"[ OK ] Starting nexus daemon"},
-    {at:92,t:"[ OK ] Setup complete — launching interface"}
-  ];
-  let v=0,li=0;
+  let v=0;
 
   const id=setInterval(()=>{
     v=Math.min(100,v+Math.ceil(Math.random()*9));
-    if(pct)pct.textContent=v;
     if(cells.length){
       const on=Math.round(v/100*N);
       for(let i=0;i<cells.length;i++) cells[i].classList.toggle("on",i<on);
-    }
-    while(li<lines.length && v>=lines[li].at){
-      const d=document.createElement("div");
-      d.textContent=lines[li].t;
-      if(linesBox)linesBox.appendChild(d);
-      li++;
     }
     if(v>=100){
       clearInterval(id);
