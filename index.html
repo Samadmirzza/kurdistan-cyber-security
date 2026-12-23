@@ -86,30 +86,152 @@ body.has-pointer #cursor{opacity:1}
 .hero-kicker .lamp{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:lamp 2s ease-out infinite}
 @keyframes lamp{0%,100%{opacity:1}50%{opacity:.35}}
 
-.hero-title{position:relative;margin:16px 0 4px;font-family:var(--mono);font-weight:900;direction:ltr;line-height:.9;letter-spacing:.04em;font-size:clamp(44px,11.5vw,148px);display:flex;flex-direction:column;align-items:center;text-transform:uppercase;animation:heroFloat 7s ease-in-out infinite}
-@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.hero-title .ln{display:block;background-image:radial-gradient(circle at 50% 50%,var(--ivory) 0 30%,transparent 32%);background-size:.1em .1em;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(244,241,231,.3))}
-.hero-title .ln2{letter-spacing:.16em;font-size:.68em}
-.hero-title::before,.hero-title::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;white-space:pre-line;text-align:center;opacity:.55;clip-path:inset(0 0 100% 0);font-size:1em;line-height:.9;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.hero-title::before{color:var(--ivory);text-shadow:2px 0 var(--ivory);animation:glitchA 5.6s infinite steps(1)}
-.hero-title::after{color:var(--cyan);text-shadow:-2px 0 var(--cyan);animation:glitchB 4.8s infinite steps(1)}
-@keyframes glitchA{0%,88%,100%{clip-path:inset(0 0 100% 0)}89%{clip-path:inset(12% 0 72% 0);transform:translate(-3px,0)}91%{clip-path:inset(58% 0 26% 0);transform:translate(3px,0)}93%{clip-path:inset(0 0 100% 0)}}
-@keyframes glitchB{0%,84%,100%{clip-path:inset(0 0 100% 0)}85%{clip-path:inset(68% 0 8% 0);transform:translate(3px,0)}88%{clip-path:inset(30% 0 52% 0);transform:translate(-3px,0)}90%{clip-path:inset(0 0 100% 0)}}
-.tui-cursor{display:inline-block;width:12px;height:22px;margin-top:6px;background:var(--ivory);animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-
-.cyber-face-wrap{width:min(170px,44vw);margin:14px auto 0;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;z-index:3}
-.cyber-face-frame{position:relative;width:100%;aspect-ratio:3 / 4;background:radial-gradient(ellipse at 50% 40%,rgba(84,232,255,0.14),transparent 70%);border:1px solid rgba(84,232,255,0.3);border-radius:14px;box-shadow:0 0 26px rgba(84,232,255,0.24),inset 0 0 20px rgba(84,232,255,0.08);overflow:hidden;padding:8px}
-.cyber-face-frame::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(84,232,255,0.12) 1px,transparent 1px);background-size:8px 8px;opacity:.55;pointer-events:none;z-index:1}
-.cyber-face-svg{width:100%;height:100%;position:relative;z-index:2;filter:drop-shadow(0 0 8px rgba(84,232,255,0.35))}
-.cyber-face-scan{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#54e8ff,#e9feff,#54e8ff,transparent);box-shadow:0 0 12px #54e8ff,0 0 22px rgba(84,232,255,.75),0 -12px 20px rgba(84,232,255,.18);animation:faceScan 2.5s ease-in-out infinite;pointer-events:none;z-index:3}
-@keyframes faceScan{0%,100%{top:0%;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
-.cyber-face-frame::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(180deg,rgba(84,232,255,0.08),transparent 30%,transparent 70%,rgba(84,232,255,0.05));border-radius:inherit}
-.cyber-face-label{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:8px;letter-spacing:.22em;color:var(--cyan);direction:ltr}
-.cyber-face-label .cf-dot{width:5px;height:5px;border-radius:50%;background:var(--cyan);animation:cfDotPulse 1.2s ease-in-out infinite}
+/* ═══════════════ CYBER PORTRAIT — وێنەی تایبەتت لێرە ═══════════════ */
+.hero-portrait{
+  position:relative;
+  width:min(340px,72vw);
+  aspect-ratio:3/4;
+  margin:22px auto 0;
+  perspective:900px;
+  animation:portraitFloat 6s ease-in-out infinite;
+}
+@keyframes portraitFloat{
+  0%,100%{transform:translateY(0) rotateX(0deg)}
+  50%{transform:translateY(-6px) rotateX(3deg)}
+}
+.hero-portrait-frame{
+  position:absolute;
+  inset:0;
+  border-radius:22px;
+  overflow:hidden;
+  border:1px solid rgba(84,232,255,.55);
+  background:#020308;
+  box-shadow:
+    0 0 40px rgba(84,232,255,.32),
+    0 0 90px rgba(242,200,122,.14),
+    0 0 0 1px rgba(84,232,255,.18),
+    inset 0 0 40px rgba(84,232,255,.14);
+}
+.hero-portrait-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 30%;
+  display:block;
+  filter:saturate(1.05) contrast(1.02);
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.hero-portrait-frame::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle,rgba(84,232,255,.10) 1px,transparent 1px);
+  background-size:9px 9px;
+  opacity:.35;
+  mix-blend-mode:screen;
+  pointer-events:none;
+  z-index:2;
+}
+.hero-portrait-frame::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(180deg,rgba(84,232,255,.22) 0%,transparent 18%,transparent 78%,rgba(84,232,255,.18) 100%),
+    radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(4,5,10,.65) 100%);
+  pointer-events:none;
+  z-index:3;
+}
+.hero-portrait-scan{
+  position:absolute;
+  left:0;right:0;top:0;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#54e8ff,#e9feff,#54e8ff,transparent);
+  box-shadow:
+    0 0 12px #54e8ff,
+    0 0 24px rgba(84,232,255,.85),
+    0 -12px 22px rgba(84,232,255,.2);
+  animation:portraitScan 3.2s ease-in-out infinite;
+  pointer-events:none;
+  z-index:6;
+  border-radius:2px;
+  filter:blur(.3px);
+}
+@keyframes portraitScan{
+  0%,100%{top:0%;opacity:0}
+  8%{opacity:1}
+  92%{opacity:1}
+  100%{top:100%;opacity:0}
+}
+.hero-portrait-corners{
+  position:absolute;
+  inset:-2px;
+  pointer-events:none;
+  z-index:7;
+}
+.hero-portrait-corners span{
+  position:absolute;
+  width:26px;height:26px;
+  border:2px solid #f2c87a;
+  box-shadow:
+    0 0 12px rgba(242,200,122,.85),
+    inset 0 0 6px rgba(242,200,122,.4);
+}
+.hero-portrait-corners span:nth-child(1){top:10px;left:10px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+.hero-portrait-corners span:nth-child(2){top:10px;right:10px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+.hero-portrait-corners span:nth-child(3){bottom:10px;left:10px;border-right:0;border-top:0;border-radius:0 0 0 10px}
+.hero-portrait-corners span:nth-child(4){bottom:10px;right:10px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.hero-portrait-label{
+  position:absolute;
+  bottom:-26px;
+  left:50%;
+  transform:translateX(-50%);
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.24em;
+  color:var(--cyan);
+  direction:ltr;
+  white-space:nowrap;
+  text-shadow:0 0 10px rgba(84,232,255,.55);
+}
+.hero-portrait-label .cf-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 8px var(--cyan);
+  animation:cfDotPulse 1.2s ease-in-out infinite;
+}
 @keyframes cfDotPulse{0%,100%{opacity:.5;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
 
-.hero-blocks{display:flex;gap:3px;width:min(400px,62vw);margin:6px auto 0}
+/* هێلەکانی لای وێنەکە */
+.hero-portrait-side{
+  position:absolute;
+  top:50%;
+  width:34px;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  opacity:.55;
+  pointer-events:none;
+}
+.hero-portrait-side.left{right:100%;margin-right:16px}
+.hero-portrait-side.right{left:100%;margin-left:16px}
+.hero-portrait-side::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 10px var(--cyan);
+  transform:translateY(-50%);
+}
+.hero-portrait-side.left::after{right:0}
+.hero-portrait-side.right::after{left:0}
+
+.hero-blocks{display:flex;gap:3px;width:min(400px,62vw);margin:34px auto 0}
 .hero-blocks i{display:block;flex:1;height:10px;background:var(--ivory);opacity:.85;box-shadow:0 0 8px rgba(244,241,231,.4)}
 
 .hero-warning{display:flex;align-items:center;gap:12px;margin-top:24px;padding:14px 20px;max-width:720px;border:1px solid rgba(255,77,77,.8);border-radius:12px;background:rgba(255,60,60,.09);color:#ff6b6b;font-size:13.5px;font-weight:800;line-height:1.8;direction:rtl;text-align:right}
@@ -335,7 +457,12 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
   .hero-blocks i{height:7px}
   .hero-warning{font-size:12px;padding:12px 14px}
   #progress span{height:4px}
-  .cyber-face-wrap{width:min(140px,40vw)}
+  .hero-portrait{width:min(280px,74vw)}
+  .hero-portrait-side{display:none}
+  .hero-portrait-corners span{width:20px;height:20px;top:6px;left:6px}
+  .hero-portrait-corners span:nth-child(2){top:6px;right:6px}
+  .hero-portrait-corners span:nth-child(3){bottom:6px;left:6px}
+  .hero-portrait-corners span:nth-child(4){bottom:6px;right:6px}
 }
 @media(max-width:380px){.path-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -412,74 +539,20 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
   <div class="hero-in container">
     <div class="hero-kicker"><span class="lamp"></span> [ OK ] SYSTEM ONLINE — CYBER DEFENSE ACADEMY</div>
 
-    <h1 class="hero-title" data-text="CYBER&#10;NEXUS">
-      <span class="ln ln1">CYBER</span>
-      <span class="ln ln2">NEXUS</span>
-      <span class="tui-cursor" aria-hidden="true"></span>
-    </h1>
-
-    <div class="cyber-face-wrap" aria-label="cyberpunk girl hologram">
-      <div class="cyber-face-frame">
-        <svg class="cyber-face-svg" viewBox="0 0 300 400" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="cfHair" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f2c87a"/>
-              <stop offset="100%" stop-color="#b8873a" stop-opacity="0.35"/>
-            </linearGradient>
-            <radialGradient id="cfIris" cx="50%" cy="45%">
-              <stop offset="0%" stop-color="#e9feff"/>
-              <stop offset="45%" stop-color="#54e8ff"/>
-              <stop offset="100%" stop-color="#2a8fa8"/>
-            </radialGradient>
-            <filter id="cfGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="2.5" result="blur"/>
-              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-          </defs>
-          <path d="M 65 170 C 45 240 40 330 55 400" stroke="url(#cfHair)" stroke-width="1.6" opacity="0.6" fill="none"/>
-          <path d="M 235 170 C 255 240 260 330 245 400" stroke="url(#cfHair)" stroke-width="1.6" opacity="0.6" fill="none"/>
-          <path d="M 78 220 C 68 290 68 350 80 400" stroke="url(#cfHair)" stroke-width="1" opacity="0.35" fill="none"/>
-          <path d="M 222 220 C 232 290 232 350 220 400" stroke="url(#cfHair)" stroke-width="1" opacity="0.35" fill="none"/>
-          <path d="M 150 65 C 100 65 65 105 65 165 C 65 220 85 265 115 292 C 128 305 140 313 150 316 C 160 313 172 305 185 292 C 215 265 235 220 235 165 C 235 105 200 65 150 65 Z" stroke="#54e8ff" stroke-width="2.4" filter="url(#cfGlow)" fill="none"/>
-          <path d="M 65 155 Q 90 78 150 72 Q 210 78 235 155" stroke="url(#cfHair)" stroke-width="3" fill="none"/>
-          <path d="M 78 185 Q 105 135 150 128 Q 195 135 222 185" stroke="url(#cfHair)" stroke-width="1.6" opacity="0.75" fill="none"/>
-          <path d="M 95 178 Q 122 138 150 133 Q 178 138 205 175" stroke="url(#cfHair)" stroke-width="1.2" opacity="0.5" fill="none"/>
-          <path d="M 110 168 Q 132 145 150 142 Q 168 145 190 168" stroke="url(#cfHair)" stroke-width="0.9" opacity="0.32" fill="none"/>
-          <ellipse cx="115" cy="205" rx="18" ry="22" fill="rgba(84,232,255,0.1)" stroke="#54e8ff" stroke-width="2"/>
-          <circle cx="115" cy="205" r="14" fill="url(#cfIris)"/>
-          <circle cx="115" cy="205" r="7" fill="#04050a"/>
-          <circle cx="119" cy="198" r="4.5" fill="#fbf5e6"/>
-          <circle cx="109" cy="211" r="2.2" fill="#fbf5e6" opacity="0.75"/>
-          <path d="M 93 195 Q 115 185 137 195" stroke="#fbf5e6" stroke-width="2" fill="none" opacity="0.95"/>
-          <path d="M 93 195 L 89 191" stroke="#fbf5e6" stroke-width="1.5"/>
-          <ellipse cx="185" cy="205" rx="18" ry="22" fill="rgba(84,232,255,0.1)" stroke="#54e8ff" stroke-width="2"/>
-          <circle cx="185" cy="205" r="14" fill="url(#cfIris)"/>
-          <circle cx="185" cy="205" r="7" fill="#04050a"/>
-          <circle cx="189" cy="198" r="4.5" fill="#fbf5e6"/>
-          <circle cx="179" cy="211" r="2.2" fill="#fbf5e6" opacity="0.75"/>
-          <path d="M 163 195 Q 185 185 207 195" stroke="#fbf5e6" stroke-width="2" fill="none" opacity="0.95"/>
-          <path d="M 207 195 L 211 191" stroke="#fbf5e6" stroke-width="1.5"/>
-          <path d="M 96 178 Q 115 172 134 177" stroke="#f2c87a" stroke-width="1.5" fill="none" opacity="0.9"/>
-          <path d="M 166 177 Q 185 172 204 178" stroke="#f2c87a" stroke-width="1.5" fill="none" opacity="0.9"/>
-          <path d="M 150 240 L 150 250 L 145 253" stroke="#54e8ff" stroke-width="1.2" opacity="0.75" fill="none"/>
-          <path d="M 137 275 Q 150 283 163 275" stroke="#fbf5e6" stroke-width="1.9" fill="none"/>
-          <ellipse cx="100" cy="245" rx="11" ry="4" fill="#ffb86b" opacity="0.22"/>
-          <ellipse cx="200" cy="245" rx="11" ry="4" fill="#ffb86b" opacity="0.22"/>
-          <path d="M 140 310 L 140 335" stroke="#54e8ff" stroke-width="1.3" opacity="0.7"/>
-          <path d="M 160 310 L 160 335" stroke="#54e8ff" stroke-width="1.3" opacity="0.7"/>
-          <path d="M 140 335 Q 100 350 80 390" stroke="#54e8ff" stroke-width="1.3" opacity="0.55"/>
-          <path d="M 160 335 Q 200 350 220 390" stroke="#54e8ff" stroke-width="1.3" opacity="0.55"/>
-          <circle cx="150" cy="70" r="2.5" fill="#54e8ff" filter="url(#cfGlow)"/>
-          <path d="M 65 145 L 45 145 L 40 140" stroke="#f2c87a" stroke-width="1" opacity="0.45" fill="none"/>
-          <path d="M 235 145 L 255 145 L 260 140" stroke="#f2c87a" stroke-width="1" opacity="0.45" fill="none"/>
-          <circle cx="40" cy="140" r="2" fill="none" stroke="#f2c87a" stroke-width="0.8"/>
-          <circle cx="260" cy="140" r="2" fill="none" stroke="#f2c87a" stroke-width="0.8"/>
-        </svg>
-        <div class="cyber-face-scan" aria-hidden="true"></div>
+    <!-- ═══════════ CYBER PORTRAIT — وێنەی تایبەتت لێرە ═══════════ -->
+    <div class="hero-portrait" aria-label="cyber nexus portrait">
+      <span class="hero-portrait-side left" aria-hidden="true"></span>
+      <span class="hero-portrait-side right" aria-hidden="true"></span>
+      <div class="hero-portrait-frame">
+        <img src="face.png" alt="CYBER NEXUS" loading="eager" decoding="async" draggable="false">
       </div>
-      <div class="cyber-face-label">
+      <div class="hero-portrait-scan" aria-hidden="true"></div>
+      <div class="hero-portrait-corners" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="hero-portrait-label">
         <span class="cf-dot"></span>
-        <span>JOI // HOLO 2049</span>
+        <span>FACE-ID // VERIFIED</span>
       </div>
     </div>
 
@@ -695,7 +768,7 @@ const TOOLS = [
   {id:"nikto",name:"Nikto",cat:"web",catLabel:"WEB SECURITY",level:"سەرەتایی",tag:"پشکنینی خێرای ماڵپەڕ بۆ کێشەی باو",desc:"Nikto پشکنەرێکی سەرچاوەکراوەیە بۆ ماڵپەڕەکان کە لە ساڵی ٢٠٠٠ەوە بەردەوامە. پشکنینی خێرا ئەنجام دەدات و کێشە باوەکان دەدۆزێتەوە: فایلی مەترسیدار، header ی لاواز، وەشانی کۆنی سێرڤەر، پەڕەی admin ی بێ پاراستن.",how:["لیستێکی گەورە لە پشکنینەکان بەکار دەهێنێت.","بۆ ماڵپەڕەکەت داواکارییەکان دەنێرێت.","ئەگەر کێشەیەک ببینێت ئاگادار دەکات.","ڕاپۆرتێک دروست دەکات بۆ پێداچوونەوە."],commands:[{label:"پشکنینی ناوخۆیی",code:`nikto -h http://localhost:8080`,note:"تەنها ماڵپەڕی خۆت."},{label:"HTTPS",code:`nikto -h https://localhost:8443 -ssl`,note:"بۆ سێرڤەری HTTPS ی خۆت."},{label:"هەڵگرتنی ڕاپۆرت",code:`nikto -h http://localhost:8080 -o report.html -Format html`,note:"ڕاپۆرتی HTML."},{label:"دیاریکردنی پشکنینەکان",code:`nikto -h http://localhost:8080 -Tuning 123bde`,note:"کەمکردنی جۆری پشکنین."},{label:"لە ڕێگەی proxy",code:`nikto -h http://localhost:8080 -useproxy http://127.0.0.1:8080`,note:"بۆ تێپەڕاندن بە proxy ی ناوخۆیی."}],benefits:["دۆزینەوەی خێرای کێشەی باو لە ماڵپەڕدا","ڕاپۆرتی ئاسان بە HTML یان text","بەکارهێنانی ئاسان لە تێرمیناڵ","بەکەڵک بۆ پشکنینی سەرەتایی"],notes:["دەتوانێت لۆگەکانی سێرڤەر زۆر پڕ بکاتەوە","هەموو ئاگادارییەک کێشەی ڕاستەقینە نییە","تەنها لەسەر ماڵپەڕی خۆت یان مۆڵەتپێدراو","لەگەڵ ZAP بەکاربهێنە بۆ دڵنیایی زیاتر"]},
   {id:"sqli",name:"SQL Injection",cat:"concept",catLabel:"WEB CONCEPT",level:"مامناوەند",tag:"کێشەی تێکەڵکردنی داتا لەگەڵ داواکاری",desc:"SQL Injection یەکێکە لە کێشە هەرە باو و مەترسیدارەکانی ئاسایشی وێب. کاتێک ڕوودەدات کە بەکارهێنەر دەتوانێت داتای خۆی تێکەڵ بکات لەگەڵ داواکارییەکەی داتابەیس، بەو شێوەیەی کە داتابەیس وەک کۆد لێی تێبگات نەک وەک داتا.",how:["بەکارهێنەر داتایەک دەنێرێت کە دەبێت وەک بەشێکی داواکاریی SQL بخوێندرێتەوە.","ئەگەر داتا ڕاستەوخۆ لەگەڵ داواکاری تێکەڵ بکرێت، بەکارهێنەر دەتوانێت لۆژیکی داواکاری بگۆڕێت.","ئەمە دەتوانێت ببێتە هۆی دەرخستنی داتای زیاتر.","چارەسەر: پارامیتەرکردن (?) و کەمترین دەسەڵات."],commands:[{label:"کۆدی لاواز (PHP)",code:`$sql = "SELECT * FROM users WHERE id = " . $_GET['id'];`,note:"بەکارهێنەر دەتوانێت ناوەڕۆک بگۆڕێت."},{label:"چارەسەری پارێزراو",code:`$stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");\n$stmt->execute([$_GET['id']]);\n$user = $stmt->fetch();`,note:"داتا وەک پارامێتەر دەنێردرێت."},{label:"بەکارهێنەری داتابەیس",code:`CREATE USER 'appuser'@'localhost' IDENTIFIED BY 'StrongPass!123';\nGRANT SELECT, INSERT, UPDATE ON appdb.* TO 'appuser'@'localhost';\nFLUSH PRIVILEGES;`,note:"کەمترین دەسەڵات."},{label:"سەیرکردنی مافەکان",code:`SHOW GRANTS FOR 'appuser'@'localhost';`,note:"دڵنیابەرەوە کە هیچ مافی زیادە نییە."},{label:"ڕێکخستنی هەڵەکان",code:`$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);`,note:"هەڵەکانی داتابەیس بۆ بەکارهێنەر پیشان مەدە."},{label:"لە Node.js",code:`db.query("SELECT * FROM users WHERE id = ?", [id]);`,note:"لە ئەپڵیکەیشنەکانی Node.js ەوە."}],benefits:["تێگەیشتن لە بنەمای داواکاریی SQL و چۆنیەتی کارکردنی داتابەیس","ناسینی ئیرۆری باوی بەرنامەسازی وێب","فێربوونی پرەنسیپی کەمترین دەسەڵات","دروستکردنی کۆدی پارێزراو لە پڕۆژەکاندا"],notes:["هەرگیز داتای بەکارهێنەر ڕاستەوخۆ لەگەڵ SQL تێکەڵ مەکە","دەسەڵاتی بەکارهێنەری ئەپ سنووردار بکە","پشکنین تەنها لەسەر ئەپی خۆت یان مۆڵەتپێدراو","هەڵەکانی داتابەیس لە بەرچاو بەکارهێنەر بشارەوە"]},
   {id:"xss",name:"Cross-Site Scripting (XSS)",cat:"concept",catLabel:"WEB CONCEPT",level:"مامناوەند",tag:"جێبەجێکردنی کۆدی ناپارێزراو لە وێبگەڕ",desc:"XSS (Cross-Site Scripting) کێشەیەکی ئاسایشی وێبە کە تێیدا ناوەڕۆکی ناپارێزراو لە ماڵپەڕێکدا وەک کۆدی JavaScript جێبەجێ دەکرێت. ئەمە دەتوانێت ئەنجامی ناخۆش هەبێت: دزینی session cookie، گۆڕینی ناوەڕۆکی پەڕە، ناردنی داواکاری بە ناوی بەکارهێنەرەوە.",how:["ماڵپەڕ ناوەڕۆکی بەکارهێنەر وەک HTML یان JavaScript دەرخست.","ئەگەر ناوەڕۆکەکە پاک نەکرابێت، وێبگەڕ وەک کۆد جێبەجێی دەکات.","ئەمە دەتوانێت session ی بەکارهێنەر بدزێت.","چارەسەر: کۆدکردن، CSP، cookie ی HttpOnly."],commands:[{label:"پاراستن لە PHP",code:`echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');`,note:"نیشانەکانی HTML دەگۆڕێت."},{label:"لە JavaScript",code:`element.textContent = userInput;`,note:"textContent وەک کۆد جێبەجێ نابێت."},{label:"Header ی CSP",code:`Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'`,note:"سنووردارکردنی سەرچاوەکانی سکریپت."},{label:"CSP لە Nginx",code:`add_header Content-Security-Policy "default-src 'self'; script-src 'self'" always;`,note:"لە ڕێکخستنی سێرڤەردا زیاد بکرێت."},{label:"Cookie بە HttpOnly",code:`Set-Cookie: session=abc123; HttpOnly; Secure; SameSite=Strict`,note:"ڕێگە نادات JavaScript کۆکی بخوێنێتەوە."},{label:"Helmet لە Express",code:`app.use(helmet.contentSecurityPolicy());`,note:"یارمەتیدەری ڕێکخستنی header ی ئەمنی."}],benefits:["تێگەیشتن لە جۆرەکانی XSS (Reflected، Stored، DOM-based)","پاراستنی هەژمار و session ی بەکارهێنەر لە دزین","بەکارهێنانی CSP بۆ قەدەغەکردنی سکریپتی نەناسراو","نووسینی کۆدی وێب بە ڕێگای پارێزراو"],notes:["هەرگیز innerHTML بە داتای بەکارهێنەر مەپڕێژە","Cookies بە HttpOnly و Secure دانێن بۆ session","زانیاریی بەکارهێنەر هەمیشە کۆد بکە بەپێی شوێنی دەرخستن","CSP ی توند بەکاربهێنە"]},
-  {id:"password",name:"Password Security",cat:"concept",catLabel:"ACCOUNT SAFETY",level:"سەرەتایی",tag:"وشەی نهێنی بەهێز و hashکردن",desc:"وشەی نهێنی بەهێز یەکەم بەرگریی هەژمارەکانە. گرنگە تێبگەیت کە سێرڤەرەکان نابێت وشەی نهێنی وەک دەق هەڵبگرن؛ پێویستە بە الگۆریتمێکی پارێزراو وەک bcrypt، scrypt، یان Argon2 hash بکرێن. دوو هەنگاوی چوونەژوورەوە (2FA) یارمەتی دەدات تەنانەت ئەگەر وشەی نهێنی بدزرێت.",how:["وشەی نهێنی بەهێز دروست دەکەیت.","سێرڤەر بە bcrypt یان Argon2 ـی hash دەکات.","لە کاتی چوونەژوورەوە، hash ی نوێ بەراورد دەکرێت بە hash ی هەڵگیراو.","2FA وەک بەرگریی دووەم زیاد دەکرێت."],commands:[{label:"وشەی نهێنی بەهێز",code:`openssl rand -base64 24`,note:"٢٤ بایت بە شێوەیەکی ئارەزوومەندانە."},{label:"چەند وشەی نهێنی",code:`pwgen -s 20 5`,note:"پێویستە pwgen دابمەزرێت."},{label:"hashکردنی وشەی نهێنی",code:`openssl passwd -6 "YourStrongPassword"`,note:"SHA-512 crypt."},{label:"token بە Python",code:`python3 -c "import secrets; print(secrets.token_urlsafe(24))"`,note:"بۆ token و کلیلەکان."},{label:"hashکردن بە bcrypt",code:`python3 -c "import bcrypt; print(bcrypt.hashpw(b'StrongPass', bcrypt.gensalt()).decode())"`,note:"bcrypt دابمەزرێت."},{label:"PAM password quality",code:`sudo apt install -y libpam-pwquality`,note:"لەگەڵ /etc/security/pwquality.conf ڕێک بخە."}],benefits:["پاراستنی هەژمارەکان لە مەترسی و هێرشی brute-force","تێگەیشتن لە hash و salt و چۆنیەتی کارکردنیان","بەکارهێنانی 2FA و کلیلەکان بۆ بەرگریی زیاتر","دروستکردنی وشەی نهێنی نەپێشبینیکراو بە خۆکار"],notes:["هەرگیز وشەی نهێنی وەک دەق لە داتابەیس مەهێڵە","وشەی نهێنی یەکسان بۆ چەند بەش مەبەکارهێنە","هەرگیز وشەی نهێنی لە کۆمانددا لە مێژووی shell مەهێڵە","2FA چالاک بکە بۆ هەژمارە گرنگەکان"]},
+  {id:"password",name:"Password Security",cat:"concept",catLabel:"ACCOUNT SAFETY",level:"سەرەتایی",tag:"وشەی نهێنی بەهێز و hashکردن",desc:"وشەی نهێنی بەهێز یەکەم بەرگریی هەژمارەکانە. گرنگە تێبگەیت کە سێرڤەرەکان نابێت وشەی نهێنی وەک دەق هەڵبگرن؛ پێویستە بە الگۆریتمێکی پارێزراو وەک bcrypt، scrypt، یان Argon2 hash بکرێن. دوو هەنگاوی چوونەژوورەوە (2FA) یارمەتی دەدات تەنانەت ئەگەر وشەی نهێنی بدزرێت، هەژمارەکەت بە ئاسانی نەکرێتەوە.",how:["وشەی نهێنی بەهێز دروست دەکەیت.","سێرڤەر بە bcrypt یان Argon2 ـی hash دەکات.","لە کاتی چوونەژوورەوە، hash ی نوێ بەراورد دەکرێت بە hash ی هەڵگیراو.","2FA وەک بەرگریی دووەم زیاد دەکرێت."],commands:[{label:"وشەی نهێنی بەهێز",code:`openssl rand -base64 24`,note:"٢٤ بایت بە شێوەیەکی ئارەزوومەندانە."},{label:"چەند وشەی نهێنی",code:`pwgen -s 20 5`,note:"پێویستە pwgen دابمەزرێت."},{label:"hashکردنی وشەی نهێنی",code:`openssl passwd -6 "YourStrongPassword"`,note:"SHA-512 crypt."},{label:"token بە Python",code:`python3 -c "import secrets; print(secrets.token_urlsafe(24))"`,note:"بۆ token و کلیلەکان."},{label:"hashکردن بە bcrypt",code:`python3 -c "import bcrypt; print(bcrypt.hashpw(b'StrongPass', bcrypt.gensalt()).decode())"`,note:"bcrypt دابمەزرێت."},{label:"PAM password quality",code:`sudo apt install -y libpam-pwquality`,note:"لەگەڵ /etc/security/pwquality.conf ڕێک بخە."}],benefits:["پاراستنی هەژمارەکان لە مەترسی و هێرشی brute-force","تێگەیشتن لە hash و salt و چۆنیەتی کارکردنیان","بەکارهێنانی 2FA و کلیلەکان بۆ بەرگریی زیاتر","دروستکردنی وشەی نهێنی نەپێشبینیکراو بە خۆکار"],notes:["هەرگیز وشەی نهێنی وەک دەق لە داتابەیس مەهێڵە","وشەی نهێنی یەکسان بۆ چەند بەش مەبەکارهێنە","هەرگیز وشەی نهێنی لە کۆمانددا لە مێژووی shell مەهێڵە","2FA چالاک بکە بۆ هەژمارە گرنگەکان"]},
   {id:"tls",name:"HTTPS & TLS",cat:"concept",catLabel:"ENCRYPTION",level:"سەرەتایی",tag:"پەیوەندیی پارێزراو لەگەڵ ماڵپەڕ",desc:"HTTPS پەیوەندیی نێوان وێبگەڕ و ماڵپەڕ بە TLS (Transport Layer Security) پارێزراو دەکات. TLS دەبێتە هۆی کۆدکردنی داتا لەڕێگاوە، ناسینەوەی سێرڤەر بە certificate، و پێشگرتن لە دەستکاریکردن. گرنگە تێبگەیت کە HTTPS بە تەنها واتای «ماڵپەڕەکە پارێزراوە» نییە.",how:["وێبگەڕ داوای certificate ی سێرڤەر دەکات و متمانەپێکردنی بەپێی CA پشکنین دەکات.","دوای پشکنینی certificate، کلیلێکی هاوبەش دروست دەکرێت.","هەموو داتای نێردراو و وەرگیراو کۆد دەکرێت.","HSTS دڵنیایی دەدات کە وێبگەڕ هەمیشە HTTPS بەکاربهێنێت."],commands:[{label:"certificate ی خۆجێیی",code:`openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes -subj "/CN=localhost"`,note:"بۆ تاقیکردنەوەی ناوخۆیی."},{label:"پشکنینی certificate",code:`openssl s_client -connect example.com:443 -servername example.com`,note:"زنجیرەی certificate پیشان دەدات."},{label:"خوێندنەوەی certificate",code:`openssl x509 -in cert.pem -noout -text`,note:"بەروار، issuer و مەودای دروستی."},{label:"Let's Encrypt",code:`sudo certbot --nginx -d example.com -d www.example.com`,note:"بۆ ماڵپەڕی ڕاستەقینە."},{label:"نوێکردنەوەی certificate",code:`sudo certbot renew --dry-run`,note:"دڵنیابەرەوە کە نوێکردنەوە کار دەکات."},{label:"تاقیکردنەوەی HTTPS",code:`curl -vI https://example.com`,note:"بینینی وەشانی TLS و header ی ئاسایش."}],benefits:["کۆدکردنی داتا لەڕێگاوە — پێشگرتن لە سنووردان","پاراستن لە دەستکاریکردن (integrity)","متمانەی بەکارهێنەر — نیشانەی قفڵ لە وێبگەڕدا","بەرزکردنەوەی پلەی SEO"],notes:["certificate ی نوێنەکراو یان بەسەرچوو هەرگیز مەپارێزە","TLS بێ header ی ئاسایش تەواو نییە","کلیلە تایبەتەکان بە دەسەڵاتی سنووردار پارێزە","وەشانی کۆنی TLS قەدەغە بکە"]},
   {id:"ufw",name:"UFW Firewall",cat:"defense",catLabel:"DEFENSE",level:"سەرەتایی",tag:"دیواری ئاگرێکی سادە بۆ لینوکس",desc:"UFW (Uncomplicated Firewall) ڕووکارێکی سادە و خوێندنەوەی ئاسانە بۆ iptables لە ئوبونتو و زۆر دابەشکراوەی لینوکس. یارمەتی دەدات هاتووچۆی تۆڕ بە ڕێسای ڕوون ڕێکبخەیت بێ ئەوەی ڕاستەوخۆ لەگەڵ iptables مامەڵە بکەیت. بنەمای باش لە ئاسایشدا: هەموو هاتووەکان ڕەت بکەرەوە، تەنها ئەو پۆرتانە بکەرەوە کە پێویستن.",how:["ڕێسای بنەڕەتی دیاری دەکەیت — deny incoming، allow outgoing.","تەنها ئەو پۆرتانە دەکەیتەوە کە پێویستن.","UFW ڕێساکان جێبەجێ دەکات لەسەر iptables لە پشتییەوە.","بە status verbose دەتوانیت ڕێسا چالاکەکان ببینی."],commands:[{label:"ڕەتکردنەوەی هاتووەکان",code:`sudo ufw default deny incoming`,note:"بنەمای پارێزراو."},{label:"ڕێگەدان بە دەرچوون",code:`sudo ufw default allow outgoing`,note:"بۆ داواکارییەکانی دەرەوە."},{label:"کردنەوەی پۆرتی SSH",code:`sudo ufw allow 22/tcp`,note:"ئەگەر پۆرتی SSH ت گۆڕیوە، ئەو پۆرتە بکەرەوە."},{label:"کردنەوەی پۆرتی HTTPS",code:`sudo ufw allow 443/tcp`,note:"بۆ ماڵپەڕی پارێزراو."},{label:"چالاککردنی UFW",code:`sudo ufw enable`,note:"دڵنیابەرەوە کە پۆرتی SSH کراوەیە."},{label:"بینینی دۆخ",code:`sudo ufw status verbose`,note:"ڕێسا چالاکەکان."},{label:"سڕینەوەی ڕێسا",code:`sudo ufw delete allow 22/tcp`,note:"بۆ لابردنی ڕێسایەکی نەخوازراو."}],benefits:["کەمکردنەوەی ڕووبەری هێرش بە داخستنی پۆرتە نەخوازراوەکان","ڕێکخستنی سادە بە فەرمان","پاراستنی سێرڤەر لە پۆرتە نەخوازراوەکان","تۆمارکردنی لۆگی ڕێسا بۆ پێداچوونەوەی دواتر"],notes:["پێش enable دڵنیابەرەوە کە پۆرتی SSH کراوەیە","ڕێسای زۆر مەهێڵە؛ هەر پۆرتێک کە پێویست نییە دایبخە","لە پشتی proxy یان NAT ڕەنگە ڕێکخستن جیاواز بێت","هەمیشە ڕێساکان پشکنین بکە بە status verbose"]},
   {id:"ssh",name:"SSH Hardening",cat:"defense",catLabel:"DEFENSE",level:"مامناوەند",tag:"پاراستنی چوونەژوورەوەی دوور",desc:"SSH (Secure Shell) ڕێگای سەرەکی چوونەژوورەوەی دوورە بۆ سێرڤەرەکان لە هەموو جیهاندا. بەشێکی گەورەی هێرشەکان لەسەر SSH پشتیوانی لە وشەی نهێنی لاواز دەکەن (brute-force). بە چەند ڕێکخستنێکی سادە دەتوانیت ئەمنیەتی زۆر باشتر بکەیت.",how:["کلیلێکی تایبەت/گشتی دروست دەکەیت (ssh-keygen -t ed25519).","کلیلی گشتی بۆ سێرڤەر دەنێریت (ssh-copy-id).","لە sshd_config وشەی نهێنی و root قەدەغە دەکەیت.","پاشان تەنها بە کلیل دەتوانیت بچیتە ژوورەوە."],commands:[{label:"کلیلێکی نوێ",code:`ssh-keygen -t ed25519 -C "samad@laptop"`,note:"ed25519 باشترین هەڵبژاردەی ئێستایە."},{label:"ناردنی کلیل بۆ سێرڤەر",code:`ssh-copy-id -i ~/.ssh/id_ed25519.pub user@server`,note:"کلیلەکە زیاد دەکات بۆ authorized_keys."},{label:"دەستکاریکردنی ڕێکخستن",code:`sudo nano /etc/ssh/sshd_config`,note:"فایلی ڕێکخستنی SSH."},{label:"ڕێکخستنی پارێزراو",code:`PermitRootLogin no\nPasswordAuthentication no\nPort 2222\nMaxAuthTries 3`,note:"لە sshd_config دابنێ."},{label:"تاقیکردنەوەی ڕێکخستن",code:`sudo sshd -t`,note:"پێش restart دڵنیابەرەوە."},{label:"دووبارە restart",code:`sudo systemctl restart ssh`,note:"دوای تاقیکردنەوە."},{label:"چوونەژوورەوە بە پۆرتی نوێ",code:`ssh -p 2222 user@server`,note:"پۆرتی نوێ لە firewall بکەرەوە."}],benefits:["پاراستن لە هێرشی وشەی نهێنی بە تەواوی","کەمکردنەوەی ڕووبەری هێرش بە پۆرتی ناپارێزراو","چوونەژوورەوەی پارێزراو بە کلیل","تۆمارکردنی هەوڵەکان بە ئاسانی لە لۆگەکاندا"],notes:["پێش PasswordAuthentication no دڵنیابەرەوە کە کلیلەکە کاردەکات","پۆرتی نوێ بۆ firewall زیاد بکە","کلیلە تایبەتەکان بە passphrase پارێزە","هەرگیز کلیلەکە لەسەر ئامێرێکی گشتی مەهێڵە"]},
