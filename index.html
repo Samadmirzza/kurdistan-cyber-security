@@ -8,10 +8,13 @@
 <title>CYBER NEXUS // سایبەر سکیوریتی کوردستان</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%2304050a'/%3E%3Cpath%20d='M32%208%2054%2018%2054%2032%2046%2048%2032%2058%2018%2048%2010%2032%2010%2018Z'%20fill='none'%20stroke='%23f2c87a'%20stroke-width='3'/%3E%3Cpath%20d='M22%2032l8%208%2014-16'%20fill='none'%20stroke='%2354e8ff'%20stroke-width='3'%20stroke-linecap='round'/%3E%3C/svg%3E">
 
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+
 <style>
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 @property --coin{syntax:"<angle>";inherits:true;initial-value:0deg}
-:root{--bg:#04050a;--ink:#070a12;--gold:#f2c87a;--gold-l:#ffe9bf;--gold-d:#b8873a;--ivory:#fbf5e6;--cyan:#54e8ff;--violet:#a78bff;--rose:#ffb86b;--mint:#7dffc0;--text:#f4f1e7;--muted:#8b93ab;--line:rgba(242,200,122,.16);--line-2:rgba(242,200,122,.42);--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;--sans:"Segoe UI",Tahoma,Arial,sans-serif}
+:root{--bg:#04050a;--ink:#070a12;--gold:#f2c87a;--gold-l:#ffe9bf;--gold-d:#b8873a;--ivory:#fbf5e6;--cyan:#54e8ff;--violet:#a78bff;--rose:#ffb86b;--mint:#7dffc0;--text:#f4f1e7;--muted:#8b93ab;--line:rgba(242,200,122,.16);--line-2:rgba(242,200,122,.42);--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;--sans:"Vazirmatn","Segoe UI",Tahoma,Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.9;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -169,7 +172,7 @@ body.has-pointer #cursor{opacity:1}
 .search::placeholder{color:#7a7059}
 
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{--c:var(--gold);position:relative;display:flex;flex-direction:column;padding:24px;border-radius:20px;border:1px solid var(--line);border-right:3px solid var(--c);cursor:pointer;overflow:hidden;text-align:right;background:linear-gradient(160deg,rgba(16,20,34,.92),rgba(5,6,14,.97));transition:border-color .3s,box-shadow .3s}
+.card{--c:var(--gold);position:relative;display:flex;flex-direction:column;padding:24px;border-radius:20px;border:1px solid var(--line);cursor:pointer;overflow:hidden;text-align:right;background:linear-gradient(160deg,rgba(16,20,34,.92),rgba(5,6,14,.97));transition:border-color .3s,box-shadow .3s}
 .card[data-cat="network"]{--c:#f2c87a}
 .card[data-cat="web"]{--c:#54e8ff}
 .card[data-cat="concept"]{--c:#ffb86b}
