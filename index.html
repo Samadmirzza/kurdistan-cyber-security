@@ -4,31 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#04050a">
-<meta name="description" content="Kurdistan Cyber Security — پلاتفۆرمی فێربوونی سایبەر سکیوریتی بە زمانی کوردی: ئامراز، کۆماند و شیکاری.">
-<title>Kurdistan Cyber Security // سایبەر سکیوریتی</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cpath%20d='M32%203%2058%2012v22c0%2012-11%2022-26%2027C17%2056%206%2046%206%2034V12z'%20fill='%23070a12'%20stroke='%23f2c87a'%20stroke-width='2.4'/%3E%3Cpath%20d='M30%2017%2036%204%2039%2016%2047%2016%2053%2022%2056%2030%2053%2042%2048%2050%2040%2047%2033%2052%2027%2047%2022%2044%2014%2040%209%2036%2020%2036%2025%2033%2020%2028%2024%2024Z'%20fill='%23f2c87a'/%3E%3C/svg%3E">
+<meta name="description" content="CYBER SENTINEL — پلاتفۆرمی فێربوونی سایبەر سکیوریتی بە زمانی کوردی: ئامراز، کۆماند و شیکاری.">
+<title>CYBER SENTINEL // سایبەر سکیوریتی کوردستان</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%2304050a'/%3E%3Cpath%20d='M32%208%2054%2018%2054%2032%2046%2048%2032%2058%2018%2048%2010%2032%2010%2018Z'%20fill='none'%20stroke='%23f2c87a'%20stroke-width='3'/%3E%3Cpath%20d='M22%2032l8%208%2014-16'%20fill='none'%20stroke='%2354e8ff'%20stroke-width='3'%20stroke-linecap='round'/%3E%3C/svg%3E">
 
 <style>
 /* ═══════════════════════════════════════════════════════════
-   KURDISTAN CYBER SECURITY — ROYAL EDITION (3D)
+   CYBER SENTINEL — 3D NEON DEFENSE INTERFACE
    ═══════════════════════════════════════════════════════════ */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+
 :root{
   --bg:#04050a;
   --ink:#070a12;
   --gold:#f2c87a;
   --gold-l:#ffe9bf;
   --gold-d:#b8873a;
-  --crimson:#d1293d;
-  --emerald:#1f9d55;
   --cyan:#54e8ff;
   --violet:#a78bff;
   --rose:#ff7ab8;
+  --mint:#7dffc0;
   --text:#f4f1e7;
   --muted:#8b93ab;
   --line:rgba(242,200,122,.16);
   --line-2:rgba(242,200,122,.42);
-  --glass:rgba(10,13,22,.55);
-  --glass-2:rgba(10,13,22,.9);
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
   --sans:"Segoe UI",Tahoma,Arial,sans-serif;
 }
@@ -44,89 +43,192 @@ body{
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
+body.booted{overflow:hidden}
 ::selection{background:var(--gold);color:#100b02}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit}
 svg{display:block}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
-/* ─────────── پاشەوە ─────────── */
-#stars{
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#04050a}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--violet));border-radius:99px}
+
+.container{width:min(1240px,calc(100% - 40px));margin-inline:auto}
+
+/* ═══════════════ شاشەی چوونەژوور ═══════════════ */
+#boot{
+  position:fixed;
+  inset:0;
+  z-index:999;
+  display:grid;
+  place-items:center;
+  background:#04050a;
+  transition:opacity .7s ease,visibility .7s ease;
+}
+#boot.done{opacity:0;visibility:hidden;pointer-events:none}
+.boot-in{text-align:center;padding:20px}
+.boot-top{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.34em;
+  color:var(--muted);
+  direction:ltr;
+}
+.boot-name{
+  font-family:var(--mono);
+  font-weight:900;
+  font-size:clamp(30px,7vw,72px);
+  letter-spacing:.14em;
+  margin-top:10px;
+  direction:ltr;
+  background:linear-gradient(90deg,#fff2d6,var(--gold) 40%,var(--cyan) 80%,var(--violet));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 24px rgba(242,200,122,.35));
+}
+.boot-bar{
+  width:min(340px,76vw);
+  height:2px;
+  margin:20px auto 6px;
+  background:rgba(255,255,255,.08);
+  overflow:hidden;
+}
+.boot-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--cyan));transition:width .12s linear}
+.boot-pct{font-family:var(--mono);font-size:11px;color:var(--gold);direction:ltr}
+
+/* ═══════════════ هێڵی پێشکەوتن ═══════════════ */
+#progress{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  height:2px;
+  z-index:120;
+  pointer-events:none;
+  background:transparent;
+}
+#progress i{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--gold),var(--cyan),var(--violet));
+  box-shadow:0 0 16px rgba(84,232,255,.7);
+}
+
+/* ═══════════════ ڕووناکی ماوس ═══════════════ */
+#cursor{
+  position:fixed;
+  left:0;
+  top:0;
+  width:420px;
+  height:420px;
+  margin:-210px 0 0 -210px;
+  border-radius:50%;
+  z-index:2;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .4s;
+  background:radial-gradient(circle,rgba(242,200,122,.10),rgba(84,232,255,.05) 40%,transparent 65%);
+  mix-blend-mode:screen;
+  will-change:transform;
+}
+body.has-pointer #cursor{opacity:1}
+
+/* ═══════════════ پاشەوە ═══════════════ */
+#warp{
   position:fixed;
   inset:0;
   width:100%;
   height:100%;
   z-index:0;
   pointer-events:none;
-  opacity:.85;
 }
-.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.aurora i{
+.halo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.halo i{
   position:absolute;
   display:block;
   border-radius:50%;
-  filter:blur(80px);
-  opacity:.42;
-  animation:auroraFloat 24s ease-in-out infinite alternate;
+  filter:blur(90px);
+  opacity:.4;
+  animation:haloFloat 26s ease-in-out infinite alternate;
 }
-.aurora i:nth-child(1){width:52vw;height:52vw;left:-16vw;top:-20vw;background:radial-gradient(circle,rgba(167,139,255,.5),transparent 65%)}
-.aurora i:nth-child(2){width:48vw;height:48vw;right:-14vw;top:4vh;background:radial-gradient(circle,rgba(84,232,255,.36),transparent 65%);animation-delay:-7s}
-.aurora i:nth-child(3){width:56vw;height:56vw;left:22vw;bottom:-32vh;background:radial-gradient(circle,rgba(242,200,122,.26),transparent 65%);animation-delay:-13s}
-@keyframes auroraFloat{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(0,-28px,0) scale(1.08)}}
-.gridfloor{
+.halo i:nth-child(1){width:54vw;height:54vw;left:-18vw;top:-22vw;background:radial-gradient(circle,rgba(167,139,255,.5),transparent 65%)}
+.halo i:nth-child(2){width:48vw;height:48vw;right:-14vw;top:2vh;background:radial-gradient(circle,rgba(84,232,255,.34),transparent 65%);animation-delay:-8s}
+.halo i:nth-child(3){width:58vw;height:58vw;left:18vw;bottom:-34vh;background:radial-gradient(circle,rgba(242,200,122,.24),transparent 65%);animation-delay:-14s}
+@keyframes haloFloat{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(0,-30px,0) scale(1.08)}}
+.grain{
   position:fixed;
-  left:-30%;
-  right:-30%;
-  bottom:-14vh;
-  height:46vh;
-  z-index:0;
+  inset:0;
+  z-index:1;
   pointer-events:none;
-  background-image:
-    linear-gradient(rgba(84,232,255,.15) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(84,232,255,.15) 1px,transparent 1px);
-  background-size:64px 64px;
-  transform:perspective(640px) rotateX(74deg);
-  transform-origin:center bottom;
-  -webkit-mask-image:linear-gradient(to top,#000 0%,transparent 88%);
-  mask-image:linear-gradient(to top,#000 0%,transparent 88%);
-  animation:gridfloor 18s linear infinite;
-  opacity:.42;
+  opacity:.4;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px);
+  mix-blend-mode:overlay;
 }
-@keyframes gridfloor{to{background-position:0 64px,0 0}}
-.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 36%,transparent 42%,rgba(0,0,0,.7) 100%)}
-.container{width:min(1240px,calc(100% - 40px));margin-inline:auto}
+.vignette{
+  position:fixed;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 42%,transparent 40%,rgba(0,0,0,.72) 100%);
+}
+.scan-beam{
+  position:fixed;
+  left:0;
+  right:0;
+  top:-30%;
+  height:30%;
+  z-index:3;
+  pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(84,232,255,.045),transparent);
+  animation:scanBeam 12s linear infinite;
+}
+@keyframes scanBeam{0%{top:-30%}100%{top:110%}}
 
-/* ─────────── ناڤبار ─────────── */
+/* ═══════════════ ناڤبار ═══════════════ */
 .nav{
   position:sticky;
   top:0;
   z-index:70;
-  background:rgba(4,5,10,.66);
+  background:rgba(4,5,10,.68);
   backdrop-filter:blur(18px);
   -webkit-backdrop-filter:blur(18px);
   border-bottom:1px solid var(--line);
 }
-.nav-in{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{display:flex;align-items:center;gap:12px;flex-shrink:0;perspective:700px}
-.logo-mark{
-  width:46px;
-  height:46px;
+.nav-in{height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0;perspective:600px}
+.brand-glyph{
+  display:inline-block;
+  font-size:20px;
+  color:var(--gold);
+  text-shadow:0 0 16px rgba(242,200,122,.75);
   transform-style:preserve-3d;
   transform:rotateY(var(--spin,0deg));
   transition:transform .12s linear;
-  filter:drop-shadow(0 0 14px rgba(242,200,122,.55));
   will-change:transform;
+  animation:glyphPulse 3.4s ease-in-out infinite;
 }
-.logo-text{direction:ltr;font-family:var(--mono);font-weight:900;line-height:1.15}
-.logo-text b{
-  font-size:14.5px;
-  letter-spacing:.04em;
-  background:linear-gradient(90deg,#fff2d6 0%,var(--gold) 45%,var(--cyan) 100%);
+@keyframes glyphPulse{0%,100%{opacity:.85}50%{opacity:1}}
+.brand-txt{direction:ltr;font-family:var(--mono);line-height:1.15}
+.brand-txt b{
+  display:block;
+  font-size:15px;
+  font-weight:900;
+  letter-spacing:.10em;
+  color:#fff2d6;
+  text-shadow:0 0 18px rgba(242,200,122,.4);
+}
+.brand-txt b i{
+  font-style:normal;
+  color:var(--gold);
+  background:linear-gradient(90deg,var(--gold),var(--cyan));
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
 }
-.logo-text small{display:block;font-size:8.5px;letter-spacing:.24em;color:var(--muted);font-weight:600;margin-top:2px}
+.brand-txt small{display:block;font-size:8px;letter-spacing:.22em;color:var(--muted);font-weight:600;margin-top:2px}
 .nav-links{display:flex;gap:26px;direction:ltr}
 .nav-links a{
   position:relative;
@@ -170,7 +272,7 @@ svg{display:block}
 }
 .nav-cta:hover{background:rgba(242,200,122,.14);transform:translateY(-2px);box-shadow:0 0 22px rgba(242,200,122,.3)}
 
-/* ─────────── دوگمەکان ─────────── */
+/* ═══════════════ دوگمەکان ═══════════════ */
 .btn{
   position:relative;
   display:inline-flex;
@@ -186,10 +288,24 @@ svg{display:block}
   font-size:12.5px;
   letter-spacing:.05em;
   cursor:pointer;
+  overflow:hidden;
   transition:transform .25s,box-shadow .25s,background .25s;
   direction:ltr;
   transform-style:preserve-3d;
 }
+.btn::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-60%;
+  width:40%;
+  height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-20deg);
+  transition:left .6s ease;
+  pointer-events:none;
+}
+.btn:hover::after{left:130%}
 .btn-primary{
   color:#140d02;
   background:linear-gradient(120deg,var(--gold-l),var(--gold) 45%,var(--gold-d));
@@ -199,169 +315,159 @@ svg{display:block}
 .btn-ghost{color:var(--gold);background:rgba(242,200,122,.05);border-color:var(--line-2)}
 .btn-ghost:hover{transform:translateY(-3px);background:rgba(242,200,122,.12)}
 
-/* ─────────── کەڤەر ─────────── */
+/* ═══════════════ کەڤەر ═══════════════ */
 .hero{
   position:relative;
   min-height:100svh;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:96px 0 80px;
-  perspective:1300px;
+  padding:96px 0 70px;
+  perspective:1200px;
   overflow:hidden;
 }
-.hero-rings{position:absolute;left:50%;top:50%;width:min(760px,98vw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:1;pointer-events:none;perspective:1000px}
-.hero-rings span{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(84,232,255,.18)}
-.hero-rings .ha{transform:rotateX(70deg);animation:ringA 22s linear infinite}
-.hero-rings .hb{inset:10%;border-color:rgba(167,139,255,.24);transform:rotateY(68deg);animation:ringB 28s linear infinite reverse}
-.hero-rings .hc{inset:20%;border-color:rgba(242,200,122,.24);border-style:dashed;transform:rotateX(66deg);animation:ringC 34s linear infinite}
-.hero-rings .hd{inset:31%;border:2px solid rgba(84,232,255,.3);box-shadow:0 0 70px rgba(84,232,255,.16),inset 0 0 70px rgba(84,232,255,.07);animation:corePulse 7s ease-in-out infinite}
-@keyframes ringA{from{transform:rotateX(70deg) rotateZ(0)}to{transform:rotateX(70deg) rotateZ(360deg)}}
-@keyframes ringB{from{transform:rotateY(68deg) rotateZ(0)}to{transform:rotateY(68deg) rotateZ(360deg)}}
-@keyframes ringC{from{transform:rotateX(66deg) rotateZ(0)}to{transform:rotateX(66deg) rotateZ(-360deg)}}
-@keyframes corePulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.04);opacity:1}}
-
-.hero-3d{
+.hero-veil{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 55%,rgba(4,5,10,.82) 0%,rgba(4,5,10,.45) 42%,transparent 70%);
+}
+.hero-in{
   position:relative;
   z-index:5;
   display:flex;
   flex-direction:column;
   align-items:center;
   text-align:center;
-  max-width:940px;
+  max-width:1000px;
   transform-style:preserve-3d;
   transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
-  transition:transform .45s ease-out;
+  transition:transform .5s ease-out;
 }
-.hero-emblem{
-  position:relative;
-  width:clamp(118px,15vw,180px);
-  aspect-ratio:1;
-  margin:0 auto 4px;
-  perspective:800px;
-  display:grid;
-  place-items:center;
-}
-.hero-emblem::before{
-  content:"";
-  position:absolute;
-  inset:-26%;
-  border-radius:50%;
-  background:radial-gradient(circle,rgba(242,200,122,.24),transparent 62%);
-  filter:blur(8px);
-}
-.hero-emblem .em-wrap{width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(calc(var(--spin,0deg)*.75))}
-.hero-emblem svg{width:100%;height:100%;animation:emSpin 24s linear infinite;transform-style:preserve-3d;filter:drop-shadow(0 0 26px rgba(242,200,122,.4)) drop-shadow(0 0 70px rgba(84,232,255,.25))}
-@keyframes emSpin{to{transform:rotateY(360deg)}}
-
-.hero-badge{
+.hero-kicker{
   display:inline-flex;
   align-items:center;
   gap:10px;
   padding:7px 16px;
   border-radius:999px;
   border:1px solid var(--line-2);
-  background:rgba(242,200,122,.06);
+  background:rgba(242,200,122,.05);
   font-family:var(--mono);
   font-size:10px;
-  letter-spacing:.18em;
+  letter-spacing:.2em;
   color:var(--gold);
   direction:ltr;
   text-transform:uppercase;
 }
-.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:#7dffc0;box-shadow:0 0 14px #7dffc0;animation:dotPulse 2s ease-out infinite}
-@keyframes dotPulse{0%{box-shadow:0 0 0 0 rgba(125,255,192,.6)}70%{box-shadow:0 0 0 10px rgba(125,255,192,0)}100%{box-shadow:0 0 0 0 rgba(125,255,192,0)}}
-.hero h1{
-  margin:18px 0 6px;
+.hero-kicker .lamp{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 14px var(--mint);animation:lamp 2s ease-out infinite}
+@keyframes lamp{0%{box-shadow:0 0 0 0 rgba(125,255,192,.6)}70%{box-shadow:0 0 0 10px rgba(125,255,192,0)}100%{box-shadow:0 0 0 0 rgba(125,255,192,0)}}
+
+.hero-title{
+  position:relative;
+  margin:20px 0 2px;
   font-family:var(--mono);
   font-weight:900;
   direction:ltr;
-  line-height:.86;
-  letter-spacing:-.02em;
-  font-size:clamp(44px,8.6vw,112px);
-  background:linear-gradient(180deg,#ffffff 0%,#fff3dd 14%,var(--gold) 48%,#e2a955 62%,var(--violet) 84%,var(--cyan) 100%);
+  line-height:.84;
+  letter-spacing:-.03em;
+  font-size:clamp(54px,12vw,168px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-transform:uppercase;
+}
+.hero-title .ln{
+  display:block;
+  background:linear-gradient(180deg,#ffffff 0%,#fff3dd 12%,var(--gold) 46%,#e2a955 60%,var(--violet) 84%,var(--cyan) 100%);
   background-size:100% 240%;
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
-  text-shadow:0 1px 0 rgba(242,200,122,.28),0 2px 0 rgba(242,200,122,.2),0 3px 0 rgba(242,200,122,.14),0 4px 0 rgba(242,200,122,.08),0 20px 44px rgba(0,0,0,.65);
+  text-shadow:0 1px 0 rgba(242,200,122,.26),0 2px 0 rgba(242,200,122,.18),0 3px 0 rgba(242,200,122,.12),0 4px 0 rgba(242,200,122,.07),0 22px 50px rgba(0,0,0,.7);
   animation:titleShine 9s ease-in-out infinite;
 }
-.hero h1 span{
-  display:block;
-  font-size:.6em;
-  letter-spacing:.04em;
-  background:linear-gradient(90deg,var(--cyan),var(--violet));
+.hero-title .ln2{
+  letter-spacing:.14em;
+  font-size:.72em;
+  background:linear-gradient(90deg,var(--cyan),var(--violet) 55%,var(--gold));
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
   text-shadow:none;
+  filter:drop-shadow(0 0 30px rgba(84,232,255,.35));
 }
 @keyframes titleShine{0%,100%{background-position:50% 0%}50%{background-position:50% 100%}}
-.hero-rule{
-  width:min(380px,64vw);
-  height:1px;
-  margin:14px auto 0;
-  background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),var(--violet),transparent);
-  box-shadow:0 0 20px rgba(242,200,122,.55);
+
+/* glitch لەسەر ناونیشانەکە */
+.hero-title::before,
+.hero-title::after{
+  content:attr(data-text);
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  white-space:pre-line;
+  opacity:.75;
+  clip-path:inset(0 0 100% 0);
+  font-size:1em;
+  line-height:.84;
 }
-.hero-sub{direction:ltr;font-family:var(--mono);font-size:11.5px;letter-spacing:.26em;color:var(--cyan);margin:18px 0 10px;text-shadow:0 0 18px rgba(84,232,255,.45)}
-.hero-desc{max-width:640px;color:#c9cedb;font-size:15.5px;margin:0}
-.hero-desc strong{color:var(--text)}
+.hero-title::before{color:var(--rose);text-shadow:2px 0 var(--rose);animation:glitchA 5.6s infinite steps(1);mix-blend-mode:screen}
+.hero-title::after{color:var(--cyan);text-shadow:-2px 0 var(--cyan);animation:glitchB 4.8s infinite steps(1);mix-blend-mode:screen}
+@keyframes glitchA{
+  0%,88%,100%{clip-path:inset(0 0 100% 0)}
+  89%{clip-path:inset(12% 0 72% 0);transform:translate(-3px,0)}
+  91%{clip-path:inset(58% 0 26% 0);transform:translate(3px,0)}
+  93%{clip-path:inset(0 0 100% 0)}
+}
+@keyframes glitchB{
+  0%,84%,100%{clip-path:inset(0 0 100% 0)}
+  85%{clip-path:inset(68% 0 8% 0);transform:translate(3px,0)}
+  88%{clip-path:inset(30% 0 52% 0);transform:translate(-3px,0)}
+  90%{clip-path:inset(0 0 100% 0)}
+}
+
+.hero-rule{
+  width:min(420px,66vw);
+  height:1px;
+  margin:16px auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),var(--violet),transparent);
+  box-shadow:0 0 22px rgba(242,200,122,.6);
+}
+.hero-tag{
+  margin-top:14px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.18em;
+  color:var(--cyan);
+  direction:ltr;
+  text-shadow:0 0 18px rgba(84,232,255,.45);
+}
+.hero-copy{max-width:660px;color:#c9cedb;font-size:15.5px;margin:14px 0 0}
+.hero-copy strong{color:var(--text)}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
 .hero-tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:22px;direction:ltr}
 .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:#d8c9a7;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(242,200,122,.03)}
-.hero-stats{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap;justify-content:center;margin-top:30px}
 .hero-stats div{text-align:center;direction:ltr}
-.hero-stats b{display:block;font-family:var(--mono);font-size:26px;font-weight:900;color:var(--gold);text-shadow:0 0 22px rgba(242,200,122,.45)}
+.hero-stats b{display:block;font-family:var(--mono);font-size:28px;font-weight:900;color:var(--gold);text-shadow:0 0 24px rgba(242,200,122,.5)}
 .hero-stats span{font-size:10.5px;color:var(--muted);letter-spacing:.1em}
-
-/* ─────────── تێرمیناڵی کەڤەر ─────────── */
-.hero-terminal{
-  width:100%;
-  max-width:640px;
-  margin:30px auto 0;
-  text-align:left;
-  border:1px solid var(--line-2);
-  border-radius:16px;
-  overflow:hidden;
-  background:rgba(4,6,12,.9);
-  box-shadow:0 0 0 1px rgba(242,200,122,.05),0 26px 70px rgba(0,0,0,.6),0 0 60px rgba(242,200,122,.06);
-}
-.term-bar{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:11px 15px;
-  direction:ltr;
-  background:linear-gradient(180deg,rgba(242,200,122,.08),rgba(242,200,122,.02));
-  border-bottom:1px solid var(--line);
-}
-.term-bar i{width:11px;height:11px;border-radius:50%;display:block}
-.term-bar i:nth-child(1){background:#ff5f57}
-.term-bar i:nth-child(2){background:#febc2e}
-.term-bar i:nth-child(3){background:#28c840}
-.term-title{margin-left:10px;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
-.term-body{
-  padding:16px;
-  min-height:210px;
+.hero-scroll{
+  position:absolute;
+  left:50%;
+  bottom:26px;
+  transform:translateX(-50%);
+  z-index:6;
   font-family:var(--mono);
-  font-size:12.5px;
-  line-height:1.85;
+  font-size:9.5px;
+  letter-spacing:.28em;
+  color:#c9b68e;
   direction:ltr;
-  text-align:left;
-  color:#dfe9ff;
-  white-space:pre-wrap;
-  word-break:break-word;
+  pointer-events:none;
+  animation:scrollBob 2.4s ease-in-out infinite;
 }
-.term-line{min-height:1.85em}
-.t-prompt{color:var(--gold)}
-.t-cmd{color:var(--text)}
-.t-out{color:var(--muted)}
-.t-cursor{display:inline-block;width:9px;height:16px;background:var(--gold);vertical-align:middle;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
+@keyframes scrollBob{0%,100%{transform:translateX(-50%) translateY(0);opacity:.75}50%{transform:translateX(-50%) translateY(6px);opacity:1}}
 
-/* ─────────── مارکی ─────────── */
+/* ═══════════════ مارکی ═══════════════ */
 .marquee{
   position:relative;
   z-index:5;
@@ -378,8 +484,8 @@ svg{display:block}
 .marquee b{color:var(--gold);font-weight:700}
 @keyframes marq{to{transform:translateX(-50%)}}
 
-/* ─────────── ئامارەکان ─────────── */
-.stats{position:relative;z-index:5;padding:42px 0 10px}
+/* ═══════════════ ئامارەکان ═══════════════ */
+.stats{position:relative;z-index:5;padding:44px 0 8px}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .stat{
   position:relative;
@@ -388,7 +494,9 @@ svg{display:block}
   border-radius:18px;
   background:linear-gradient(165deg,rgba(14,18,32,.86),rgba(5,6,14,.94));
   overflow:hidden;
+  transition:border-color .3s,transform .3s;
 }
+.stat:hover{border-color:var(--line-2);transform:translateY(-3px)}
 .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--gold),var(--cyan),transparent)}
 .stat b{
   display:block;
@@ -406,9 +514,22 @@ svg{display:block}
 }
 .stat span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 
-/* ─────────── بەشەکان ─────────── */
-.section{position:relative;padding:80px 0;z-index:5}
-.sec-head{max-width:780px;margin-bottom:30px}
+/* ═══════════════ بەشەکان ═══════════════ */
+.section{position:relative;padding:84px 0;z-index:5}
+.sec-head{position:relative;max-width:800px;margin-bottom:30px}
+.sec-num{
+  position:absolute;
+  left:0;
+  top:-14px;
+  font-family:var(--mono);
+  font-weight:900;
+  font-size:clamp(70px,10vw,150px);
+  line-height:1;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(242,200,122,.16);
+  pointer-events:none;
+  user-select:none;
+}
 .kicker{
   direction:ltr;
   text-align:left;
@@ -430,17 +551,77 @@ svg{display:block}
   background-clip:text;
   color:transparent;
 }
-.sec-rule{
-  width:120px;
-  height:1px;
-  margin:12px 0 10px;
-  background:linear-gradient(90deg,var(--gold),transparent);
-  position:relative;
-}
+.sec-rule{width:120px;height:1px;margin:12px 0 10px;background:linear-gradient(90deg,var(--gold),transparent);position:relative}
 .sec-rule::after{content:"◆";position:absolute;left:-2px;top:-8px;color:var(--gold);font-size:9px}
 .sec-head p{margin:0;color:var(--muted);font-size:14.5px;max-width:700px}
 
-/* ─────────── کۆنترۆڵ ─────────── */
+/* ═══════════════ About + تێرمیناڵ ═══════════════ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about-copy h3{
+  margin:8px 0 10px;
+  font-size:clamp(24px,3.4vw,34px);
+  font-weight:900;
+  line-height:1.3;
+}
+.about-copy p{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+.about-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.about-list li{position:relative;padding-right:28px;font-size:13.5px;color:#c8d2de}
+.about-list li::before{
+  content:"✓";
+  position:absolute;
+  right:0;
+  top:3px;
+  width:19px;
+  height:19px;
+  display:grid;
+  place-items:center;
+  border-radius:6px;
+  font-size:11px;
+  font-weight:900;
+  color:#140d02;
+  background:linear-gradient(120deg,var(--gold),var(--cyan));
+}
+.terminal{
+  border:1px solid var(--line-2);
+  border-radius:16px;
+  overflow:hidden;
+  background:rgba(4,6,12,.92);
+  box-shadow:0 0 0 1px rgba(242,200,122,.05),0 26px 70px rgba(0,0,0,.6),0 0 60px rgba(242,200,122,.06);
+}
+.term-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 15px;
+  direction:ltr;
+  background:linear-gradient(180deg,rgba(242,200,122,.08),rgba(242,200,122,.02));
+  border-bottom:1px solid var(--line);
+}
+.term-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.term-bar i:nth-child(1){background:#ff5f57}
+.term-bar i:nth-child(2){background:#febc2e}
+.term-bar i:nth-child(3){background:#28c840}
+.term-title{margin-left:10px;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
+.term-body{
+  padding:18px;
+  min-height:330px;
+  font-family:var(--mono);
+  font-size:13px;
+  line-height:1.85;
+  direction:ltr;
+  text-align:left;
+  color:#dfe9ff;
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+.term-line{min-height:1.85em}
+.t-prompt{color:var(--gold)}
+.t-cmd{color:var(--text)}
+.t-out{color:var(--muted)}
+.t-cursor{display:inline-block;width:9px;height:17px;background:var(--gold);vertical-align:middle;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ═══════════════ کۆنترۆڵ ═══════════════ */
 .controls{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 .filter{
@@ -478,7 +659,7 @@ svg{display:block}
 .search:focus{outline:none;border-color:rgba(242,200,122,.55);box-shadow:0 0 0 3px rgba(242,200,122,.12)}
 .search::placeholder{color:#7a7059}
 
-/* ─────────── کارتەکانی 3D ─────────── */
+/* ═══════════════ کارتەکانی 3D ═══════════════ */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1400px}
 .card{
   --c:var(--gold);
@@ -502,6 +683,21 @@ svg{display:block}
 .card[data-cat="concept"]{--c:#ff9ecb}
 .card[data-cat="defense"]{--c:#a78bff}
 .card[data-cat="platform"]{--c:#7dffc0}
+.card .rim{
+  position:absolute;
+  inset:-1px;
+  border-radius:inherit;
+  padding:1px;
+  background:conic-gradient(from var(--ang),transparent 0 55%,var(--c) 70%,transparent 86%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  opacity:0;
+  transition:opacity .3s;
+  pointer-events:none;
+}
+.card:hover .rim{opacity:1;animation:rimSpin 3s linear infinite}
+@keyframes rimSpin{to{--ang:360deg}}
 .card::before{
   content:"";
   position:absolute;
@@ -514,20 +710,8 @@ svg{display:block}
   opacity:0;
   transition:opacity .4s;
 }
-.card::after{
-  content:"";
-  position:absolute;
-  top:0;
-  left:0;
-  right:0;
-  height:2px;
-  background:linear-gradient(90deg,transparent,var(--c),transparent);
-  transform:scaleX(0);
-  transition:transform .4s;
-}
 .card:hover{border-color:var(--c);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 48px rgba(242,200,122,.1)}
 .card:hover::before{opacity:.10}
-.card:hover::after{transform:scaleX(1)}
 .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:relative;z-index:1;transform:translateZ(24px)}
 .card-icon{
   position:relative;
@@ -591,7 +775,7 @@ svg{display:block}
 .no-results{display:none;margin-top:18px;padding:18px;border:1px dashed var(--line-2);border-radius:12px;color:var(--muted);text-align:center}
 .no-results.show{display:block}
 
-/* ─────────── ڕێگای فێربوون ─────────── */
+/* ═══════════════ ڕێگای فێربوون ═══════════════ */
 .path-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;perspective:1200px}
 .path-card{
   position:relative;
@@ -614,7 +798,7 @@ svg{display:block}
 .path-card p{margin:0;color:var(--muted);font-size:12.5px}
 .path-hint{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:10px;color:var(--gold);opacity:.85}
 
-/* ─────────── ئاگاداری ─────────── */
+/* ═══════════════ ئاگاداری ═══════════════ */
 .safety{
   display:grid;
   grid-template-columns:auto 1fr;
@@ -630,7 +814,7 @@ svg{display:block}
 .safety h3{direction:ltr;text-align:left;margin:0 0 4px;font-family:var(--mono);font-size:16px;color:var(--rose)}
 .safety p{margin:0;color:#cfd3dd;font-size:13.5px}
 
-/* ─────────── FAQ ─────────── */
+/* ═══════════════ FAQ ═══════════════ */
 .faq{max-width:900px;display:grid;gap:10px}
 details{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(12,14,24,.6);transition:border-color .2s}
 details[open]{border-color:var(--line-2)}
@@ -640,7 +824,7 @@ summary::after{content:"+";font-family:var(--mono);font-size:18px;color:var(--go
 details[open] summary::after{content:"−";color:var(--violet)}
 details p{margin:10px 0 0;color:var(--muted);font-size:13px}
 
-/* ─────────── CTA ─────────── */
+/* ═══════════════ CTA ═══════════════ */
 .cta{
   position:relative;
   padding:48px 30px;
@@ -664,14 +848,13 @@ details p{margin:10px 0 0;color:var(--muted);font-size:13px}
 .cta p{max-width:640px;margin:0 auto 20px;color:var(--muted);font-size:14px;position:relative}
 .cta .btn{position:relative}
 
-/* ─────────── فوتەر ─────────── */
+/* ═══════════════ فوتەر ═══════════════ */
 footer{position:relative;z-index:5;padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px}
 .footer-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .footer-name{direction:ltr;font-family:var(--mono);font-weight:900;color:var(--text);font-size:13px}
 .footer-name span{color:var(--gold)}
-.footer-logo{width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(242,200,122,.4))}
 
-/* ─────────── مۆداڵ ─────────── */
+/* ═══════════════ مۆداڵ ═══════════════ */
 dialog{
   width:min(920px,calc(100% - 20px));
   max-height:90vh;
@@ -731,28 +914,27 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
 .tool-jump{cursor:pointer;margin:4px 4px 0 0;padding:8px 14px;border-radius:10px;font-family:var(--mono);font-size:11.5px;font-weight:800;direction:ltr;color:var(--gold);background:rgba(242,200,122,.07);border:1px solid var(--line-2)}
 .tool-jump:hover{background:rgba(242,200,122,.15)}
 
-/* ─────────── Reveal ─────────── */
+/* ═══════════════ Reveal ═══════════════ */
 .reveal{opacity:0;transform:translateY(30px) rotateX(8deg);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 
-/* ─────────── ریسپۆنسیڤ ─────────── */
+/* ═══════════════ ریسپۆنسیڤ ═══════════════ */
 @media(max-width:1080px){
   .path-grid{grid-template-columns:repeat(3,1fr)}
   .grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr;gap:28px}
 }
 @media(max-width:960px){
   .nav-links{display:none}
   .nav-cta{display:none}
-  .gridfloor{opacity:.32}
 }
 @media(max-width:620px){
   .container{width:calc(100% - 26px)}
   .nav-in{height:66px}
-  .logo-mark{width:38px;height:38px}
-  .logo-text b{font-size:12.5px}
-  .logo-text small{font-size:7.5px}
-  .hero{padding:80px 0 60px;min-height:0}
-  .hero h1{font-size:clamp(40px,13vw,72px)}
+  .brand-txt b{font-size:12.5px}
+  .brand-txt small{font-size:7.5px}
+  .hero{padding:76px 0 60px;min-height:0}
+  .hero-title{font-size:clamp(44px,15vw,78px)}
   .hero-actions .btn{flex:1;min-width:150px}
   .hero-stats{gap:16px}
   .hero-stats b{font-size:20px}
@@ -765,8 +947,8 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
   .m-grid{grid-template-columns:1fr}
   .search-wrap{width:100%}
   .cta{padding:32px 16px}
-  .hero-rings span{display:none}
-  .hero-rings .hd{display:block}
+  .sec-num{display:none}
+  #cursor{display:none}
 }
 @media(max-width:380px){
   .path-grid{grid-template-columns:1fr}
@@ -779,92 +961,33 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
 
 <body>
 
-<!-- ══════════ لۆگۆی سایبەری: ئەژدیهای کالی + ئاڵای کوردستان ══════════ -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="kcsLogo" viewBox="0 0 64 64">
-    <defs>
-      <linearGradient id="kGold" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#fff4d8"/>
-        <stop offset="42%" stop-color="#f2c87a"/>
-        <stop offset="78%" stop-color="#d09a44"/>
-        <stop offset="100%" stop-color="#fff0c8"/>
-      </linearGradient>
-      <linearGradient id="kCyan" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#54e8ff"/>
-        <stop offset="100%" stop-color="#a78bff"/>
-      </linearGradient>
-      <clipPath id="kClip">
-        <path d="M32 3 58 12v22c0 12-11 22-26 27C17 56 6 46 6 34V12z"/>
-      </clipPath>
-    </defs>
+<!-- ══════════ شاشەی چوونەژوور ══════════ -->
+<div id="boot" aria-hidden="true">
+  <div class="boot-in">
+    <div class="boot-top">SECURITY CORE // INITIALIZING</div>
+    <div class="boot-name">CYBER SENTINEL</div>
+    <div class="boot-bar"><i id="boot-bar"></i></div>
+    <div class="boot-pct"><span id="boot-pct">0</span>%</div>
+  </div>
+</div>
 
-    <!-- قەڵغان -->
-    <path d="M32 3 58 12v22c0 12-11 22-26 27C17 56 6 46 6 34V12z" fill="#060a12"/>
+<div id="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+<div id="cursor" aria-hidden="true"></div>
 
-    <!-- ئاڵای کوردستان لەناو قەڵغان -->
-    <g clip-path="url(#kClip)">
-      <rect x="0" y="10" width="64" height="14" fill="#c8102e"/>
-      <rect x="0" y="24" width="64" height="14" fill="#f6f2e4"/>
-      <rect x="0" y="38" width="64" height="26" fill="#1f7a45"/>
-      <g fill="#f4c76a">
-        <path id="kRay" d="M32 14.2 L30.85 22.2 L33.15 22.2 Z"/>
-        <use href="#kRay" transform="rotate(17.14 32 30)"/>
-        <use href="#kRay" transform="rotate(34.29 32 30)"/>
-        <use href="#kRay" transform="rotate(51.43 32 30)"/>
-        <use href="#kRay" transform="rotate(68.57 32 30)"/>
-        <use href="#kRay" transform="rotate(85.71 32 30)"/>
-        <use href="#kRay" transform="rotate(102.86 32 30)"/>
-        <use href="#kRay" transform="rotate(120 32 30)"/>
-        <use href="#kRay" transform="rotate(137.14 32 30)"/>
-        <use href="#kRay" transform="rotate(154.29 32 30)"/>
-        <use href="#kRay" transform="rotate(171.43 32 30)"/>
-        <use href="#kRay" transform="rotate(188.57 32 30)"/>
-        <use href="#kRay" transform="rotate(205.71 32 30)"/>
-        <use href="#kRay" transform="rotate(222.86 32 30)"/>
-        <use href="#kRay" transform="rotate(240 32 30)"/>
-        <use href="#kRay" transform="rotate(257.14 32 30)"/>
-        <use href="#kRay" transform="rotate(274.29 32 30)"/>
-        <use href="#kRay" transform="rotate(291.43 32 30)"/>
-        <use href="#kRay" transform="rotate(308.57 32 30)"/>
-        <use href="#kRay" transform="rotate(325.71 32 30)"/>
-        <use href="#kRay" transform="rotate(342.86 32 30)"/>
-      </g>
-      <circle cx="32" cy="30" r="7.4" fill="#f4c76a"/>
-      <circle cx="32" cy="30" r="5" fill="#0a0e18" opacity=".12"/>
-    </g>
-
-    <!-- ئەژدیهای کالی لینوکس -->
-    <g>
-      <path d="M30 17 L36 4 L39 16 L47 16 L53 22 L56 30 L53 42 L48 50 L40 47 L33 52 L27 47 L22 44 L14 40 L9 36 L20 36 L25 33 L20 28 L24 24 Z"
-            fill="url(#kGold)" stroke="#05080f" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M9 36 L3 32 L6 37 L2 40 L8 39 Z" fill="url(#kCyan)" opacity=".95"/>
-      <path d="M16 38 L18.4 42 L20 38 Z" fill="#05080f"/>
-      <path d="M22 37 L24 40.6 L25.8 37 Z" fill="#05080f"/>
-      <circle cx="31" cy="23.5" r="1.7" fill="#54e8ff"/>
-      <path d="M27.5 21.5 L33.5 21.8" stroke="#05080f" stroke-width="1" stroke-linecap="round"/>
-      <path d="M36.5 16 L37.5 11.5 L39.6 15.6 Z" fill="#05080f" opacity=".55"/>
-    </g>
-
-    <!-- لێوارەکانی قەڵغان -->
-    <path d="M32 3 58 12v22c0 12-11 22-26 27C17 56 6 46 6 34V12z" fill="none" stroke="url(#kGold)" stroke-width="2.2"/>
-    <path d="M32 9 52 16v17c0 9-8 17-20 21-12-4-20-12-20-21V16z" fill="none" stroke="rgba(84,232,255,.28)" stroke-width="1"/>
-    <circle cx="32" cy="3" r="1.5" fill="#f2c87a"/>
-  </symbol>
-</svg>
-
-<canvas id="stars" aria-hidden="true"></canvas>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="gridfloor" aria-hidden="true"></div>
+<canvas id="warp" aria-hidden="true"></canvas>
+<div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
+<div class="scan-beam" aria-hidden="true"></div>
 
 <!-- ══════════ ناڤبار ══════════ -->
 <header class="nav">
   <div class="nav-in container">
-    <a class="logo" href="#home" aria-label="Kurdistan Cyber Security">
-      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#kcsLogo"/></svg>
-      <span class="logo-text">
-        <b>KURDISTAN CYBER SECURITY</b>
-        <small>سایبەر سکیوریتی کوردستان</small>
+    <a class="brand" href="#home" aria-label="CYBER SENTINEL">
+      <span class="brand-glyph" aria-hidden="true">◆</span>
+      <span class="brand-txt">
+        <b>CYBER <i>SENTINEL</i></b>
+        <small>KURDISTAN // CYBER SECURITY</small>
       </span>
     </a>
     <nav class="nav-links" aria-label="Main navigation">
@@ -880,55 +1003,45 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
 <main id="home">
 <!-- ══════════ کەڤەر ══════════ -->
 <section class="hero">
-  <div class="hero-rings" aria-hidden="true">
-    <span class="ha"></span>
-    <span class="hb"></span>
-    <span class="hc"></span>
-    <span class="hd"></span>
-  </div>
+  <div class="hero-veil" aria-hidden="true"></div>
 
-  <div class="hero-3d container">
-    <div class="hero-badge"><span class="dot"></span> SYSTEM ONLINE // CYBER SECURITY ACADEMY</div>
+  <div class="hero-in container">
+    <div class="hero-kicker"><span class="lamp"></span> SYSTEM ONLINE // CYBER DEFENSE ACADEMY</div>
 
-    <div class="hero-emblem">
-      <div class="em-wrap">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#kcsLogo"/></svg>
-      </div>
-    </div>
-
-    <h1>KURDISTAN<span>CYBER SECURITY</span></h1>
+    <h1 class="hero-title" data-text="CYBER&#10;SENTINEL">
+      <span class="ln ln1">CYBER</span>
+      <span class="ln ln2">SENTINEL</span>
+    </h1>
     <div class="hero-rule"></div>
-    <p class="hero-sub">DEFENSE • DETECTION • KURDISH LEARNING</p>
-    <p class="hero-desc">
+    <div class="hero-tag">KURDISTAN CYBER SECURITY • سایبەر سکیوریتی کوردستان</div>
+
+    <p class="hero-copy">
       <strong>فێربوونی سایبەر سکیوریتی بەرپرسیارانە، بە زمانی کوردی.</strong>
       ئامرازەکان بناسە، کۆماندەکانیان فێرببە، و باشترین بەرگری بۆ خۆت و سیستەمەکەت دروست بکە.
       هەموو زانیارییەکان بۆ فێربوون و پاراستنن.
     </p>
+
     <div class="hero-actions">
       <a class="btn btn-primary" href="#tools">کەشفی ئامرازەکان ↓</a>
       <a class="btn btn-ghost" href="#path">دەستپێکردن // START</a>
     </div>
+
     <div class="hero-tags">
       <span class="tag">NETWORK</span>
       <span class="tag">WEB SECURITY</span>
       <span class="tag">LINUX HARDENING</span>
       <span class="tag">ETHICAL LEARNING</span>
     </div>
+
     <div class="hero-stats">
       <div><b id="hero-tools">18</b><span>ئامراز</span></div>
       <div><b id="hero-cmds">114</b><span>کۆماند</span></div>
       <div><b id="hero-cats">5</b><span>پۆل</span></div>
       <div><b>100%</b><span>کوردی</span></div>
     </div>
-
-    <div class="hero-terminal" aria-label="تێرمیناڵی نمایش">
-      <div class="term-bar">
-        <i></i><i></i><i></i>
-        <span class="term-title">kcs@terminal: ~</span>
-      </div>
-      <div class="term-body" id="term-body" dir="ltr"></div>
-    </div>
   </div>
+
+  <div class="hero-scroll" aria-hidden="true">SCROLL ↓</div>
 </section>
 
 <!-- ══════════ مارکی ══════════ -->
@@ -946,10 +1059,36 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
   </div>
 </section>
 
+<!-- ══════════ About + تێرمیناڵ ══════════ -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-copy reveal">
+      <div class="kicker">SYSTEM // ABOUT</div>
+      <h3>چییە CYBER SENTINEL؟</h3>
+      <p>پلاتفۆرمێکی فێربوونی ئاسایشی سایبەرە بە زمانی کوردی — ئامراز، چەمک، کۆماند و ڕێگای فێربوون لە یەک شوێندا، بە شێوەیەکی ڕوون و بەرپرسیارانە.</p>
+      <ul class="about-list">
+        <li>١٨ ئامراز و چەمکی سایبەر سکیوریتی لەگەڵ لۆگۆی تایبەت</li>
+        <li>١١٤ کۆماند لەگەڵ ڕوونکردنەوەی کوردی و دوگمەی کۆپی</li>
+        <li>٥ هەنگاوی فێربوون بۆ دەستپێکەران</li>
+        <li>هەموو ناوەڕۆکەکان بۆ فێربوون و بەرگریی یاسایین</li>
+      </ul>
+    </div>
+
+    <div class="terminal reveal" aria-label="تێرمیناڵی نمایش">
+      <div class="term-bar">
+        <i></i><i></i><i></i>
+        <span class="term-title">sentinel@terminal: ~</span>
+      </div>
+      <div class="term-body" id="term-body" dir="ltr"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════ ئامرازەکان ══════════ -->
 <section class="section" id="tools">
   <div class="container">
     <div class="sec-head reveal">
+      <div class="sec-num" aria-hidden="true">01</div>
       <div class="kicker">TOOLS &amp; CONCEPTS</div>
       <h2>ئامرازەکان و چەمکەکان</h2>
       <div class="sec-rule"></div>
@@ -979,6 +1118,7 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
 <section class="section" id="path">
   <div class="container">
     <div class="sec-head reveal">
+      <div class="sec-num" aria-hidden="true">02</div>
       <div class="kicker">LEARNING PATH</div>
       <h2>ڕێگای فێربوون</h2>
       <div class="sec-rule"></div>
@@ -1009,6 +1149,7 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
 <section class="section" id="faq">
   <div class="container">
     <div class="sec-head reveal">
+      <div class="sec-num" aria-hidden="true">03</div>
       <div class="kicker">FAQ</div>
       <h2>پرسیارە باوەکان</h2>
       <div class="sec-rule"></div>
@@ -1052,10 +1193,7 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
 
 <footer>
   <div class="footer-row container">
-    <span class="footer-name">
-      <svg class="footer-logo" style="display:inline-block;vertical-align:middle;margin-left:6px" viewBox="0 0 64 64" aria-hidden="true"><use href="#kcsLogo"/></svg>
-      KURDISTAN <span>CYBER SECURITY</span>
-    </span>
+    <span class="footer-name">CYBER <span>SENTINEL</span></span>
     <span>ئاسایش · فێربوون · بەرپرسیاری</span>
     <span>DEFEND THE DIGITAL FRONTIER</span>
   </div>
@@ -1444,6 +1582,23 @@ function logoMarkup(id){
   return `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 }
 
+/* ─────────── شاشەی چوونەژوور ─────────── */
+(function boot(){
+  const el=$("#boot"),bar=$("#boot-bar"),pct=$("#boot-pct");
+  if(!el)return;
+  let v=0;
+  const id=setInterval(()=>{
+    v=Math.min(100,v+Math.ceil(Math.random()*14));
+    if(bar)bar.style.width=v+"%";
+    if(pct)pct.textContent=v;
+    if(v>=100){
+      clearInterval(id);
+      setTimeout(()=>{el.classList.add("done");document.body.classList.remove("booted");},320);
+    }
+  },80);
+  document.body.classList.add("booted");
+})();
+
 /* ─────────── ئامارەکان ─────────── */
 function countUp(el,target,duration=900){
   if(!el)return;
@@ -1464,74 +1619,70 @@ if(ht)ht.textContent=TOOLS.length;
 if(hc)hc.textContent=TOTAL_COMMANDS;
 if(hk)hk.textContent=TOTAL_CATS;
 
-/* ─────────── ئەستێرەکانی پاشەوە (هێواش) ─────────── */
-(function starsBg(){
-  const canvas=$("#stars");if(!canvas)return;
+/* ─────────── تۆنێلی ئەستێرەی 3D ─────────── */
+(function warpTunnel(){
+  const canvas=$("#warp");if(!canvas)return;
   const ctx=canvas.getContext("2d");if(!ctx)return;
   const dpr=Math.min(window.devicePixelRatio||1,2);
   const PAL=[[242,200,122],[84,232,255],[167,139,255],[255,122,184]];
-  const SPEED=.05;
-  let W=0,H=0,pts=[];
-  const LINK=150;
+  let W=0,H=0,cx=0,cy=0,maxR=0;
+  let stars=[];
+
   function resize(){
     W=window.innerWidth;H=window.innerHeight;
     canvas.width=W*dpr;canvas.height=H*dpr;
     canvas.style.width=W+"px";canvas.style.height=H+"px";
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    const count=Math.max(36,Math.min(120,Math.round(W*H/16000)));
-    pts=Array.from({length:count},()=>({
-      x:Math.random()*W,y:Math.random()*H,
-      vx:(Math.random()-.5)*SPEED,vy:(Math.random()-.5)*SPEED,
-      r:1+Math.random()*1.7,
+    cx=W/2;cy=H*0.52;
+    maxR=Math.hypot(W,H)*.62;
+    const n=Math.max(140,Math.min(320,Math.round(W*H/9000)));
+    stars=Array.from({length:n},()=>({
+      a:Math.random()*Math.PI*2,
+      r:Math.random()*maxR,
+      sp:.18+Math.random()*.55,
       col:PAL[Math.floor(Math.random()*PAL.length)],
-      ph:Math.random()*Math.PI*2,sp:.4+Math.random()*.7
+      w:.6+Math.random()*1.2
     }));
   }
   resize();
   window.addEventListener("resize",resize);
+
   let last=0;
   function draw(now){
     const dt=last?Math.min(2.2,(now-last)/16.667):1;
     last=now;
-    const time=now/1000;
     ctx.clearRect(0,0,W,H);
-    for(let i=0;i<pts.length;i++){
-      const a=pts[i];
-      a.x+=a.vx*dt;a.y+=a.vy*dt;
-      if(a.x<-20)a.x=W+20;if(a.x>W+20)a.x=-20;
-      if(a.y<-20)a.y=H+20;if(a.y>H+20)a.y=-20;
-      for(let j=i+1;j<pts.length;j++){
-        const b=pts[j];
-        const dx=a.x-b.x,dy=a.y-b.y;
-        const d2=dx*dx+dy*dy;
-        if(d2<LINK*LINK){
-          const d=Math.sqrt(d2);
-          ctx.strokeStyle="rgba(190,180,255,"+((1-d/LINK)*.10).toFixed(3)+")";
-          ctx.lineWidth=.7;
-          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-        }
-      }
+    for(const s of stars){
+      s.r+=s.sp*dt*(0.4+s.r/maxR*1.2);
+      if(s.r>maxR){s.r=Math.random()*30;s.a=Math.random()*Math.PI*2;}
+      const x1=cx+Math.cos(s.a)*s.r;
+      const y1=cy+Math.sin(s.a)*s.r*.78;
+      const r0=Math.max(0,s.r-6-s.r*.035);
+      const x0=cx+Math.cos(s.a)*r0;
+      const y0=cy+Math.sin(s.a)*r0*.78;
+      const al=Math.min(1,s.r/maxR);
+      ctx.strokeStyle="rgba("+s.col[0]+","+s.col[1]+","+s.col[2]+","+(al*.55).toFixed(3)+")";
+      ctx.lineWidth=s.w*(0.5+al);
+      ctx.beginPath();
+      ctx.moveTo(x0,y0);
+      ctx.lineTo(x1,y1);
+      ctx.stroke();
     }
-    for(const p of pts){
-      const tw=.55+.45*Math.sin(time*p.sp+p.ph);
-      ctx.fillStyle="rgba("+p.col[0]+","+p.col[1]+","+p.col[2]+","+(.25+tw*.4).toFixed(3)+")";
-      ctx.shadowColor="rgba("+p.col[0]+","+p.col[1]+","+p.col[2]+",.8)";
-      ctx.shadowBlur=8;
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r*(.7+tw*.4),0,Math.PI*2);ctx.fill();
-    }
-    ctx.shadowBlur=0;
   }
   if(reduceMotion){draw(0);return;}
   function frame(t){requestAnimationFrame(frame);draw(t);}
   requestAnimationFrame(frame);
 })();
 
-/* ─────────── لۆگۆ: سوڕانەوەی 3D بە کاتی سکڕۆڵ ─────────── */
-(function logoSpinOnScroll(){
+/* ─────────── هێڵی پێشکەوتن + سوڕانەوەی 3D ─────────── */
+(function scrollFx(){
+  const bar=$("#progress-bar");
   let ticking=false;
   function apply(){
-    const deg=(window.scrollY*0.55).toFixed(1)+"deg";
-    document.documentElement.style.setProperty("--spin",deg);
+    const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+    const p=Math.min(1,window.scrollY/max);
+    if(bar)bar.style.width=(p*100).toFixed(1)+"%";
+    document.documentElement.style.setProperty("--spin",(window.scrollY*0.55).toFixed(1)+"deg");
     ticking=false;
   }
   window.addEventListener("scroll",()=>{
@@ -1540,6 +1691,17 @@ if(hk)hk.textContent=TOTAL_CATS;
     requestAnimationFrame(apply);
   },{passive:true});
   apply();
+})();
+
+/* ─────────── ڕووناکی ماوس ─────────── */
+(function cursorGlow(){
+  const c=$("#cursor");if(!c)return;
+  window.addEventListener("pointermove",(e)=>{
+    if(e.pointerType!=="mouse")return;
+    document.body.classList.add("has-pointer");
+    c.style.transform="translate3d("+e.clientX+"px,"+e.clientY+"px,0)";
+  },{passive:true});
+  window.addEventListener("pointerleave",()=>{document.body.classList.remove("has-pointer");});
 })();
 
 /* ─────────── لایەری 3D ی کەڤەر ─────────── */
@@ -1573,6 +1735,7 @@ let currentFilter="all";
 function cardMarkup(t){
   return `
     <article class="card reveal" data-cat="${esc(t.cat)}" data-open="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.name)}">
+      <span class="rim" aria-hidden="true"></span>
       <div class="card-top">
         <div class="card-icon">${logoMarkup(t.id)}</div>
         <span class="card-cat">${esc(t.catLabel)}</span>
@@ -1648,7 +1811,7 @@ function bindCopy(tool){
 
 function openTool(id){
   const t=TOOLS.find(x=>x.id===id);if(!t)return;
-  modalTitle.textContent="kcs ~ "+t.name+" --details";
+  modalTitle.textContent="sentinel ~ "+t.name+" --details";
   modalBody.innerHTML=`
     <div class="tool-hero" data-cat="${esc(t.cat)}">
       <div class="card-icon">${logoMarkup(t.id)}</div>
@@ -1695,7 +1858,7 @@ function openTool(id){
 
 function openStep(i){
   const p=PATH_STEPS[i];if(!p)return;
-  modalTitle.textContent="kcs ~ path/"+p.num+" --details";
+  modalTitle.textContent="sentinel ~ path/"+p.num+" --details";
   modalBody.innerHTML=`
     <span class="cat-line">LEARNING PATH // STEP ${esc(p.num)}</span>
     <h2 style="direction:ltr;text-align:left;margin:6px 0 2px;font-family:var(--mono);font-size:clamp(22px,4vw,28px)">${esc(p.title)}</h2>
@@ -1766,25 +1929,25 @@ modal.addEventListener("click",e=>{if(e.target===modal)modal.close();});
   els.forEach((el,i)=>{el.style.transitionDelay=(i%6)*40+"ms";io.observe(el);});
 })();
 
-/* ─────────── تێرمیناڵی کەڤەر ─────────── */
+/* ─────────── تێرمیناڵ ─────────── */
 (function heroTerminal(){
   const body=$("#term-body");if(!body)return;
   const session=[
-    {c:"whoami",o:"kurdistan-cyber-security"},
+    {c:"whoami",o:"cyber-sentinel"},
     {c:"cat mission.txt",o:"فێربوونی سایبەر سکیوریتی — بەرپرسیارانە، بە کوردی."},
     {c:"ls ./tools",o:"nmap  wireshark  tcpdump  netcat  curl  zap  ..."},
     {c:"echo $COUNT",o:"tools="+TOOLS.length+"  commands="+TOTAL_COMMANDS},
     {c:"sudo ./start --learning",o:"[OK] mode: defensive learning — [READY] بەخێربێی ✦"}
   ];
   if(reduceMotion){
-    body.innerHTML=session.map(s=>`<div class="term-line"><span class="t-prompt">kcs@terminal:~$ </span><span class="t-cmd">${esc(s.c)}</span></div><div class="term-line t-out">${esc(s.o)}</div>`).join("")+`<div class="term-line"><span class="t-prompt">kcs@terminal:~$ </span><span class="t-cursor"></span></div>`;
+    body.innerHTML=session.map(s=>`<div class="term-line"><span class="t-prompt">sentinel@terminal:~$ </span><span class="t-cmd">${esc(s.c)}</span></div><div class="term-line t-out">${esc(s.o)}</div>`).join("")+`<div class="term-line"><span class="t-prompt">sentinel@terminal:~$ </span><span class="t-cursor"></span></div>`;
     return;
   }
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   async function run(){
     for(const item of session){
       const line=document.createElement("div");line.className="term-line";
-      const prompt=document.createElement("span");prompt.className="t-prompt";prompt.textContent="kcs@terminal:~$ ";
+      const prompt=document.createElement("span");prompt.className="t-prompt";prompt.textContent="sentinel@terminal:~$ ";
       const cmd=document.createElement("span");cmd.className="t-cmd";
       line.appendChild(prompt);line.appendChild(cmd);body.appendChild(line);
       for(const ch of item.c){cmd.textContent+=ch;await sleep(28);}
@@ -1793,7 +1956,7 @@ modal.addEventListener("click",e=>{if(e.target===modal)modal.close();});
       body.appendChild(out);await sleep(260);
     }
     const last=document.createElement("div");last.className="term-line";
-    last.innerHTML='<span class="t-prompt">kcs@terminal:~$ </span><span class="t-cursor"></span>';
+    last.innerHTML='<span class="t-prompt">sentinel@terminal:~$ </span><span class="t-cursor"></span>';
     body.appendChild(last);
   }
   run();
