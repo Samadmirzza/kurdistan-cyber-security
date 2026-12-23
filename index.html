@@ -331,7 +331,7 @@ body.has-pointer #cursor{opacity:1}
 .stat span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 
 /* ═══════════════ بەشەکان ═══════════════ */
-.section{position:relative;padding:84px 0;z-index:5;content-visibility:auto;contain-intrinsic-size:auto 900px}
+.section{position:relative;padding:84px 0;z-index:5}
 .sec-head{position:relative;max-width:800px;margin-bottom:26px}
 .sec-num{
   position:absolute;left:0;top:-14px;font-family:var(--mono);font-weight:900;
@@ -536,23 +536,6 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
 .reveal{opacity:0;transform:translateY(30px) rotateX(8deg);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 
-/* ═══════════════ LITE MODE — بۆ مۆبایل / ئامێری لاواز ═══════════════ */
-html.lite #warp,
-html.lite .halo,
-html.lite .grain,
-html.lite .scan-beam,
-html.lite .lang-ring{display:none}
-html.lite .hero-title{animation:none}
-html.lite .hero-title .ln{filter:none}
-html.lite .hero-title::before,html.lite .hero-title::after{display:none}
-html.lite .hero-kicker .lamp{animation:none}
-html.lite .hero-blocks i{animation:none;opacity:.8}
-html.lite .marquee-track{animation:none}
-html.lite .tui-cursor{animation:none}
-html.lite .brand-glyph{animation:none;filter:none}
-html.lite .reveal{opacity:1;transform:none;transition:none}
-html.lite .card,html.lite .path-card,html.lite .stat{transform:none!important}
-
 /* ═══════════════ ریسپۆنسیڤ ═══════════════ */
 @media(max-width:1080px){
   .path-grid{grid-template-columns:repeat(3,1fr)}
@@ -566,8 +549,6 @@ html.lite .card,html.lite .path-card,html.lite .stat{transform:none!important}
 @media(max-width:620px){
   .container{width:calc(100% - 26px)}
   .nav-in{height:66px}
-  .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(4,5,10,.95)}
-  .halo i{filter:blur(55px)}
   .brand-glyph{width:24px;height:24px}
   .brand-txt b{font-size:12.5px}
   .brand-txt small{font-size:7.5px}
@@ -599,16 +580,6 @@ html.lite .card,html.lite .path-card,html.lite .stat{transform:none!important}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
-<script>
-(function(){
-  try{
-    var c=document.documentElement.classList;
-    if(/[?&]lite=1/.test(location.search)) c.add("lite");
-    else if(window.matchMedia&&matchMedia("(pointer:coarse)").matches) c.add("lite");
-    else if(window.innerWidth<820) c.add("lite");
-  }catch(e){}
-})();
-</script>
 </head>
 
 <body>
@@ -1351,9 +1322,8 @@ if(hk)hk.textContent=TOTAL_CATS;
 /* ─────────── تۆنێلی ئەستێرەی 3D ─────────── */
 (function warpTunnel(){
   const canvas=$("#warp");if(!canvas)return;
-  if(document.documentElement.classList.contains("lite"))return;
   const ctx=canvas.getContext("2d");if(!ctx)return;
-  const dpr=Math.min(window.devicePixelRatio||1,1.5);
+  const dpr=Math.min(window.devicePixelRatio||1,2);
   const PAL=[[242,200,122],[84,232,255],[167,139,255],[255,184,107]];
   let W=0,H=0,cx=0,cy=0,maxR=0;
   let stars=[];
@@ -1365,7 +1335,7 @@ if(hk)hk.textContent=TOTAL_CATS;
     ctx.setTransform(dpr,0,0,dpr,0,0);
     cx=W/2;cy=H*0.52;
     maxR=Math.hypot(W,H)*.62;
-    const n=Math.max(70,Math.min(140,Math.round(W*H/18000)));
+    const n=Math.max(140,Math.min(320,Math.round(W*H/9000)));
     stars=Array.from({length:n},()=>({
       a:Math.random()*Math.PI*2,
       r:Math.random()*maxR,
@@ -1400,8 +1370,7 @@ if(hk)hk.textContent=TOTAL_CATS;
     }
   }
   if(reduceMotion){draw(0);return;}
-  let lastDraw=0;
-  function frame(t){requestAnimationFrame(frame);if(t-lastDraw<32)return;lastDraw=t;draw(t);}
+  function frame(t){requestAnimationFrame(frame);draw(t);}
   requestAnimationFrame(frame);
 })();
 
@@ -1443,7 +1412,6 @@ if(hk)hk.textContent=TOTAL_CATS;
 /* ─────────── لایەری 3D ی کەڤەر ─────────── */
 (function heroTilt(){
   const hero=$(".hero");if(!hero||reduceMotion)return;
-  if(document.documentElement.classList.contains("lite"))return;
   hero.addEventListener("pointermove",(e)=>{
     const r=hero.getBoundingClientRect();
     const px=(e.clientX-r.left)/r.width-.5;
