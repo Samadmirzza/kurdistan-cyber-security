@@ -142,10 +142,17 @@ body.has-pointer #cursor{opacity:1}
 }
 @keyframes glyphPulse{0%,100%{opacity:.85}50%{opacity:1}}
 .brand-txt{direction:ltr;font-family:var(--mono);line-height:1.15}
-.brand-txt b{display:block;font-size:15px;font-weight:900;letter-spacing:.10em;color:#fff2d6;text-shadow:0 0 18px rgba(242,200,122,.4)}
+.brand-txt b{
+  display:block;font-size:15px;font-weight:900;letter-spacing:.12em;
+  background-image:radial-gradient(circle at 50% 50%,var(--ivory) 0 30%,transparent 32%);
+  background-size:.16em .16em;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 12px rgba(244,241,231,.35));
+}
 .brand-txt b i{
   font-style:normal;
-  background:linear-gradient(90deg,var(--gold),var(--cyan));
+  background-image:radial-gradient(circle at 50% 50%,var(--cyan) 0 30%,transparent 32%);
+  background-size:.16em .16em;
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .brand-txt small{display:block;font-size:8px;letter-spacing:.22em;color:var(--muted);font-weight:600;margin-top:2px}
@@ -986,7 +993,7 @@ const TOOLS = [
   {
     id:"burp", name:"Burp Suite", cat:"web", catLabel:"WEB SECURITY", level:"مامناوەند", icon:"Burp Suite",
     tag:"proxy ی تاقیکردنەوەی وێب",
-    desc:"Burp Suite ئامرازێکی ناودارە بۆ تاقیکردنەوەی ئاسایشی وێب. وەک proxy ی من668 لە نێوان وێبگەڕ و ماڵپەڕ دادەنیشێت و ڕێگەت پێدەدات داواکارییەکان ببینی و دەستکاری بکەیت. بەشەکانی وەک Proxy، Repeater و Intruder یارمەتیت دەدەن بە وردی تێبگەیت کە ماڵپەڕەکە چۆن کار دەکات. Community Edition بەخۆڕاییە.",
+    desc:"Burp Suite ئامرازێکی ناودارە بۆ تاقیکردنەوەی ئاسایشی وێب. وەک proxy ێک لە نێوان وێبگەڕ و ماڵپەڕ دادەنیشێت و ڕێگەت پێدەدات داواکارییەکان ببینی و دەستکاری بکەیت. بەشەکانی وەک Proxy، Repeater و Intruder یارمەتیت دەدەن بە وردی تێبگەیت کە ماڵپەڕەکە چۆن کار دەکات. Community Edition بەخۆڕاییە.",
     how:["لە سێرڤەری ناوخۆیی وەک proxy ێک دەست پێدەکات (پۆرتی 8080).","وێبگەڕەکەت داواکارییەکان بە Burp تێدەپەڕێنێت.","Burp هەر داواکارییەک پیشان دەدات و دەتوانیت دەستکاری بکەیت.","بە Repeater دووبارە دەینێریت و وەڵامەکان بەراورد دەکەیت."],
     commands:[
       {label:"دەستپێکردنی Community Edition", code:`java -jar burpsuite_community.jar`, note:"پێویستە Java دابمەزرێت."},
@@ -995,7 +1002,7 @@ const TOOLS = [
       {label:"دەستگەیشتن بە CA بۆ HTTPS", code:`http://burp`, note:"CA certificate دابگرە و متمانەپێی بکە بۆ تاقیکردنەوەی HTTPS."}
     ],
     benefits:["بینینی و دەستکاریکردنی داواکارییەکان","تێگەیشتن لە لاگێکی ماڵپەڕ","Repeater بۆ دووبارەکردنەوەی داواکاری","یارمەتی فێربوونی HTTP و session"],
-    notes:["تەنها ماڵپەڕی خۆت یان مۆڵەتپێدراو","Intruder لە وەشانی Community سنووردارە","هەرگیز زانیاریی هەستیاری لە ڕاپۆرتدا مەهێڵە","دەرچوونی Burp blocks کاتێک کار تەواو بوو"]
+    notes:["تەنها ماڵپەڕی خۆت یان مۆڵەتپێدراو","Intruder لە وەشانی Community سنووردارە","هەرگیز زانیاریی هەستیاری لە ڕاپۆرتدا مەهێڵە","Burp دابخە کاتێک کارت تەواو بوو"]
   },
   {
     id:"gobuster", name:"Gobuster", cat:"web", catLabel:"WEB SECURITY", level:"مامناوەند", icon:"Gobuster",
@@ -1065,14 +1072,14 @@ const TOOLS = [
     desc:"وشەی نهێنی بەهێز یەکەم بەرگریی هەژمارەکانە. گرنگە تێبگەیت کە سێرڤەرەکان نابێت وشەی نهێنی وەک دەق هەڵبگرن؛ پێویستە بە الگۆریتمێکی پارێزراو وەک bcrypt یان Argon2 hash بکرێن. هەروەها دوو هەنگاوی چوونەژوورەوە (2FA) یارمەتیدەدات تەنانەت ئەگەر وشەی نهێنی بدزرێت، هەژمارەکەت بە ئاسانی نەکرێتەوە.",
     how:["وشەی نهێنی بەهێز دروست دەکەیت (درێژ و نەپێشبینیکراو).","سێرڤەر بە bcrypt یان Argon2 ـی hash دەکات.","لە کاتی چوونەژوورەوە، hash ی نوێ بەراورد دەکرێت.","2FA وەک بەرگریی دووەم زیاد دەکرێت."],
     commands:[
-      {label:"دروستکردنی وشەی نهێنی بەهێز", code:`openssl rand -base64 24`, note:"٢٤ بایت لە خاوکردنەوەی ئارەزوومەندانە پرۆدەکات."},
+      {label:"دروستکردنی وشەی نهێنی بەهێز", code:`openssl rand -base64 24`, note:"٢٤ بایت بە شێوەیەکی ئارەزوومەندانە دروست دەکات."},
       {label:"دروستکردنی چەند وشەی نهێنی بەکەڵک", code:`pwgen -s 20 5`, note:"پێویستە pwgen دابمەزرێت."},
       {label:"hashکردنی وشەی نهێنی", code:`openssl passwd -6 "YourStrongPassword"`, note:"SHA-512 crypt؛ بۆ تێگەیشتن لە hash."},
       {label:"دروستکردنی token بە Python", code:`python3 -c "import secrets; print(secrets.token_urlsafe(24))"`, note:"بۆ token و کلیلەکان."},
       {label:"hashکردن بە bcrypt", code:`python3 -c "import bcrypt; print(bcrypt.hashpw(b'StrongPass', bcrypt.gensalt()).decode())"`, note:"bcrypt دابمەزرێت؛ بۆ بەرنامەکانی ڕاستەقینە باشترە."},
       {label:"دامەزراندنی پێداویستییەکانی وشەی نهێنی PAM", code:`sudo apt install -y libpam-pwquality`, note:"لەگەڵ /etc/security/pwquality.conf ڕێک بخە."}
     ],
-    benefits:["پاراستنی هەژمارەکان لە مەترسی","تێگەیشتن لە hash و salt","بەکارهێنانی 2FA و کلیلەکان","دروستکردنی وشەی نهێنی نەشیاو بۆ پێشبینیکردن"],
+    benefits:["پاراستنی هەژمارەکان لە مەترسی","تێگەیشتن لە hash و salt","بەکارهێنانی 2FA و کلیلەکان","دروستکردنی وشەی نهێنی نەپێشبینیکراو"],
     notes:["هەرگیز وشەی نهێنی وەک دەق لە داتابەیس مەهێڵە","وشەی نهێنی یەکسان بۆ چەند بەش مەبەکارهێنە","هەرگیز وشەی نهێنی لە کۆمانددا لە مێژووی shell مەهێڵە","2FA چالاک بکە بۆ هەژمارە گرنگەکان"]
   },
   {
@@ -1145,7 +1152,7 @@ const TOOLS = [
     id:"logs", name:"Linux Logs", cat:"defense", catLabel:"MONITORING", level:"سەرەتایی", icon:"Linux Logs",
     tag:"چاودێریکردن و ناسینی ڕووداوەکان",
     desc:"لۆگەکان دەنگ و چاوەکانی سیستەمن. بە خوێندنەوەی لۆگەکان دەتوانیت زوو بزانیت کە هەوڵی چوونەژوورەوە، گۆڕانکاریی خزمەتگوزاری یان کێشەی سیستەم ڕوویداوە. لینوکس لۆگەکانی بە systemd journal و فایلەکانی وەک /var/log/auth.log هەڵدەگرێت.",
-    how:["سیستەم هەموو ڕووداوەکان لۆگ دەکات.","journalctlۆگەکانی systemd پیشان دەدات.","فایلەکانی وەک auth.log بۆ چوونەژوورەوەکانی SSH بەکاردێن.","بە grep دەتوانیت بەدوای ڕووداوی دیاریکراو بگەڕێیت."],
+    how:["سیستەم هەموو ڕووداوەکان لۆگ دەکات.","journalctl لۆگەکانی systemd پیشان دەدات.","فایلەکانی وەک auth.log بۆ چوونەژوورەوەکانی SSH بەکاردێن.","بە grep دەتوانیت بەدوای ڕووداوی دیاریکراو بگەڕێیت."],
     commands:[
       {label:"بینینی لۆگی سیستەم", code:`journalctl -xe`, note:"دوایین ڕووداوەکان و هەڵەکان."},
       {label:"لۆگی SSH", code:`journalctl -u ssh --since "1 hour ago"`, note:"ڕووداوەکانی کاتژمێری ڕابردوو."},
