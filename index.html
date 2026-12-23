@@ -261,6 +261,7 @@ body.has-pointer #cursor{opacity:1}
   content:attr(data-text);position:absolute;inset:0;pointer-events:none;
   white-space:pre-line;text-align:center;opacity:.55;
   clip-path:inset(0 0 100% 0);font-size:1em;line-height:.9;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
 }
 .hero-title::before{color:var(--ivory);text-shadow:2px 0 var(--ivory);animation:glitchA 5.6s infinite steps(1);mix-blend-mode:screen}
 .hero-title::after{color:var(--cyan);text-shadow:-2px 0 var(--cyan);animation:glitchB 4.8s infinite steps(1);mix-blend-mode:screen}
@@ -768,6 +769,14 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
       <span lang="th">ความปลอดภัยไซเบอร์</span>
       <span lang="vi">An ninh mạng</span>
       <span lang="id">Keamanan Siber</span>
+    </div>
+
+    <div class="hero-terminal" aria-label="terminal session">
+      <div class="term-bar">
+        <i></i><i></i><i></i>
+        <span class="term-title">nexus@terminal — session</span>
+      </div>
+      <div class="term-body" id="term-body"></div>
     </div>
 
     <div class="lang-ring" id="lang-ring" aria-hidden="true"></div>
@@ -1374,10 +1383,6 @@ function countUp(el,target,duration=900){
 countUp($("#stat-tools"),TOOLS.length);
 countUp($("#stat-cmds"),TOTAL_COMMANDS);
 countUp($("#stat-cats"),TOTAL_CATS);
-const ht=$("#hero-tools"),hc=$("#hero-cmds"),hk=$("#hero-cats");
-if(ht)ht.textContent=TOOLS.length;
-if(hc)hc.textContent=TOTAL_COMMANDS;
-if(hk)hk.textContent=TOTAL_CATS;
 
 /* ─────────── تۆنێلی ئەستێرەی 3D ─────────── */
 (function warpTunnel(){
@@ -1512,9 +1517,9 @@ if(hk)hk.textContent=TOTAL_CATS;
   const rows=[
     ["PLATFORM","CYBER NEXUS",0],
     ["LANGUAGE","KURDISH",0],
-    ["TOOLS","18",1],
-    ["COMMANDS","114",1],
-    ["CATEGORIES","5",1],
+    ["TOOLS",String(TOOLS.length),1],
+    ["COMMANDS",String(TOTAL_COMMANDS),1],
+    ["CATEGORIES",String(TOTAL_CATS),1],
     ["MODE","DEFENSIVE LEARNING",0]
   ];
 
