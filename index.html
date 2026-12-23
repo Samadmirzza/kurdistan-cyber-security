@@ -601,6 +601,24 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
 .stat{transform-style:preserve-3d}
 .stat b{transform:translateZ(18px)}
 
+/* ═══════════════ LITE MODE — بۆ مۆبایل / ئامێری لاواز ═══════════════ */
+html.lite #warp,
+html.lite .halo,
+html.lite .grain,
+html.lite .scan-beam,
+html.lite .lang-ring{display:none}
+html.lite .hero-title{animation:none}
+html.lite .hero-title .ln{filter:none}
+html.lite .hero-title::before,html.lite .hero-title::after{display:none}
+html.lite .hero-kicker .lamp{animation:none}
+html.lite .hero-blocks i{animation:none;opacity:.8}
+html.lite .marquee-track{animation:none}
+html.lite .footer-langs-track{animation:none}
+html.lite .tui-cursor{animation:none}
+html.lite .brand-glyph{animation:none;filter:none}
+html.lite .reveal{opacity:1;transform:none;transition:none}
+html.lite .card,html.lite .path-card,html.lite .stat{transform:none!important}
+
 /* ═══════════════ ریسپۆنسیڤ ═══════════════ */
 @media(max-width:1080px){
   .path-grid{grid-template-columns:repeat(3,1fr)}
@@ -628,7 +646,6 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
   .hero-stats{gap:16px}
   .hero-stats b{font-size:20px}
   .hero-langs{font-size:9px;gap:6px 12px}
-  .lang-ring{height:48px}
   .grid{grid-template-columns:1fr}
   .path-grid{grid-template-columns:1fr 1fr}
   .safety{grid-template-columns:1fr}
@@ -654,6 +671,16 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(6px);-webkit-ba
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
+<script>
+(function(){
+  try{
+    var c=document.documentElement.classList;
+    if(/[?&]lite=1/.test(location.search)) c.add("lite");
+    else if(window.matchMedia&&matchMedia("(pointer:coarse)").matches) c.add("lite");
+    else if(window.innerWidth<820) c.add("lite");
+  }catch(e){}
+})();
+</script>
 </head>
 
 <body>
@@ -1388,6 +1415,7 @@ if(hk)hk.textContent=TOTAL_CATS;
 /* ─────────── تۆنێلی ئەستێرەی 3D ─────────── */
 (function warpTunnel(){
   const canvas=$("#warp");if(!canvas)return;
+  if(document.documentElement.classList.contains("lite"))return;
   const ctx=canvas.getContext("2d");if(!ctx)return;
   const dpr=Math.min(window.devicePixelRatio||1,1.5);
   const PAL=[[242,200,122],[84,232,255],[167,139,255],[255,184,107]];
@@ -1479,6 +1507,7 @@ if(hk)hk.textContent=TOTAL_CATS;
 /* ─────────── لایەری 3D ی کەڤەر ─────────── */
 (function heroTilt(){
   const hero=$(".hero");if(!hero||reduceMotion)return;
+  if(document.documentElement.classList.contains("lite"))return;
   hero.addEventListener("pointermove",(e)=>{
     const r=hero.getBoundingClientRect();
     const px=(e.clientX-r.left)/r.width-.5;
