@@ -250,7 +250,7 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
 .term-bar i:nth-child(3){background:#28c840}
 .term-title{margin-left:10px;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
 
-/* ==== term-body: تێرمیناڵ بە ستوون — تێکست لە سەرەوە، ڤیدیۆی گەورە لە خوارەوە ==== */
+/* ==== term-body: تێرمیناڵ بە ستوون — تێکست لە سەرەوە، ڤیدیۆی گەورەی شازە لە خوارەوە ==== */
 .term-body{
   padding:16px 18px;
   min-height:220px;
@@ -264,6 +264,8 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   flex-direction:column;
   gap:16px;
   align-items:stretch;
+  touch-action:pan-y;
+  -webkit-tap-highlight-color:transparent;
 }
 .term-lines{
   flex:0 0 auto;
@@ -276,22 +278,109 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   width:100%;
   margin:0 auto;
 }
+
+/* ==================== ڤیدیۆی شازە و پرێمیۆم ==================== */
 .term-video{
+  position:relative;
   flex:0 0 auto;
   width:100%;
-  aspect-ratio:16/9;
-  background:var(--bg);
+  padding:3px;
+  border-radius:18px;
+  background:
+    linear-gradient(135deg,
+      rgba(242,200,122,.7) 0%,
+      rgba(84,232,255,.32) 22%,
+      rgba(242,200,122,.72) 46%,
+      rgba(167,139,255,.32) 72%,
+      rgba(242,200,122,.7) 100%);
   overflow:hidden;
-  border-radius:6px;
-  pointer-events:auto;
-  position:relative;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+  cursor:default;
+  isolation:isolate;
+  animation:vidFrameGlow 4.2s ease-in-out infinite;
+}
+@keyframes vidFrameGlow{
+  0%,100%{box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 60px rgba(242,200,122,.14),0 0 120px rgba(84,232,255,.08)}
+  50%{box-shadow:0 30px 80px rgba(0,0,0,.78),0 0 100px rgba(242,200,122,.3),0 0 160px rgba(84,232,255,.14)}
 }
 .term-video iframe{
-  width:100%;
-  height:100%;
-  border:0;
+  position:relative;
   display:block;
-  pointer-events:auto;
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  border-radius:15px;
+  background:#000;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+  z-index:1;
+}
+/* ڤینیێتی سینەمایی + shadow ی ناوخۆیی */
+.term-video::after{
+  content:"";
+  position:absolute;
+  inset:3px;
+  border-radius:15px;
+  pointer-events:none;
+  z-index:2;
+  background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.55) 100%);
+  box-shadow:inset 0 0 70px rgba(0,0,0,.55),inset 0 0 20px rgba(242,200,122,.08);
+}
+/* چوار گۆشەی زێڕین بە ئەڵماس */
+.vid-corner{
+  position:absolute;
+  width:54px;
+  height:54px;
+  z-index:3;
+  pointer-events:none;
+  border:2px solid var(--gold);
+  filter:drop-shadow(0 0 8px rgba(242,200,122,.95));
+  animation:vidCornerPulse 3s ease-in-out infinite;
+}
+.vid-corner::after{
+  content:"";
+  position:absolute;
+  width:7px;
+  height:7px;
+  background:var(--gold);
+  transform:rotate(45deg);
+  box-shadow:0 0 10px var(--gold),0 0 20px rgba(242,200,122,.6);
+}
+.vid-corner.tl{top:10px;left:10px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+.vid-corner.tl::after{right:-4px;bottom:-4px}
+.vid-corner.tr{top:10px;right:10px;border-left:0;border-bottom:0;border-radius:0 14px 0 0;animation-delay:-.75s}
+.vid-corner.tr::after{left:-4px;bottom:-4px}
+.vid-corner.bl{bottom:10px;left:10px;border-right:0;border-top:0;border-radius:0 0 0 14px;animation-delay:-1.5s}
+.vid-corner.bl::after{right:-4px;top:-4px}
+.vid-corner.br{bottom:10px;right:10px;border-left:0;border-top:0;border-radius:0 0 14px 0;animation-delay:-2.25s}
+.vid-corner.br::after{left:-4px;top:-4px}
+@keyframes vidCornerPulse{0%,100%{opacity:.65}50%{opacity:1}}
+/* هێڵی سکانی سینەمایی */
+.vid-scan{
+  position:absolute;
+  left:0;
+  right:0;
+  top:5%;
+  height:2px;
+  z-index:4;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(84,232,255,.95),transparent);
+  box-shadow:0 0 22px rgba(84,232,255,.95),0 0 44px rgba(84,232,255,.45);
+  animation:vidScan 5.5s linear infinite;
+  opacity:0;
+}
+@keyframes vidScan{
+  0%{top:5%;opacity:0}
+  8%{opacity:1}
+  92%{opacity:1}
+  100%{top:95%;opacity:0}
 }
 .term-line{min-height:1.7em}
 .t-prompt{color:var(--gold)}
@@ -386,7 +475,15 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
   #progress span{height:4px}
 
   .term-body{padding:12px;gap:10px;font-size:10px}
-  .term-video{flex:0 0 auto;width:100%}
+  .term-video{flex:0 0 auto;width:100%;padding:2px;border-radius:14px}
+  .term-video iframe{border-radius:12px}
+  .vid-corner{width:34px;height:34px;border-width:1.5px}
+  .vid-corner.tl{top:6px;left:6px}
+  .vid-corner.tr{top:6px;right:6px}
+  .vid-corner.bl{bottom:6px;left:6px}
+  .vid-corner.br{bottom:6px;right:6px}
+  .vid-corner::after{width:5px;height:5px}
+  .vid-scan{height:1.5px}
   .term-lines{font-size:10px;max-width:100%}
   .t-cursor{height:11px;width:6px}
 }
@@ -495,11 +592,17 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
       <div class="term-body">
         <div class="term-lines" id="term-lines"></div>
         <div class="term-video" aria-label="CYBER NEXUS — demo">
+          <span class="vid-corner tl" aria-hidden="true"></span>
+          <span class="vid-corner tr" aria-hidden="true"></span>
+          <span class="vid-corner bl" aria-hidden="true"></span>
+          <span class="vid-corner br" aria-hidden="true"></span>
+          <span class="vid-scan" aria-hidden="true"></span>
           <iframe
             src="https://streamable.com/e/ugt79q?autoplay=1&muted=1&loop=1&playsinline=1"
             title="CYBER NEXUS — demo"
             loading="eager"
-            allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+            tabindex="-1"
+            allow="autoplay; encrypted-media"
             allowfullscreen></iframe>
         </div>
       </div>
