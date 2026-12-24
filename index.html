@@ -119,20 +119,41 @@ body.has-pointer #cursor{opacity:1}
   margin:16px 0 4px;
 }
 .hero-split .hero-title{margin:0;}
+
+/* ==== ڤیدیۆ — پلەین، بێ کەڤەر، بێ چوارچێوە، بەردەوام ==== */
 .hero-video{
-  flex:0 0 clamp(130px,19vw,250px);
+  flex:0 0 clamp(190px,26vw,340px);
   aspect-ratio:16/9;
-  border-radius:12px;
+  border-radius:14px;
   overflow:hidden;
-  background:#000;
+  background:var(--bg);
   position:relative;
   z-index:1;
+  pointer-events:none;
+  box-shadow:
+    0 0 24px rgba(84,232,255,.28),
+    0 0 10px rgba(242,200,122,.22);
+  animation:vidGlow 4.5s ease-in-out infinite;
+}
+@keyframes vidGlow{
+  0%,100%{box-shadow:0 0 22px rgba(84,232,255,.28), 0 0 10px rgba(242,200,122,.22)}
+  50%{box-shadow:0 0 46px rgba(242,200,122,.5), 0 0 18px rgba(84,232,255,.45)}
+}
+.hero-video::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background:radial-gradient(ellipse at 50% 0%,rgba(242,200,122,.08),transparent 60%);
+  mix-blend-mode:screen;
 }
 .hero-video iframe{
   width:100%;
   height:100%;
   border:0;
   display:block;
+  pointer-events:none;
 }
 
 .hero-title{position:relative;margin:16px 0 4px;font-family:var(--mono);font-weight:900;direction:ltr;line-height:.9;letter-spacing:.04em;font-size:clamp(40px,10.5vw,140px);display:flex;flex-direction:column;align-items:center;text-transform:uppercase;animation:heroFloat 7s ease-in-out infinite}
@@ -367,9 +388,8 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
   .hero-warning{font-size:13px;padding:12px 14px}
   #progress span{height:4px}
 
-  /* ڤیدیۆ لە مۆبایل → دەچێتە ژێر تایتڵ */
   .hero-split{flex-direction:column;gap:14px;margin:12px 0 4px}
-  .hero-video{flex:0 0 auto;width:min(100%,260px)}
+  .hero-video{flex:0 0 auto;width:min(100%,300px)}
 }
 @media(max-width:380px){.path-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -457,9 +477,9 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
 
       <div class="hero-video" aria-label="CYBER NEXUS — ڤیدیۆی ناساندن">
         <iframe
-          src="https://streamable.com/e/xlqapu?autoplay=1&muted=1&loop=1"
+          src="https://streamable.com/e/csyu3k?autoplay=1&muted=1&loop=1&playsinline=1"
           title="CYBER NEXUS — demo"
-          loading="lazy"
+          loading="eager"
           allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
           allowfullscreen></iframe>
       </div>
