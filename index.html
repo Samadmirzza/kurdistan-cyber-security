@@ -279,7 +279,7 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   margin:0 auto;
 }
 
-/* ==================== ڤیدیۆی سادە + تیشکی شین + چادری گۆشەکان ==================== */
+/* ==================== ڤیدیۆی سادە + تیشکی شین + لۆگۆی یوتیوب دەشارێتەوە ==================== */
 .term-video{
   position:relative;
   flex:0 0 auto;
@@ -314,6 +314,10 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   -webkit-touch-callout:none;
   -webkit-tap-highlight-color:transparent;
   z-index:1;
+  /* زومکردنی iframe — لۆگۆی یوتیوب لە گۆشەکان دەپەڕێنێتەوە */
+  transform:scale(1.18);
+  transform-origin:center center;
+  will-change:transform;
 }
 /* ڤینیێتی سینەمایی ناوخۆیی */
 .term-video::after{
@@ -346,12 +350,12 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   92%{opacity:1}
   100%{top:95%;opacity:0}
 }
-/* چادری گۆشەی سەرەوە — لۆگۆ و ناوی یوتیوب دەشارێتەوە */
+/* چادری گۆشەی سەرەوە — پشتیوانی زیادە بۆ لۆگۆی یوتیوب */
 .vid-corner-tr,.vid-corner-tl{
   position:absolute;
   top:0;
-  height:80px;
-  width:280px;
+  height:110px;
+  width:400px;
   background:#04050a;
   z-index:3;
   pointer-events:none;
@@ -452,10 +456,10 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
 
   .term-body{padding:12px;gap:10px;font-size:10px}
   .term-video{flex:0 0 auto;width:100%;border-radius:14px}
-  .term-video iframe{border-radius:14px}
+  .term-video iframe{border-radius:14px;transform:scale(1.18)}
   .term-video::after{border-radius:14px}
   .vid-scan{height:1.5px}
-  .vid-corner-tr,.vid-corner-tl{height:38px;width:120px}
+  .vid-corner-tr,.vid-corner-tl{height:55px;width:180px}
   .vid-corner-tr{border-radius:0 14px 0 0}
   .vid-corner-tl{border-radius:14px 0 0 0}
   .term-lines{font-size:10px;max-width:100%}
@@ -487,11 +491,7 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
 <header class="nav">
   <div class="nav-in container">
     <a class="brand" href="#home" aria-label="CYBER NEXUS">
-      <svg class="brand-img" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CYBER NEXUS logo">
-        <rect width="64" height="64" rx="14" fill="#04050a"/>
-        <path d="M32 8 54 18 54 32 46 48 32 58 18 48 10 32 10 18Z" fill="none" stroke="#f2c87a" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M22 32l8 8 14-16" fill="none" stroke="#54e8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      <img class="brand-img" src="https://i.ibb.co/7Jtkdp5n/CC0-A1-F63-531-B-4951-B5-DF-F0-ACCB2-BEFBD.png" alt="" loading="eager" decoding="async" draggable="false">
       <span class="brand-txt">
         <b>CYBER <i>NEXUS</i></b>
         <small>KURDISTAN // CYBER SECURITY</small>
