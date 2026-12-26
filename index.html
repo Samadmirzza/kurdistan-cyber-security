@@ -279,7 +279,7 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   margin:0 auto;
 }
 
-/* ==================== ڤیدیۆی سادە + تیشکی شین + لۆگۆی یوتیوب دەشارێتەوە ==================== */
+/* ==================== ڤیدیۆی سادە + تیشکی شین — سەر بە تەواوی دەبینرێت ==================== */
 .term-video{
   position:relative;
   flex:0 0 auto;
@@ -314,10 +314,8 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   -webkit-touch-callout:none;
   -webkit-tap-highlight-color:transparent;
   z-index:1;
-  /* زومکردنی iframe — لۆگۆی یوتیوب لە گۆشەکان دەپەڕێنێتەوە */
-  transform:scale(1.18);
-  transform-origin:center center;
-  will-change:transform;
+  /* بێ زوم — ڤیدیۆکە بە تەواوی، سەر نابڕێت */
+  transform:none;
 }
 /* ڤینیێتی سینەمایی ناوخۆیی */
 .term-video::after{
@@ -350,12 +348,12 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   92%{opacity:1}
   100%{top:95%;opacity:0}
 }
-/* چادری گۆشەی سەرەوە — پشتیوانی زیادە بۆ لۆگۆی یوتیوب */
+/* چادری گۆشەی سەرەوە — پانی کەمکراوە بۆ ئەوەی سەر نەبڕێت */
 .vid-corner-tr,.vid-corner-tl{
   position:absolute;
   top:0;
   height:110px;
-  width:400px;
+  width:min(400px,30%);
   background:#04050a;
   z-index:3;
   pointer-events:none;
@@ -456,10 +454,10 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
 
   .term-body{padding:12px;gap:10px;font-size:10px}
   .term-video{flex:0 0 auto;width:100%;border-radius:14px}
-  .term-video iframe{border-radius:14px;transform:scale(1.18)}
+  .term-video iframe{border-radius:14px;transform:none}
   .term-video::after{border-radius:14px}
   .vid-scan{height:1.5px}
-  .vid-corner-tr,.vid-corner-tl{height:55px;width:180px}
+  .vid-corner-tr,.vid-corner-tl{height:55px;width:min(180px,30%)}
   .vid-corner-tr{border-radius:0 14px 0 0}
   .vid-corner-tl{border-radius:14px 0 0 0}
   .term-lines{font-size:10px;max-width:100%}
