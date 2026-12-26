@@ -279,7 +279,7 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   margin:0 auto;
 }
 
-/* ==================== ڤیدیۆی سادە + تیشکی شین ==================== */
+/* ==================== ڤیدیۆی سادە + تیشکی شین + چادری گۆشەکان ==================== */
 .term-video{
   position:relative;
   flex:0 0 auto;
@@ -346,6 +346,18 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   92%{opacity:1}
   100%{top:95%;opacity:0}
 }
+/* چادری گۆشەی سەرەوە — لۆگۆ و ناوی یوتیوب دەشارێتەوە */
+.vid-corner-tr,.vid-corner-tl{
+  position:absolute;
+  top:0;
+  height:80px;
+  width:280px;
+  background:#04050a;
+  z-index:3;
+  pointer-events:none;
+}
+.vid-corner-tr{right:0;border-radius:0 16px 0 0}
+.vid-corner-tl{left:0;border-radius:16px 0 0 0}
 .term-line{min-height:1.7em}
 .t-prompt{color:var(--gold)}
 .t-cmd{color:var(--text)}
@@ -443,6 +455,9 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
   .term-video iframe{border-radius:14px}
   .term-video::after{border-radius:14px}
   .vid-scan{height:1.5px}
+  .vid-corner-tr,.vid-corner-tl{height:38px;width:120px}
+  .vid-corner-tr{border-radius:0 14px 0 0}
+  .vid-corner-tl{border-radius:14px 0 0 0}
   .term-lines{font-size:10px;max-width:100%}
   .t-cursor{height:11px;width:6px}
 }
@@ -556,8 +571,10 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
         <div class="term-lines" id="term-lines"></div>
         <div class="term-video" aria-label="CYBER NEXUS — demo">
           <span class="vid-scan" aria-hidden="true"></span>
+          <span class="vid-corner-tr" aria-hidden="true"></span>
+          <span class="vid-corner-tl" aria-hidden="true"></span>
           <iframe
-            src="https://www.youtube.com/embed/gIdRmypg9QA?autoplay=1&mute=1&loop=1&playlist=gIdRmypg9QA&controls=0&playsinline=1&modestbranding=1&rel=0&iv_load_policy=3"
+            src="https://www.youtube-nocookie.com/embed/gIdRmypg9QA?autoplay=1&mute=1&loop=1&playlist=gIdRmypg9QA&controls=0&playsinline=1&modestbranding=1&rel=0&iv_load_policy=3&fs=0&disablekb=1&showinfo=0&autohide=2"
             title="CYBER NEXUS — demo"
             loading="eager"
             tabindex="-1"
