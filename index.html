@@ -114,8 +114,8 @@ body.has-pointer #cursor{opacity:1}
 .hero-title .ln{display:block;background-image:radial-gradient(circle at 50% 50%,var(--ivory) 0 30%,transparent 32%);background-size:.1em .1em;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(244,241,231,.3))}
 .hero-title .ln2{letter-spacing:.24em;font-size:.68em}
 .hero-title::before,.hero-title::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;white-space:pre-line;text-align:center;opacity:.55;clip-path:inset(0 0 100% 0);font-size:1em;line-height:.9;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.hero-title::before{color:var(--ivory);text-shadow:2px 0 var(--ivory);animation:glitchA 5.6s infinite steps(1)}
-.hero-title::after{color:var(--cyan);text-shadow:-2px 0 var(--cyan);animation:glitchB 4.8s infinite steps(1)}
+.hero-title::before{color:var(--ivory);text-shadow:2px 0 var(--ivory);animation:glitchA 2.8s infinite steps(1)}
+.hero-title::after{color:var(--cyan);text-shadow:-2px 0 var(--cyan);animation:glitchB 2.4s infinite steps(1)}
 @keyframes glitchA{0%,88%,100%{clip-path:inset(0 0 100% 0)}89%{clip-path:inset(12% 0 72% 0);transform:translate(-3px,0)}91%{clip-path:inset(58% 0 26% 0);transform:translate(3px,0)}93%{clip-path:inset(0 0 100% 0)}}
 @keyframes glitchB{0%,84%,100%{clip-path:inset(0 0 100% 0)}85%{clip-path:inset(68% 0 8% 0);transform:translate(3px,0)}88%{clip-path:inset(30% 0 52% 0);transform:translate(-3px,0)}90%{clip-path:inset(0 0 100% 0)}}
 .tui-cursor{display:inline-block;width:12px;height:22px;margin-top:6px;background:var(--ivory);animation:blink 1s steps(1) infinite}
@@ -280,7 +280,7 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
 }
 
 /* ======================================================
-   ★★★ هۆڵۆگرام — شیلدی زیندوو لە ناوەند ★★★
+   ★★★ هۆڵۆگرام — زەوی سایبەری سێ ڕەهەندی ★★★
    ====================================================== */
 .term-holo{
   position:relative;
@@ -290,8 +290,8 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   border-radius:16px;
   background:
     radial-gradient(ellipse at 50% 45%,
-      rgba(84,232,255,.12) 0%,
-      rgba(4,5,10,.96) 50%,
+      rgba(10,22,42,.94) 0%,
+      rgba(4,8,16,.98) 55%,
       #04050a 100%);
   overflow:hidden;
   pointer-events:none;
@@ -305,15 +305,16 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
     0 30px 80px rgba(0,0,0,.75),
     inset 0 0 60px rgba(84,232,255,.06);
 }
-/* گلۆی زیندوو لە پشتی (بە transform — خێراتر) */
+
+/* گلۆی زیندوو لە پشتی */
 .term-holo::before{
   content:"";
   position:absolute;
   inset:-6%;
   border-radius:24px;
   background:radial-gradient(ellipse at 50% 50%,
-    rgba(84,232,255,.28) 0%,
-    rgba(84,232,255,.10) 42%,
+    rgba(84,232,255,.22) 0%,
+    rgba(84,232,255,.08) 42%,
     transparent 72%);
   filter:blur(18px);
   z-index:0;
@@ -326,7 +327,20 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   50%{opacity:1;transform:scale(1.04)}
 }
 
-/* تیشکی سکان — لە سەرەوە بۆ خوارەوە */
+/* ڤینیێتی سینەمایی */
+.holo-vignette{
+  position:absolute;
+  inset:0;
+  border-radius:16px;
+  z-index:9;
+  background:radial-gradient(ellipse at 50% 50%,
+    transparent 55%,
+    rgba(0,0,0,.62) 100%);
+  box-shadow:inset 0 0 70px rgba(0,0,0,.55);
+  pointer-events:none;
+}
+
+/* تیشکی سکان */
 .holo-scan{
   position:absolute;
   left:0;
@@ -347,72 +361,90 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   100%{top:95%;opacity:0}
 }
 
-/* ڤینیێتی سینەمایی */
-.holo-vignette{
+/* گۆی زەوی — کنتەینەری سەرەکی */
+.holo-globe{
+  position:absolute;
+  left:50%;
+  top:50%;
+  height:92%;
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  perspective:900px;
+  z-index:4;
+}
+
+/* SVG ی زەوی + تۆڕ + لۆکەیشنەکان */
+.holo-globe-svg{
   position:absolute;
   inset:0;
-  border-radius:16px;
+  width:100%;
+  height:100%;
+  overflow:visible;
   z-index:2;
-  background:radial-gradient(ellipse at 50% 45%,
-    transparent 55%,
-    rgba(0,0,0,.62) 100%);
-  box-shadow:inset 0 0 70px rgba(0,0,0,.55);
   pointer-events:none;
 }
 
-/* زەوی هۆڵۆگرام — گریدی پرۆجێکشن */
-.holo-grid{
-  position:absolute;
-  inset:auto 0 0 0;
-  height:46%;
-  z-index:1;
-  background-image:
-    linear-gradient(rgba(84,232,255,.22) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(84,232,255,.22) 1px,transparent 1px);
-  background-size:32px 32px;
-  transform:perspective(420px) rotateX(68deg);
-  transform-origin:bottom center;
-  -webkit-mask-image:linear-gradient(to top,#000 30%,transparent 92%);
-  mask-image:linear-gradient(to top,#000 30%,transparent 92%);
-  animation:holoGridSlide 7s linear infinite;
-  opacity:.7;
-}
-@keyframes holoGridSlide{
-  from{background-position:0 0,0 0}
-  to{background-position:0 32px,32px 0}
-}
+.holo-parallels{stroke:rgba(84,232,255,.38);fill:none;stroke-width:.9;vector-effect:non-scaling-stroke}
+.holo-parallel-equator{stroke:rgba(84,232,255,.7);stroke-width:1.2}
+.holo-arcs{fill:none;stroke-width:1.4;stroke-linecap:round}
 
-/* تیشکەکە لە بنکەوە بۆ سەرەوە */
-.holo-beam{
+.holo-marker-core{fill:#54e8ff;filter:drop-shadow(0 0 6px #54e8ff)}
+.holo-marker-gold{fill:#f2c87a;filter:drop-shadow(0 0 6px #f2c87a)}
+.holo-marker-violet{fill:#a78bff;filter:drop-shadow(0 0 6px #a78bff)}
+.holo-marker-ping{fill:none;stroke:#54e8ff;stroke-width:1.5}
+
+/* مێریدیانەکان (CSS 3D داخراو — دەسوڕێن) */
+.holo-mesh{
   position:absolute;
-  bottom:15%;
-  left:50%;
-  transform:translateX(-50%);
-  width:52%;
-  height:76%;
-  z-index:1;
-  background:linear-gradient(to top,
-    rgba(84,232,255,.28) 0%,
-    rgba(84,232,255,.10) 45%,
-    transparent 100%);
-  clip-path:polygon(42% 0,58% 0,100% 100%,0% 100%);
-  filter:blur(6px);
-  opacity:.55;
+  inset:6.25%;
+  transform-style:preserve-3d;
+  animation:holoMeshSpin 24s linear infinite;
   pointer-events:none;
-  animation:holoBeamFlicker 3.5s ease-in-out infinite;
-  mix-blend-mode:screen;
+  z-index:1;
+  will-change:transform;
 }
-@keyframes holoBeamFlicker{
-  0%,100%{opacity:.55}
-  50%{opacity:.78}
+@keyframes holoMeshSpin{
+  from{transform:rotateY(0deg)}
+  to{transform:rotateY(360deg)}
+}
+.holo-meridian{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:1px solid rgba(84,232,255,.42);
+  box-shadow:
+    0 0 8px rgba(84,232,255,.35),
+    inset 0 0 8px rgba(84,232,255,.12);
+  transform:rotateY(var(--a));
+  pointer-events:none;
+  backface-visibility:visible;
 }
 
-/* ذرە ذرە — بە JS دروست دەکرێن */
+/* پولس — بازنەی فراوان بوو لە ناوەند */
+.holo-pulse-ring{
+  position:absolute;
+  inset:6.25%;
+  border-radius:50%;
+  border:1.5px solid rgba(84,232,255,.7);
+  filter:drop-shadow(0 0 12px rgba(84,232,255,.55));
+  animation:holoPulseOut 4s ease-out infinite;
+  opacity:0;
+  pointer-events:none;
+  z-index:3;
+  will-change:transform,opacity;
+}
+@keyframes holoPulseOut{
+  0%{transform:scale(1);opacity:.85}
+  100%{transform:scale(1.55);opacity:0}
+}
+
+/* ذرە ذرە */
 .holo-particles{
   position:absolute;
   inset:0;
   z-index:3;
   overflow:hidden;
+  pointer-events:none;
 }
 .holo-particles i{
   position:absolute;
@@ -421,124 +453,22 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   border-radius:50%;
   background:var(--cyan);
   box-shadow:0 0 6px var(--cyan),0 0 14px rgba(84,232,255,.6);
-  animation:holoParticleFloat 6s ease-in-out infinite;
+  animation:holoParticleDrift 6s ease-in-out infinite;
   opacity:0;
   will-change:opacity,transform;
 }
-@keyframes holoParticleFloat{
-  0%{opacity:0;transform:translateY(12px) scale(.5)}
+@keyframes holoParticleDrift{
+  0%{opacity:0;transform:translateY(10px) scale(.5)}
   25%,75%{opacity:.9}
-  100%{opacity:0;transform:translateY(-36px) scale(1)}
+  100%{opacity:0;transform:translateY(-38px) scale(1)}
 }
 
-/* دیمەن — هەموو شتەکان لە ناوەند */
-.holo-scene{
-  position:absolute;
-  inset:0;
-  z-index:4;
-  display:grid;
-  place-items:center;
-  perspective:1000px;
-  transform-style:preserve-3d;
-}
-
-/* بازنەی لێدان */
-.holo-pulse{
-  position:absolute;
-  width:30%;
-  aspect-ratio:1;
-  border-radius:50%;
-  border:1.5px solid rgba(84,232,255,.65);
-  box-shadow:0 0 30px rgba(84,232,255,.6),inset 0 0 20px rgba(84,232,255,.3);
-  animation:holoPulse 3.2s ease-out infinite;
-  opacity:0;
-  will-change:transform,opacity;
-}
-.holo-p1{animation-delay:0s}
-.holo-p2{animation-delay:1.05s}
-.holo-p3{animation-delay:2.1s}
-@keyframes holoPulse{
-  0%{transform:scale(.55);opacity:0}
-  15%{opacity:1}
-  100%{transform:scale(1.7);opacity:0}
-}
-
-/* بازنە سوڕاوەکان */
-.holo-ring{
-  position:absolute;
-  height:82%;
-  aspect-ratio:1;
-  color:var(--cyan);
-  filter:drop-shadow(0 0 10px rgba(84,232,255,.75));
-  will-change:transform;
-}
-.holo-ring-1{animation:holoSpin 22s linear infinite}
-.holo-ring-2{animation:holoSpin 16s linear infinite reverse;height:62%}
-.holo-ring-3{animation:holoSpin 30s linear infinite;height:46%}
-@keyframes holoSpin{
-  from{transform:rotate(0deg)}
-  to{transform:rotate(360deg)}
-}
-
-/* گرێیە سوڕاوەکان */
-.holo-orbit{
-  position:absolute;
-  height:62%;
-  aspect-ratio:1;
-  animation:holoSpin 10s linear infinite;
-}
-.holo-node{
-  position:absolute;
-  width:8px;
-  height:8px;
-  margin:-4px;
-  border-radius:50%;
-  background:var(--cyan);
-  box-shadow:0 0 12px var(--cyan),0 0 24px rgba(84,232,255,.8);
-  animation:holoNodePulse 1.5s ease-in-out infinite;
-}
-.holo-node:nth-child(1){top:0;left:50%}
-.holo-node:nth-child(2){bottom:0;left:50%;animation-delay:-.4s}
-.holo-node:nth-child(3){top:50%;left:0;animation-delay:-.8s}
-.holo-node:nth-child(4){top:50%;right:0;animation-delay:-1.2s}
-@keyframes holoNodePulse{
-  0%,100%{opacity:1;transform:scale(1)}
-  50%{opacity:.55;transform:scale(.7)}
-}
-
-/* شیلدی سەرەکی */
-.holo-shield{
-  position:relative;
-  height:32%;
-  aspect-ratio:1;
-  z-index:3;
-  animation:holoShieldFloat 4.5s ease-in-out infinite;
-  will-change:transform,filter;
-  filter:
-    drop-shadow(0 0 20px rgba(242,200,122,.75))
-    drop-shadow(0 0 50px rgba(84,232,255,.45));
-}
-.holo-shield svg{width:100%;height:100%;display:block}
-@keyframes holoShieldFloat{
-  0%,100%{transform:translateY(0) rotateY(-6deg)}
-  50%{transform:translateY(-6px) rotateY(6deg)}
-}
-/* نیشانە — خۆی دەکێشرێت */
-.holo-check{
-  animation:holoCheckDraw 3s ease-out infinite;
-}
-@keyframes holoCheckDraw{
-  0%{stroke-dashoffset:100}
-  40%,95%{stroke-dashoffset:0}
-  100%{stroke-dashoffset:100}
-}
-
-/* HUD ی سایبەری */
+/* HUD */
 .holo-hud{
   position:absolute;
   top:50%;
   transform:translateY(-50%);
-  z-index:5;
+  z-index:6;
   font-family:var(--mono);
   font-size:10px;
   letter-spacing:.16em;
@@ -548,7 +478,7 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   pointer-events:none;
 }
 .holo-hud-l{left:3%}
-.holo-hud-r{right:3%}
+.holo-hud-r{right:3%;text-align:right}
 .hud-line{
   display:flex;
   align-items:center;
@@ -563,9 +493,8 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   background:var(--mint);
   box-shadow:0 0 8px var(--mint);
   animation:holoDotBlink 1.5s ease-in-out infinite;
+  flex:0 0 auto;
 }
-.holo-hud-l .hud-line:nth-child(2) .hud-dot{animation-delay:-.5s}
-.holo-hud-l .hud-line:nth-child(3) .hud-dot{animation-delay:-1s}
 @keyframes holoDotBlink{
   0%,100%{opacity:1}
   50%{opacity:.35}
@@ -575,6 +504,21 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   text-shadow:0 0 8px rgba(242,200,122,.7);
   font-weight:700;
 }
+
+/* corner brackets */
+.holo-corner{
+  position:absolute;
+  width:28px;
+  height:28px;
+  border:1.5px solid rgba(84,232,255,.7);
+  filter:drop-shadow(0 0 6px rgba(84,232,255,.75));
+  z-index:7;
+  pointer-events:none;
+}
+.holo-corner-tl{top:10px;left:10px;border-right:0;border-bottom:0}
+.holo-corner-tr{top:10px;right:10px;border-left:0;border-bottom:0}
+.holo-corner-bl{bottom:10px;left:10px;border-right:0;border-top:0}
+.holo-corner-br{bottom:10px;right:10px;border-left:0;border-top:0}
 
 .term-line{min-height:1.7em}
 .t-prompt{color:var(--gold)}
@@ -675,12 +619,11 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
   .holo-hud{font-size:8px;letter-spacing:.1em}
   .holo-hud-l{left:2%}
   .holo-hud-r{right:2%}
-  .holo-node{width:5px;height:5px;margin:-2.5px}
-  .holo-ring-1{height:88%}
-  .holo-ring-2{height:68%}
-  .holo-ring-3{height:50%}
-  .holo-shield{height:38%}
-  .holo-pulse{width:34%}
+  .holo-corner{width:20px;height:20px;border-width:1.2px}
+  .holo-corner-tl{top:8px;left:8px}
+  .holo-corner-tr{top:8px;right:8px}
+  .holo-corner-bl{bottom:8px;left:8px}
+  .holo-corner-br{bottom:8px;right:8px}
   .term-lines{font-size:10px;max-width:100%}
   .t-cursor{height:11px;width:6px}
 }
@@ -788,57 +731,161 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
       </div>
       <div class="term-body">
         <div class="term-lines" id="term-lines"></div>
-        <div class="term-holo" aria-label="CYBER NEXUS — hologram core">
+        <div class="term-holo" aria-label="CYBER NEXUS — cyberglobe hologram">
           <span class="holo-scan" aria-hidden="true"></span>
           <div class="holo-vignette" aria-hidden="true"></div>
-          <div class="holo-grid" aria-hidden="true"></div>
-          <div class="holo-beam" aria-hidden="true"></div>
-          <div class="holo-particles" id="holo-particles" aria-hidden="true"></div>
-          <div class="holo-scene" aria-hidden="true">
-            <span class="holo-pulse holo-p1"></span>
-            <span class="holo-pulse holo-p2"></span>
-            <span class="holo-pulse holo-p3"></span>
-            <svg class="holo-ring holo-ring-1" viewBox="0 0 400 400" fill="none">
-              <circle cx="200" cy="200" r="190" stroke="currentColor" stroke-width="1" stroke-dasharray="1 6" opacity=".35"/>
-              <circle cx="200" cy="200" r="190" stroke="currentColor" stroke-width="5" stroke-dasharray="2 30" opacity=".72"/>
-            </svg>
-            <svg class="holo-ring holo-ring-2" viewBox="0 0 400 400" fill="none">
-              <circle cx="200" cy="200" r="155" stroke="currentColor" stroke-width="1.5" stroke-dasharray="40 20 8 20" opacity=".55"/>
-              <circle cx="200" cy="200" r="155" stroke="currentColor" stroke-width="6" stroke-dasharray="3 100" opacity=".72"/>
-            </svg>
-            <svg class="holo-ring holo-ring-3" viewBox="0 0 400 400" fill="none">
-              <circle cx="200" cy="200" r="125" stroke="currentColor" stroke-width="1" stroke-dasharray="1 5" opacity=".55"/>
-            </svg>
-            <div class="holo-orbit">
-              <span class="holo-node"></span>
-              <span class="holo-node"></span>
-              <span class="holo-node"></span>
-              <span class="holo-node"></span>
-            </div>
-            <div class="holo-shield">
-              <svg viewBox="0 0 200 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M100 20 L170 58 L170 116 L100 180 L30 116 L30 58 Z" stroke="#f2c87a" stroke-width="3" opacity=".95"/>
-                <path d="M100 42 L148 70 L148 110 L100 158 L52 110 L52 70 Z" stroke="#54e8ff" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/>
-                <path class="holo-check" d="M74 100 L92 120 L128 78" stroke="#54e8ff" stroke-width="5" stroke-dasharray="100" stroke-dashoffset="100"/>
-                <circle cx="100" cy="20" r="3.5" fill="#f2c87a"/>
-                <circle cx="170" cy="58" r="3" fill="#f2c87a"/>
-                <circle cx="30" cy="58" r="3" fill="#f2c87a"/>
-                <circle cx="170" cy="116" r="3" fill="#f2c87a"/>
-                <circle cx="30" cy="116" r="3" fill="#f2c87a"/>
-                <circle cx="100" cy="180" r="3.5" fill="#f2c87a"/>
-              </svg>
-            </div>
-          </div>
+          <span class="holo-corner holo-corner-tl" aria-hidden="true"></span>
+          <span class="holo-corner holo-corner-tr" aria-hidden="true"></span>
+          <span class="holo-corner holo-corner-bl" aria-hidden="true"></span>
+          <span class="holo-corner holo-corner-br" aria-hidden="true"></span>
+
           <div class="holo-hud holo-hud-l" aria-hidden="true">
-            <div class="hud-line"><span class="hud-dot"></span>SYS.SCAN</div>
-            <div class="hud-line"><span class="hud-dot"></span>SHIELD.LOCK</div>
-            <div class="hud-line"><span class="hud-dot"></span>THREATS.0</div>
+            <div class="hud-line"><span class="hud-dot"></span>NODE.01</div>
+            <div class="hud-line"><span class="hud-dot"></span>LINK.OK</div>
+            <div class="hud-line"><span class="hud-dot"></span>GEO.SYNC</div>
+            <div class="hud-line"><span class="hud-dot"></span>TRACK.04</div>
           </div>
           <div class="holo-hud holo-hud-r" aria-hidden="true">
-            <div class="hud-line">MODE <span class="hud-val">DEF</span></div>
-            <div class="hud-line">STATUS <span class="hud-val">OK</span></div>
-            <div class="hud-line">NEXUS <span class="hud-val">v1.0</span></div>
+            <div class="hud-line">LAT <span class="hud-val">35.5</span></div>
+            <div class="hud-line">LON <span class="hud-val">44.4</span></div>
+            <div class="hud-line">NET <span class="hud-val">CYBER</span></div>
+            <div class="hud-line">ERA <span class="hud-val">2025</span></div>
           </div>
+
+          <div class="holo-globe" aria-hidden="true">
+            <svg class="holo-globe-svg" viewBox="0 0 400 400">
+              <defs>
+                <radialGradient id="holoGlobeBase" cx="42%" cy="32%">
+                  <stop offset="0%" stop-color="#42ccf7" stop-opacity=".28"/>
+                  <stop offset="48%" stop-color="#0a1b2e" stop-opacity=".92"/>
+                  <stop offset="80%" stop-color="#020a14" stop-opacity=".98"/>
+                  <stop offset="100%" stop-color="#01050c"/>
+                </radialGradient>
+                <radialGradient id="holoAtmos">
+                  <stop offset="55%" stop-color="#54e8ff" stop-opacity="0"/>
+                  <stop offset="88%" stop-color="#54e8ff" stop-opacity=".14"/>
+                  <stop offset="100%" stop-color="#54e8ff" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- گلۆی ئەتمۆسفیر -->
+              <circle cx="200" cy="200" r="198" fill="url(#holoAtmos)" opacity=".85"/>
+
+              <!-- زەوی -->
+              <circle cx="200" cy="200" r="175" fill="url(#holoGlobeBase)"/>
+              <circle cx="200" cy="200" r="175" fill="none" stroke="rgba(84,232,255,.42)" stroke-width="1"/>
+
+              <!-- پارالێلەکان (پانی) -->
+              <g class="holo-parallels">
+                <ellipse cx="200" cy="200" rx="173" ry="45" class="holo-parallel-equator"/>
+                <ellipse cx="200" cy="118" rx="150" ry="39"/>
+                <ellipse cx="200" cy="282" rx="150" ry="39"/>
+                <ellipse cx="200" cy="48" rx="87" ry="23"/>
+                <ellipse cx="200" cy="352" rx="87" ry="23"/>
+              </g>
+
+              <!-- تۆڕی پەیوەندی — arcs -->
+              <g class="holo-arcs">
+                <path id="holoArc1" d="M 70 130 Q 190 40, 320 140" stroke="rgba(84,232,255,.7)" stroke-dasharray="4 5"/>
+                <path id="holoArc2" d="M 90 250 Q 200 340, 330 250" stroke="rgba(242,200,122,.7)" stroke-dasharray="4 5"/>
+                <path id="holoArc3" d="M 60 200 Q 200 90, 340 200" stroke="rgba(167,139,255,.65)" stroke-dasharray="4 5"/>
+                <path id="holoArc4" d="M 130 70 Q 240 180, 320 310" stroke="rgba(84,232,255,.55)" stroke-dasharray="4 5"/>
+              </g>
+
+              <!-- لۆکەیشن مارکەرەکان -->
+              <g class="holo-markers">
+                <g>
+                  <circle class="holo-marker-core" cx="70" cy="130" r="3.5"/>
+                  <circle class="holo-marker-ping" cx="70" cy="130" r="3.5">
+                    <animate attributeName="r" values="3.5;18;3.5" dur="2.6s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="1;0;1" dur="2.6s" repeatCount="indefinite"/>
+                  </circle>
+                </g>
+                <g>
+                  <circle class="holo-marker-gold" cx="320" cy="140" r="3.5"/>
+                  <circle class="holo-marker-ping" cx="320" cy="140" r="3.5" style="stroke:#f2c87a">
+                    <animate attributeName="r" values="3.5;18;3.5" dur="2.6s" repeatCount="indefinite" begin="-0.65s"/>
+                    <animate attributeName="opacity" values="1;0;1" dur="2.6s" repeatCount="indefinite" begin="-0.65s"/>
+                  </circle>
+                </g>
+                <g>
+                  <circle class="holo-marker-violet" cx="90" cy="250" r="3.5"/>
+                  <circle class="holo-marker-ping" cx="90" cy="250" r="3.5" style="stroke:#a78bff">
+                    <animate attributeName="r" values="3.5;18;3.5" dur="2.6s" repeatCount="indefinite" begin="-1.3s"/>
+                    <animate attributeName="opacity" values="1;0;1" dur="2.6s" repeatCount="indefinite" begin="-1.3s"/>
+                  </circle>
+                </g>
+                <g>
+                  <circle class="holo-marker-core" cx="330" cy="250" r="3.5"/>
+                  <circle class="holo-marker-ping" cx="330" cy="250" r="3.5">
+                    <animate attributeName="r" values="3.5;18;3.5" dur="2.6s" repeatCount="indefinite" begin="-1.95s"/>
+                    <animate attributeName="opacity" values="1;0;1" dur="2.6s" repeatCount="indefinite" begin="-1.95s"/>
+                  </circle>
+                </g>
+                <g>
+                  <circle class="holo-marker-gold" cx="130" cy="70" r="3"/>
+                  <circle class="holo-marker-ping" cx="130" cy="70" r="3" style="stroke:#f2c87a">
+                    <animate attributeName="r" values="3;14;3" dur="2.4s" repeatCount="indefinite" begin="-0.3s"/>
+                    <animate attributeName="opacity" values="1;0;1" dur="2.4s" repeatCount="indefinite" begin="-0.3s"/>
+                  </circle>
+                </g>
+                <g>
+                  <circle class="holo-marker-core" cx="320" cy="310" r="3"/>
+                  <circle class="holo-marker-ping" cx="320" cy="310" r="3">
+                    <animate attributeName="r" values="3;14;3" dur="2.4s" repeatCount="indefinite" begin="-1.2s"/>
+                    <animate attributeName="opacity" values="1;0;1" dur="2.4s" repeatCount="indefinite" begin="-1.2s"/>
+                  </circle>
+                </g>
+                <g>
+                  <circle class="holo-marker-violet" cx="60" cy="200" r="3"/>
+                  <circle class="holo-marker-ping" cx="60" cy="200" r="3" style="stroke:#a78bff">
+                    <animate attributeName="r" values="3;14;3" dur="2.4s" repeatCount="indefinite" begin="-0.7s"/>
+                    <animate attributeName="opacity" values="1;0;1" dur="2.4s" repeatCount="indefinite" begin="-0.7s"/>
+                  </circle>
+                </g>
+                <g>
+                  <circle class="holo-marker-gold" cx="340" cy="200" r="3"/>
+                  <circle class="holo-marker-ping" cx="340" cy="200" r="3" style="stroke:#f2c87a">
+                    <animate attributeName="r" values="3;14;3" dur="2.4s" repeatCount="indefinite" begin="-1.5s"/>
+                    <animate attributeName="opacity" values="1;0;1" dur="2.4s" repeatCount="indefinite" begin="-1.5s"/>
+                  </circle>
+                </g>
+              </g>
+
+              <!-- داتا پاکێجەکان کە بەسەر arcs دەفڕن -->
+              <g class="holo-packets">
+                <circle r="2.2" fill="#ffffff">
+                  <animateMotion dur="3.5s" repeatCount="indefinite"><mpath href="#holoArc1"/></animateMotion>
+                </circle>
+                <circle r="2.2" fill="#f2c87a">
+                  <animateMotion dur="4.5s" repeatCount="indefinite" begin="-1.5s"><mpath href="#holoArc2"/></animateMotion>
+                </circle>
+                <circle r="2" fill="#54e8ff">
+                  <animateMotion dur="5s" repeatCount="indefinite" begin="-2.5s"><mpath href="#holoArc3"/></animateMotion>
+                </circle>
+                <circle r="1.8" fill="#a78bff">
+                  <animateMotion dur="4.2s" repeatCount="indefinite" begin="-1s"><mpath href="#holoArc4"/></animateMotion>
+                </circle>
+              </g>
+            </svg>
+
+            <!-- مێریدیانەکان (CSS 3D — دەسوڕێن) -->
+            <div class="holo-mesh" aria-hidden="true">
+              <div class="holo-meridian" style="--a:0deg"></div>
+              <div class="holo-meridian" style="--a:30deg"></div>
+              <div class="holo-meridian" style="--a:60deg"></div>
+              <div class="holo-meridian" style="--a:90deg"></div>
+              <div class="holo-meridian" style="--a:120deg"></div>
+              <div class="holo-meridian" style="--a:150deg"></div>
+            </div>
+
+            <!-- پولس -->
+            <span class="holo-pulse-ring" style="animation-delay:0s" aria-hidden="true"></span>
+            <span class="holo-pulse-ring" style="animation-delay:1.33s" aria-hidden="true"></span>
+            <span class="holo-pulse-ring" style="animation-delay:2.66s" aria-hidden="true"></span>
+          </div>
+
+          <div class="holo-particles" id="holo-particles" aria-hidden="true"></div>
         </div>
       </div>
     </div>
@@ -1161,12 +1208,12 @@ countUp($("#stat-cats"),TOTAL_CATS);
 (function holoParticles(){
   const box=document.getElementById("holo-particles");
   if(!box||reduceMotion)return;
-  for(let i=0;i<14;i++){
+  for(let i=0;i<24;i++){
     const p=document.createElement("i");
     p.style.left=(Math.random()*100).toFixed(1)+"%";
     p.style.top=(Math.random()*100).toFixed(1)+"%";
     p.style.animationDelay=(-Math.random()*6).toFixed(2)+"s";
-    p.style.animationDuration=(4.5+Math.random()*4).toFixed(2)+"s";
+    p.style.animationDuration=(4+Math.random()*5).toFixed(2)+"s";
     box.appendChild(p);
   }
 })();
