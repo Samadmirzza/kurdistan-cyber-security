@@ -131,7 +131,7 @@ body.has-pointer #cursor{opacity:1}
 .hero-tag{margin-top:14px;font-size:11.5px;letter-spacing:.16em;color:var(--cyan);direction:ltr}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:24px}
 
-/* ==== terminal — جێگای گۆی زەوی ==== */
+/* ==== terminal ==== */
 .hero-terminal{width:100%;max-width:1720px;margin:24px auto 0;text-align:left;border:1px solid var(--line-2);border-radius:16px;overflow:hidden;background:rgba(4,6,12,.92)}
 .hero-terminal .term-body{min-height:190px}
 .hero-scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:6;font-family:var(--mono);font-size:9.5px;letter-spacing:.28em;color:#c9b68e;direction:ltr;pointer-events:none;animation:scrollBob 2.4s ease-in-out infinite}
@@ -250,7 +250,6 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
 .term-bar i:nth-child(3){background:#28c840}
 .term-title{margin-left:10px;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
 
-/* ==== term-body: تێرمیناڵ بە ستوون ==== */
 .term-body{
   padding:16px 18px;
   min-height:220px;
@@ -280,7 +279,7 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
 }
 
 /* ======================================================
-   ★★★ زەوییەکی ڕاستەقینە — گۆیەکی زیندوو ★★★
+   ★★★ تۆڕی دەماری زیندوو — Neural Network ★★★
    ====================================================== */
 .term-holo{
   position:relative;
@@ -290,7 +289,7 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   border-radius:16px;
   background:
     radial-gradient(ellipse at 50% 45%,
-      rgba(10,22,42,.94) 0%,
+      rgba(10,22,42,.95) 0%,
       rgba(4,8,16,.98) 55%,
       #04050a 100%);
   overflow:hidden;
@@ -313,7 +312,7 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   inset:-6%;
   border-radius:24px;
   background:radial-gradient(ellipse at 50% 50%,
-    rgba(84,232,255,.22) 0%,
+    rgba(84,232,255,.24) 0%,
     rgba(84,232,255,.08) 42%,
     transparent 72%);
   filter:blur(18px);
@@ -327,11 +326,23 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   50%{opacity:1;transform:scale(1.04)}
 }
 
+/* کانڤاس — تۆڕی پارتکڵەکان */
+.holo-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  pointer-events:none;
+  display:block;
+}
+
+/* ڤینیێتی سینەمایی */
 .holo-vignette{
   position:absolute;
   inset:0;
   border-radius:16px;
-  z-index:9;
+  z-index:8;
   background:radial-gradient(ellipse at 50% 50%,
     transparent 55%,
     rgba(0,0,0,.62) 100%);
@@ -339,13 +350,14 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   pointer-events:none;
 }
 
+/* تیشکی سکان */
 .holo-scan{
   position:absolute;
   left:0;
   right:0;
   top:5%;
   height:2px;
-  z-index:8;
+  z-index:7;
   background:linear-gradient(90deg,transparent,rgba(84,232,255,.95),transparent);
   box-shadow:0 0 22px rgba(84,232,255,.95),0 0 44px rgba(84,232,255,.45);
   animation:holoScan 5.5s linear infinite;
@@ -359,126 +371,54 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   100%{top:95%;opacity:0}
 }
 
-/* گۆی زەوی */
-.holo-globe{
+/* ناوەندی زیندوو — Core */
+.holo-core{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  pointer-events:none;
+}
+
+.core-dot,
+.core-ring{
   position:absolute;
   left:50%;
   top:50%;
-  height:92%;
-  aspect-ratio:1;
-  transform:translate(-50%,-50%);
-  perspective:900px;
-  z-index:4;
+  width:12px;
+  height:12px;
+  margin:-6px 0 0 -6px;
+  border-radius:50%;
 }
 
-/* ئۆقیانووس — سفیڕی زیندوو */
-.holo-ocean{
-  position:absolute;
-  inset:7%;
-  border-radius:50%;
-  background:
-    radial-gradient(circle at 38% 35%,
-      rgba(74,190,235,.5) 0%,
-      rgba(30,110,160,.85) 40%,
-      rgba(10,32,58,1) 76%,
-      rgba(2,10,24,1) 100%);
+.core-dot{
+  background:#54e8ff;
   box-shadow:
-    inset -12px -18px 40px rgba(0,0,0,.75),
-    inset 10px 14px 32px rgba(84,232,255,.28),
-    0 0 60px rgba(84,232,255,.35),
-    0 0 120px rgba(84,232,255,.14);
-  z-index:1;
-}
-
-/* سوڕەر — 3D rotation */
-.holo-rotator{
-  position:absolute;
-  inset:0;
-  transform-style:preserve-3d;
-  -webkit-transform-style:preserve-3d;
-  animation:holoRotate 22s linear infinite;
-  z-index:2;
-  will-change:transform;
-}
-.holo-front,.holo-back{
-  position:absolute;
-  inset:0;
-  backface-visibility:hidden;
-  -webkit-backface-visibility:hidden;
-}
-.holo-back{transform:rotateY(180deg)}
-.holo-front svg,.holo-back svg{
-  width:100%;
-  height:100%;
-  display:block;
-}
-@keyframes holoRotate{
-  from{transform:rotateX(-12deg) rotateY(0deg)}
-  to{transform:rotateX(-12deg) rotateY(360deg)}
-}
-
-/* تۆڕی سایبەری — لە سەرەوە (ناسوڕێت) */
-.holo-network{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:3;
-  pointer-events:none;
-  overflow:visible;
-}
-
-.holo-marker-core{fill:#54e8ff;filter:drop-shadow(0 0 6px #54e8ff)}
-.holo-marker-gold{fill:#f2c87a;filter:drop-shadow(0 0 6px #f2c87a)}
-.holo-marker-violet{fill:#a78bff;filter:drop-shadow(0 0 6px #a78bff)}
-.holo-marker-ping{fill:none;stroke:#54e8ff;stroke-width:1.5}
-
-.holo-arc-1{stroke:rgba(84,232,255,.75)}
-.holo-arc-2{stroke:rgba(242,200,122,.75)}
-.holo-arc-3{stroke:rgba(167,139,255,.7)}
-.holo-arc-4{stroke:rgba(84,232,255,.6)}
-
-/* پولس */
-.holo-pulse-ring{
-  position:absolute;
-  inset:7%;
-  border-radius:50%;
-  border:1.5px solid rgba(84,232,255,.7);
-  filter:drop-shadow(0 0 12px rgba(84,232,255,.55));
-  animation:holoPulseOut 4s ease-out infinite;
-  opacity:0;
-  pointer-events:none;
-  z-index:5;
+    0 0 10px #54e8ff,
+    0 0 24px rgba(84,232,255,.85),
+    0 0 50px rgba(84,232,255,.55),
+    0 0 90px rgba(84,232,255,.35);
+  animation:coreDot 2.5s ease-in-out infinite;
   will-change:transform,opacity;
 }
-@keyframes holoPulseOut{
-  0%{transform:scale(1);opacity:.85}
-  100%{transform:scale(1.5);opacity:0}
+@keyframes coreDot{
+  0%,100%{transform:scale(1);opacity:1}
+  50%{transform:scale(1.5);opacity:.55}
 }
 
-/* ذرە ذرە */
-.holo-particles{
-  position:absolute;
-  inset:0;
-  z-index:3;
-  overflow:hidden;
-  pointer-events:none;
-}
-.holo-particles i{
-  position:absolute;
-  width:2px;
-  height:2px;
-  border-radius:50%;
-  background:var(--cyan);
-  box-shadow:0 0 6px var(--cyan),0 0 14px rgba(84,232,255,.6);
-  animation:holoParticleDrift 6s ease-in-out infinite;
+.core-ring{
+  border:1.5px solid rgba(84,232,255,.75);
+  box-shadow:0 0 14px rgba(84,232,255,.55);
+  animation:coreRing 4.5s ease-out infinite;
   opacity:0;
-  will-change:opacity,transform;
+  will-change:transform,opacity;
 }
-@keyframes holoParticleDrift{
-  0%{opacity:0;transform:translateY(10px) scale(.5)}
-  25%,75%{opacity:.9}
-  100%{opacity:0;transform:translateY(-38px) scale(1)}
+.core-ring:nth-child(2){animation-delay:1.5s}
+.core-ring:nth-child(3){animation-delay:3s}
+
+@keyframes coreRing{
+  0%{transform:scale(1);opacity:0}
+  12%{opacity:1}
+  100%{transform:scale(55);opacity:0}
 }
 
 /* HUD */
@@ -489,11 +429,17 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   z-index:6;
   font-family:var(--mono);
   font-size:10px;
-  letter-spacing:.16em;
-  color:rgba(84,232,255,.9);
-  text-shadow:0 0 8px rgba(84,232,255,.7);
-  line-height:1.7;
+  letter-spacing:.14em;
+  color:rgba(84,232,255,.92);
+  text-shadow:0 0 8px rgba(84,232,255,.75);
+  line-height:1.8;
   pointer-events:none;
+  background:rgba(4,5,10,.35);
+  padding:10px 14px;
+  border-radius:10px;
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  border:1px solid rgba(84,232,255,.18);
 }
 .holo-hud-l{left:3%}
 .holo-hud-r{right:3%;text-align:right}
@@ -513,14 +459,17 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   animation:holoDotBlink 1.5s ease-in-out infinite;
   flex:0 0 auto;
 }
+.holo-hud-l .hud-line:nth-child(2) .hud-dot{animation-delay:-.5s}
+.holo-hud-l .hud-line:nth-child(3) .hud-dot{animation-delay:-1s}
 @keyframes holoDotBlink{
   0%,100%{opacity:1}
   50%{opacity:.35}
 }
 .hud-val{
   color:var(--gold);
-  text-shadow:0 0 8px rgba(242,200,122,.7);
+  text-shadow:0 0 8px rgba(242,200,122,.75);
   font-weight:700;
+  font-variant-numeric:tabular-nums;
 }
 
 .holo-corner{
@@ -529,7 +478,7 @@ details p{margin:10px 0 0;color:var(--muted);font-size:14px}
   height:28px;
   border:1.5px solid rgba(84,232,255,.7);
   filter:drop-shadow(0 0 6px rgba(84,232,255,.75));
-  z-index:7;
+  z-index:6;
   pointer-events:none;
 }
 .holo-corner-tl{top:10px;left:10px;border-right:0;border-bottom:0}
@@ -633,7 +582,7 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
   .term-holo{border-radius:14px}
   .holo-vignette{border-radius:14px}
   .holo-scan{height:1.5px}
-  .holo-hud{font-size:8px;letter-spacing:.1em}
+  .holo-hud{font-size:8px;letter-spacing:.08em;padding:6px 9px;line-height:1.6}
   .holo-hud-l{left:2%}
   .holo-hud-r{right:2%}
   .holo-corner{width:20px;height:20px;border-width:1.2px}
@@ -641,6 +590,7 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
   .holo-corner-tr{top:8px;right:8px}
   .holo-corner-bl{bottom:8px;left:8px}
   .holo-corner-br{bottom:8px;right:8px}
+  .core-dot,.core-ring{width:9px;height:9px;margin:-4.5px 0 0 -4.5px}
   .term-lines{font-size:10px;max-width:100%}
   .t-cursor{height:11px;width:6px}
 }
@@ -748,7 +698,8 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
       </div>
       <div class="term-body">
         <div class="term-lines" id="term-lines"></div>
-        <div class="term-holo" aria-label="CYBER NEXUS — cyber earth">
+        <div class="term-holo" aria-label="CYBER NEXUS — neural network">
+          <canvas class="holo-canvas" id="holo-canvas" aria-hidden="true"></canvas>
           <span class="holo-scan" aria-hidden="true"></span>
           <div class="holo-vignette" aria-hidden="true"></div>
           <span class="holo-corner holo-corner-tl" aria-hidden="true"></span>
@@ -756,178 +707,23 @@ dialog::backdrop{background:rgba(1,2,6,.82);backdrop-filter:blur(4px);-webkit-ba
           <span class="holo-corner holo-corner-bl" aria-hidden="true"></span>
           <span class="holo-corner holo-corner-br" aria-hidden="true"></span>
 
+          <div class="holo-core" aria-hidden="true">
+            <span class="core-ring"></span>
+            <span class="core-ring"></span>
+            <span class="core-ring"></span>
+            <span class="core-dot"></span>
+          </div>
+
           <div class="holo-hud holo-hud-l" aria-hidden="true">
-            <div class="hud-line"><span class="hud-dot"></span>NODE.01</div>
-            <div class="hud-line"><span class="hud-dot"></span>LINK.OK</div>
-            <div class="hud-line"><span class="hud-dot"></span>GEO.SYNC</div>
-            <div class="hud-line"><span class="hud-dot"></span>TRACK.04</div>
+            <div class="hud-line"><span class="hud-dot"></span>NET.SYNC</div>
+            <div class="hud-line"><span class="hud-dot"></span>NODES <span class="hud-val" id="hud-nodes">--</span></div>
+            <div class="hud-line"><span class="hud-dot"></span>PKTS <span class="hud-val" id="hud-packets">--</span></div>
           </div>
           <div class="holo-hud holo-hud-r" aria-hidden="true">
-            <div class="hud-line">LAT <span class="hud-val">35.5</span></div>
-            <div class="hud-line">LON <span class="hud-val">44.4</span></div>
-            <div class="hud-line">NET <span class="hud-val">CYBER</span></div>
-            <div class="hud-line">ERA <span class="hud-val">2025</span></div>
+            <div class="hud-line">LAT <span class="hud-val" id="hud-lat">35.50</span></div>
+            <div class="hud-line">LON <span class="hud-val" id="hud-lon">44.40</span></div>
+            <div class="hud-line">MODE <span class="hud-val">CYBER</span></div>
           </div>
-
-          <div class="holo-globe" aria-hidden="true">
-            <div class="holo-ocean"></div>
-
-            <div class="holo-rotator">
-              <!-- FRONT — Africa + Europe + Asia + Middle East -->
-              <div class="holo-front">
-                <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <clipPath id="globeClipFront"><circle cx="200" cy="200" r="175"/></clipPath>
-                    <linearGradient id="landGradFront" x1="50%" y1="0%" x2="50%" y2="100%">
-                      <stop offset="0%" stop-color="#f0d29c"/>
-                      <stop offset="55%" stop-color="#c9963f"/>
-                      <stop offset="100%" stop-color="#7a5520"/>
-                    </linearGradient>
-                  </defs>
-                  <g clip-path="url(#globeClipFront)" fill="url(#landGradFront)">
-                    <!-- ئەفریقا -->
-                    <path d="M 165 195 C 155 205, 152 220, 152 235 C 152 255, 158 275, 168 290 C 178 305, 192 318, 205 325 C 218 330, 230 328, 238 318 C 246 306, 252 290, 254 275 C 256 260, 252 245, 242 235 C 232 228, 218 222, 205 215 C 190 208, 175 200, 165 195 Z"/>
-                    <!-- ئەوروپا -->
-                    <path d="M 175 195 C 172 185, 172 175, 175 165 C 180 158, 190 155, 200 155 C 210 155, 218 158, 222 165 C 225 175, 224 185, 220 193 C 213 200, 200 205, 188 202 C 183 200, 178 198, 175 195 Z"/>
-                    <!-- ئاسیا -->
-                    <path d="M 220 175 C 235 165, 260 160, 290 162 C 315 164, 335 172, 348 185 C 355 200, 352 220, 340 237 C 325 250, 305 255, 285 253 C 265 250, 245 240, 232 225 C 224 210, 222 192, 220 175 Z"/>
-                    <!-- ڕۆژهەڵاتی ناوەڕاست -->
-                    <path d="M 218 215 C 226 212, 236 215, 241 222 C 244 232, 241 245, 232 250 C 224 252, 218 245, 216 235 C 215 225, 215 220, 218 215 Z"/>
-                    <!-- هیندستان -->
-                    <path d="M 295 245 C 302 245, 311 248, 316 256 C 319 266, 317 276, 310 282 C 302 282, 297 276, 295 268 C 292 258, 293 250, 295 245 Z"/>
-                    <!-- عەرەبستان -->
-                    <path d="M 240 232 C 247 232, 253 235, 256 242 C 258 250, 255 258, 248 262 C 242 262, 238 258, 237 250 C 237 242, 238 236, 240 232 Z"/>
-                    <!-- ماداگاسکار -->
-                    <path d="M 240 305 C 245 305, 250 310, 251 318 C 251 326, 246 330, 240 328 C 235 325, 236 315, 240 305 Z"/>
-                    <!-- ئینگلتەرا -->
-                    <path d="M 165 145 C 169 143, 174 145, 176 150 C 176 158, 172 163, 168 162 C 164 160, 162 152, 165 145 Z"/>
-                    <!-- ژاپۆن -->
-                    <path d="M 335 172 C 339 170, 344 172, 346 178 C 346 186, 341 192, 336 190 C 331 186, 330 178, 335 172 Z"/>
-                    <!-- ئایسلەندا -->
-                    <path d="M 148 137 C 152 134, 158 134, 158 139 C 155 143, 149 142, 148 137 Z"/>
-                    <!-- سکاندانحاڤیا -->
-                    <path d="M 205 138 C 213 135, 220 138, 221 148 C 218 155, 209 157, 203 152 C 200 147, 200 143, 205 138 Z"/>
-                  </g>
-                </svg>
-              </div>
-
-              <!-- BACK — Americas -->
-              <div class="holo-back">
-                <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <clipPath id="globeClipBack"><circle cx="200" cy="200" r="175"/></clipPath>
-                    <linearGradient id="landGradBack" x1="50%" y1="0%" x2="50%" y2="100%">
-                      <stop offset="0%" stop-color="#f0d29c"/>
-                      <stop offset="55%" stop-color="#c9963f"/>
-                      <stop offset="100%" stop-color="#7a5520"/>
-                    </linearGradient>
-                  </defs>
-                  <g clip-path="url(#globeClipBack)" fill="url(#landGradBack)">
-                    <!-- ئەمریکای باکوور -->
-                    <path d="M 130 130 C 148 120, 172 116, 195 122 C 218 130, 230 150, 232 175 C 232 198, 224 218, 208 230 C 192 236, 172 234, 156 222 C 140 208, 132 188, 130 165 C 128 150, 128 140, 130 130 Z"/>
-                    <!-- ئەمریکای باشور -->
-                    <path d="M 175 262 C 188 254, 205 254, 218 260 C 228 272, 230 290, 224 308 C 216 328, 205 342, 191 348 C 179 350, 172 342, 168 325 C 165 305, 168 282, 175 262 Z"/>
-                    <!-- گرینلاند -->
-                    <path d="M 185 90 C 198 82, 213 86, 218 96 C 220 112, 210 120, 198 120 C 184 118, 180 105, 185 90 Z"/>
-                    <!-- کۆستاریکا (بچووک) -->
-                    <path d="M 208 232 C 212 230, 216 232, 216 238 C 214 242, 208 242, 206 238 Z"/>
-                    <!-- ئوسترالیا (پارچەی کەناری، بەخۆی لە پاڵ) -->
-                    <path d="M 60 260 C 70 252, 86 250, 98 258 C 106 268, 104 282, 96 292 C 84 298, 72 296, 62 288 C 54 278, 54 268, 60 260 Z"/>
-                    <!-- نیوزیلاند -->
-                    <path d="M 66 322 C 72 320, 78 324, 78 332 C 74 338, 66 336, 64 328 Z"/>
-                  </g>
-                </svg>
-              </div>
-            </div>
-
-            <!-- تۆڕی سایبەری — لە سەرەوەی زەوییەوە -->
-            <svg class="holo-network" viewBox="0 0 400 400" aria-hidden="true">
-              <g fill="none" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 5">
-                <path id="hArc1" class="holo-arc-1" d="M 70 130 Q 190 40, 320 140"/>
-                <path id="hArc2" class="holo-arc-2" d="M 90 250 Q 200 340, 330 250"/>
-                <path id="hArc3" class="holo-arc-3" d="M 60 200 Q 200 90, 340 200"/>
-                <path id="hArc4" class="holo-arc-4" d="M 130 70 Q 240 180, 320 310"/>
-              </g>
-
-              <g>
-                <circle class="holo-marker-core" cx="70" cy="130" r="3.5"/>
-                <circle class="holo-marker-ping" cx="70" cy="130" r="3.5">
-                  <animate attributeName="r" values="3.5;18;3.5" dur="2.6s" repeatCount="indefinite"/>
-                  <animate attributeName="opacity" values="1;0;1" dur="2.6s" repeatCount="indefinite"/>
-                </circle>
-              </g>
-              <g>
-                <circle class="holo-marker-gold" cx="320" cy="140" r="3.5"/>
-                <circle class="holo-marker-ping" cx="320" cy="140" r="3.5" style="stroke:#f2c87a">
-                  <animate attributeName="r" values="3.5;18;3.5" dur="2.6s" repeatCount="indefinite" begin="-0.65s"/>
-                  <animate attributeName="opacity" values="1;0;1" dur="2.6s" repeatCount="indefinite" begin="-0.65s"/>
-                </circle>
-              </g>
-              <g>
-                <circle class="holo-marker-violet" cx="90" cy="250" r="3.5"/>
-                <circle class="holo-marker-ping" cx="90" cy="250" r="3.5" style="stroke:#a78bff">
-                  <animate attributeName="r" values="3.5;18;3.5" dur="2.6s" repeatCount="indefinite" begin="-1.3s"/>
-                  <animate attributeName="opacity" values="1;0;1" dur="2.6s" repeatCount="indefinite" begin="-1.3s"/>
-                </circle>
-              </g>
-              <g>
-                <circle class="holo-marker-core" cx="330" cy="250" r="3.5"/>
-                <circle class="holo-marker-ping" cx="330" cy="250" r="3.5">
-                  <animate attributeName="r" values="3.5;18;3.5" dur="2.6s" repeatCount="indefinite" begin="-1.95s"/>
-                  <animate attributeName="opacity" values="1;0;1" dur="2.6s" repeatCount="indefinite" begin="-1.95s"/>
-                </circle>
-              </g>
-              <g>
-                <circle class="holo-marker-gold" cx="130" cy="70" r="3"/>
-                <circle class="holo-marker-ping" cx="130" cy="70" r="3" style="stroke:#f2c87a">
-                  <animate attributeName="r" values="3;14;3" dur="2.4s" repeatCount="indefinite" begin="-0.3s"/>
-                  <animate attributeName="opacity" values="1;0;1" dur="2.4s" repeatCount="indefinite" begin="-0.3s"/>
-                </circle>
-              </g>
-              <g>
-                <circle class="holo-marker-core" cx="320" cy="310" r="3"/>
-                <circle class="holo-marker-ping" cx="320" cy="310" r="3">
-                  <animate attributeName="r" values="3;14;3" dur="2.4s" repeatCount="indefinite" begin="-1.2s"/>
-                  <animate attributeName="opacity" values="1;0;1" dur="2.4s" repeatCount="indefinite" begin="-1.2s"/>
-                </circle>
-              </g>
-              <g>
-                <circle class="holo-marker-violet" cx="60" cy="200" r="3"/>
-                <circle class="holo-marker-ping" cx="60" cy="200" r="3" style="stroke:#a78bff">
-                  <animate attributeName="r" values="3;14;3" dur="2.4s" repeatCount="indefinite" begin="-0.7s"/>
-                  <animate attributeName="opacity" values="1;0;1" dur="2.4s" repeatCount="indefinite" begin="-0.7s"/>
-                </circle>
-              </g>
-              <g>
-                <circle class="holo-marker-gold" cx="340" cy="200" r="3"/>
-                <circle class="holo-marker-ping" cx="340" cy="200" r="3" style="stroke:#f2c87a">
-                  <animate attributeName="r" values="3;14;3" dur="2.4s" repeatCount="indefinite" begin="-1.5s"/>
-                  <animate attributeName="opacity" values="1;0;1" dur="2.4s" repeatCount="indefinite" begin="-1.5s"/>
-                </circle>
-              </g>
-
-              <g>
-                <circle r="2.2" fill="#ffffff">
-                  <animateMotion dur="3.5s" repeatCount="indefinite"><mpath href="#hArc1"/></animateMotion>
-                </circle>
-                <circle r="2.2" fill="#f2c87a">
-                  <animateMotion dur="4.5s" repeatCount="indefinite" begin="-1.5s"><mpath href="#hArc2"/></animateMotion>
-                </circle>
-                <circle r="2" fill="#54e8ff">
-                  <animateMotion dur="5s" repeatCount="indefinite" begin="-2.5s"><mpath href="#hArc3"/></animateMotion>
-                </circle>
-                <circle r="1.8" fill="#a78bff">
-                  <animateMotion dur="4.2s" repeatCount="indefinite" begin="-1s"><mpath href="#hArc4"/></animateMotion>
-                </circle>
-              </g>
-            </svg>
-
-            <span class="holo-pulse-ring" style="animation-delay:0s" aria-hidden="true"></span>
-            <span class="holo-pulse-ring" style="animation-delay:1.33s" aria-hidden="true"></span>
-            <span class="holo-pulse-ring" style="animation-delay:2.66s" aria-hidden="true"></span>
-          </div>
-
-          <div class="holo-particles" id="holo-particles" aria-hidden="true"></div>
         </div>
       </div>
     </div>
@@ -1247,17 +1043,214 @@ countUp($("#stat-cats"),TOTAL_CATS);
   tick();
 })();
 
-(function holoParticles(){
-  const box=document.getElementById("holo-particles");
-  if(!box||reduceMotion)return;
-  for(let i=0;i<24;i++){
-    const p=document.createElement("i");
-    p.style.left=(Math.random()*100).toFixed(1)+"%";
-    p.style.top=(Math.random()*100).toFixed(1)+"%";
-    p.style.animationDelay=(-Math.random()*6).toFixed(2)+"s";
-    p.style.animationDuration=(4+Math.random()*5).toFixed(2)+"s";
-    box.appendChild(p);
+/* ===================== تۆڕی دەماری زیندوو ===================== */
+(function initNeuralNet(){
+  const canvas = document.getElementById("holo-canvas");
+  if(!canvas) return;
+  const ctx = canvas.getContext("2d", { alpha: true });
+  if(!ctx) return;
+
+  const parent = canvas.parentElement;
+  let W = 0, H = 0, DPR = 1;
+  let particles = [];
+  let packets = [];
+  let rafId = 0;
+  const reduced = reduceMotion;
+  const SPACING = 130;
+
+  function setupParticles(){
+    const density = Math.min(70, Math.max(28, Math.floor((W * H) / 7000)));
+    particles = [];
+    packets = [];
+    for(let i = 0; i < density; i++){
+      const isHub = i < 4;
+      const isGold = isHub || Math.random() > 0.76;
+      const isViolet = !isHub && Math.random() > 0.92;
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * (isHub ? 0.15 : 0.32),
+        vy: (Math.random() - 0.5) * (isHub ? 0.15 : 0.32),
+        r: isHub ? 4 + Math.random() * 1.5 : 1 + Math.random() * 1.1,
+        isHub,
+        color: isViolet ? "167,139,255" : (isGold ? "242,200,122" : "84,232,255"),
+        phase: Math.random() * Math.PI * 2,
+        pulseSpeed: 0.008 + Math.random() * 0.018
+      });
+    }
+    updateHudCount();
   }
+
+  function updateHudCount(){
+    const hn = document.getElementById("hud-nodes");
+    if(hn) hn.textContent = String(particles.length).padStart(2, "0");
+  }
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = parent.clientWidth;
+    H = parent.clientHeight;
+    if(!W || !H) return;
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    setupParticles();
+  }
+
+  function drawFrame(){
+    ctx.clearRect(0, 0, W, H);
+
+    /* گلۆی ناوەند */
+    const cx = W / 2, cy = H / 2;
+    const rad = Math.min(W, H) * 0.6;
+    const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+    grd.addColorStop(0, "rgba(84,232,255,0.10)");
+    grd.addColorStop(0.45, "rgba(84,232,255,0.04)");
+    grd.addColorStop(1, "rgba(84,232,255,0)");
+    ctx.fillStyle = grd;
+    ctx.fillRect(0, 0, W, H);
+
+    /* جوڵەی پارتکڵەکان */
+    for(const p of particles){
+      p.x += p.vx;
+      p.y += p.vy;
+      p.phase += p.pulseSpeed;
+      const pad = 25;
+      if(p.x < -pad) p.x = W + pad;
+      else if(p.x > W + pad) p.x = -pad;
+      if(p.y < -pad) p.y = H + pad;
+      else if(p.y > H + pad) p.y = -pad;
+    }
+
+    /* پەیوەندییەکان */
+    const maxD = Math.min(SPACING, W * 0.16);
+    const maxD2 = maxD * maxD;
+    for(let i = 0; i < particles.length; i++){
+      const p = particles[i];
+      for(let j = i + 1; j < particles.length; j++){
+        const q = particles[j];
+        const dx = q.x - p.x, dy = q.y - p.y;
+        const d2 = dx * dx + dy * dy;
+        if(d2 > maxD2) continue;
+        const d = Math.sqrt(d2);
+        const alpha = (1 - d / maxD) * 0.42;
+        const useGold = (p.color === "242,200,122" && q.color === "242,200,122");
+        const col = useGold ? "242,200,122" : "84,232,255";
+        ctx.strokeStyle = `rgba(${col},${alpha.toFixed(3)})`;
+        ctx.lineWidth = p.isHub || q.isHub ? 0.8 : 0.55;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.stroke();
+      }
+    }
+
+    /* پاکێجی داتا — بەسەر پەیوەندییەکاندا دەفڕن */
+    for(let i = packets.length - 1; i >= 0; i--){
+      const pk = packets[i];
+      pk.t += pk.speed;
+      if(pk.t >= 1){ packets.splice(i, 1); continue; }
+      const from = pk.from, to = pk.to;
+      const x = from.x + (to.x - from.x) * pk.t;
+      const y = from.y + (to.y - from.y) * pk.t;
+      const alpha = 1 - Math.abs(pk.t - 0.5) * 1.2;
+      ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(2)})`;
+      ctx.shadowColor = "#54e8ff";
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.arc(x, y, 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    /* پارتکڵەکان */
+    for(const p of particles){
+      const pulse = p.isHub ? (0.85 + Math.sin(p.phase) * 0.15) : (0.6 + Math.sin(p.phase) * 0.35);
+      ctx.fillStyle = `rgba(${p.color},${pulse.toFixed(2)})`;
+      ctx.shadowColor = `rgba(${p.color},1)`;
+      ctx.shadowBlur = p.isHub ? 24 : 8;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+  }
+
+  function tick(){
+    drawFrame();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  /* دروستکردنی پاکێجی نوێ */
+  function maybeSpawnPacket(){
+    if(packets.length >= 5) return;
+    if(particles.length < 2) return;
+    const maxD = Math.min(SPACING, W * 0.16);
+    const maxD2 = maxD * maxD;
+    for(let tries = 0; tries < 12; tries++){
+      const a = particles[Math.floor(Math.random() * particles.length)];
+      const b = particles[Math.floor(Math.random() * particles.length)];
+      if(a === b) continue;
+      const dx = a.x - b.x, dy = a.y - b.y;
+      if(dx*dx + dy*dy < maxD2){
+        packets.push({ from: a, to: b, t: 0, speed: 0.008 + Math.random() * 0.009 });
+        return;
+      }
+    }
+  }
+
+  let packetTimer = 0;
+
+  function packetLoop(){
+    if(reduced) return;
+    maybeSpawnPacket();
+    packetTimer = setTimeout(packetLoop, 900 + Math.random() * 700);
+  }
+
+  resize();
+  if(reduced){
+    drawFrame();
+  } else if(W > 0 && H > 0){
+    tick();
+    packetLoop();
+  }
+
+  /* ResizeObserver بۆ گۆڕانی قەبارە */
+  if(typeof ResizeObserver !== "undefined"){
+    let rt = 0;
+    const ro = new ResizeObserver(() => {
+      clearTimeout(rt);
+      rt = setTimeout(() => {
+        const nw = parent.clientWidth, nh = parent.clientHeight;
+        if(nw !== W || nh !== H){
+          resize();
+          if(reduced) drawFrame();
+        }
+      }, 150);
+    });
+    ro.observe(parent);
+  }
+
+  window.addEventListener("beforeunload", () => {
+    cancelAnimationFrame(rafId);
+    clearTimeout(packetTimer);
+  });
+
+  /* ---- HUD زیندوو ---- */
+  const hudLat = document.getElementById("hud-lat");
+  const hudLon = document.getElementById("hud-lon");
+  const hudPkts = document.getElementById("hud-packets");
+  let lat = 35.50, lon = 44.40, pkts = 128;
+  setInterval(() => {
+    lat += (Math.random() - 0.5) * 0.02;
+    lon += (Math.random() - 0.5) * 0.02;
+    pkts += Math.floor(Math.random() * 3);
+    if(hudLat) hudLat.textContent = lat.toFixed(2);
+    if(hudLon) hudLon.textContent = lon.toFixed(2);
+    if(hudPkts) hudPkts.textContent = pkts;
+  }, 900);
 })();
 
 const grid=$("#tool-grid"),search=$("#tool-search"),noResults=$("#no-results");
